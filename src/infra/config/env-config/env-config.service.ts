@@ -10,6 +10,6 @@ export class EnvConfigService implements EnvConfig {
   }
 
   getNodeEnv (): string {
-    return ''
+    return String(this.configService.get<string>('NODE_ENV'))
   }
 }
