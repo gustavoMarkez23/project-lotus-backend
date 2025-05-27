@@ -10,6 +10,7 @@
     "build": "nest build",
     "lint": "npx eslint ./src --fix",
     "test": "npx dotenv-cli -e .env.test -- jest --passWithNoTests --noStackTrace --runInBand",
+    "test:unit": "yarn test -- --watch -c jest-unit-config.js",
     "test:staged": "yarn test --findRelatedTests ./src/**/*.ts",
     "test:ci": "yarn test --coverage",
     "postinstall": "husky && bash setup_husky.sh"
@@ -17,6 +18,7 @@
   "dependencies": {
     "@fastify/static": "^8.2.0",
     "@nestjs/common": "^11.1.2",
+    "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.1.2",
     "@nestjs/platform-express": "^11.1.2",
     "@nestjs/platform-fastify": "^11.1.2",
