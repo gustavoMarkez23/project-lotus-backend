@@ -6,7 +6,7 @@ import { ConfigService } from '@nestjs/config'
 export class EnvConfigService implements EnvConfig {
   constructor (private readonly configService: ConfigService) {}
   getAppPort (): number {
-    return 1
+    return Number(this.configService.get<number>('PORT', 3000))
   }
 
   getNodeEnv (): string {

@@ -1,18 +1,22 @@
 import { EnvConfigModule } from '@/infra/modules/common/env-config.module'
 import { Test, type TestingModule } from '@nestjs/testing'
+import { EnvConfigService } from '@/infra/config/env-config/env-config.service'
 
 describe('EnvConfigService', () => {
-  let sut: EnvConfigModule
+  let sut: EnvConfigService
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       imports: [EnvConfigModule.forRoot()],
-      providers: [EnvConfigModule]
+      providers: [EnvConfigService]
     }).compile()
 
-    sut = module.get<EnvConfigModule>(EnvConfigModule)
+    sut = module.get<EnvConfigService>(EnvConfigService)
   })
 
   test('Should be defined', () => {
     expect(sut).toBeDefined()
+  })
+  test('should return the variable PORT', () => {
+    expect(sut.getAppPort()).toBe(3000)
   })
 })
