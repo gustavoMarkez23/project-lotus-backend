@@ -1,4 +1,4 @@
-import { type FieldsErrors } from '@/domain/protocols/validator-fields'
+import { type FieldsErrors } from '@/domain/protocols/module-common/validator-fields'
 
 export class EntityValidationError extends Error {
   constructor (public readonly errors: FieldsErrors) {

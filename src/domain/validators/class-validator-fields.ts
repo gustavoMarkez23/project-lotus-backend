@@ -1,5 +1,5 @@
 import { validateSync } from 'class-validator'
-import { type FieldsErrors, type ValidatorFields } from '@/domain/protocols/validator-fields'
+import { type FieldsErrors, type ValidatorFields } from '@/domain/protocols/module-common/validator-fields'
 import { type ValidationError } from '@nestjs/common'
 
 export abstract class ClassValidatorFields<PropsValidated> implements ValidatorFields<PropsValidated> {
