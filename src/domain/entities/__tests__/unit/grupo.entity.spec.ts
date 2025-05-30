@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker'
-import { mockGrupoProps } from '@/domain/mocks/mocks-grupo'
 import { GrupoEntity, type GrupoProps } from '@/domain/entities/grupo.entity'
+import { mockGrupoProps } from '@/domain/mocks'
 
 jest.mock('@/domain/validators/grupo.validator')
 describe('GrupoEntity', () => {
