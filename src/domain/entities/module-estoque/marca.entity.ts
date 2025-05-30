@@ -1,8 +1,8 @@
+import { MarcaValidatorFactory } from '@/domain/validators/marca.validator'
 import { EntityValidationError } from '@/domain/errors/validation-error'
-import { GrupoValidatorFactory } from '@/domain/validators/grupo.validator'
-import { Entity } from '@/domain/entities/entity'
+import { Entity } from '@/domain/entities/module-common/entity'
 
-export type GrupoProps = {
+export type MarcaProps = {
   id?: number | null
   description: string
   createdAt?: Date
@@ -11,30 +11,30 @@ export type GrupoProps = {
   active?: boolean
 }
 
-export class GrupoEntity extends Entity<GrupoProps> {
-  constructor (protected readonly props: GrupoProps) {
+export class MarcaEntity extends Entity<MarcaProps> {
+  constructor (protected readonly props: MarcaProps) {
     super(props)
-    GrupoEntity.validate(props)
+    MarcaEntity.validate(props)
     this.props.createdAt = this.props.createdAt ?? new Date()
     this.props.updatedAt = this.props.updatedAt ?? new Date()
     this.props.active = this.props.active ?? true
   }
 
   update (value: string): void {
-    GrupoEntity.validate({ ...this.props, description: value })
+    MarcaEntity.validate({ ...this.props, description: value })
     this.description = value
   }
 
   activate (): void {
     this.setUpdateAt()
-    GrupoEntity.validate({ ...this.props, active: true, deletedAt: null })
+    MarcaEntity.validate({ ...this.props, active: true, deletedAt: null })
     this.active = true
     this.deletedAt = null
   }
 
   inactive (): void {
     this.setUpdateAt()
-    GrupoEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
+    MarcaEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false
     this.deletedAt = new Date()
   }
@@ -80,8 +80,8 @@ export class GrupoEntity extends Entity<GrupoProps> {
     return this.props.active!
   }
 
-  static validate (props: GrupoProps): void {
-    const validator = GrupoValidatorFactory()
+  static validate (props: MarcaProps): void {
+    const validator = MarcaValidatorFactory()
     const isValid = validator.validate(props)
     if (!isValid) {
       const errors = validator.errors!

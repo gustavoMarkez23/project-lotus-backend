@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker'
-import { type MarcaProps } from '@/domain/entities/marca.entity'
+import { type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
 
 export const mockMarcaProps = (props: Partial<MarcaProps>): MarcaProps => ({
   id: props.id ?? null,

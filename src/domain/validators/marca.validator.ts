@@ -1,5 +1,5 @@
 import { IsBoolean, IsDate, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator'
-import { type MarcaProps } from '@/domain/entities/marca.entity'
+import { type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
 import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
 
 export class MarcaRules {

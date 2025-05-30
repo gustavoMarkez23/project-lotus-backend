@@ -1,6 +1,6 @@
 import { IsBoolean, IsDate, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator'
 import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
-import { type GrupoProps } from '@/domain/entities/grupo.entity'
+import { type GrupoProps } from '@/domain/entities/module-estoque/grupo.entity'
 
 export class GrupoRules {
   @IsOptional()

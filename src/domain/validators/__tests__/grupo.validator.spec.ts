@@ -1,4 +1,4 @@
-import { type GrupoProps } from '@/domain/entities/grupo.entity'
+import { type GrupoProps } from '@/domain/entities/module-estoque/grupo.entity'
 import { GrupoRules, type GrupoValidator, GrupoValidatorFactory } from '@/domain/validators/grupo.validator'
 import { mockGrupoProps } from '@/domain/mocks/mocks-grupo'
 

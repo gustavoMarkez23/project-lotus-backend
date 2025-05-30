@@ -1,4 +1,4 @@
-import { type MarcaProps } from '@/domain/entities/marca.entity'
+import { type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
 import { mockMarcaProps } from '@/domain/mocks'
 import { MarcaRules, type MarcaValidator, MarcaValidatorFactory } from '@/domain/validators/marca.validator'
 

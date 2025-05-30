@@ -1,5 +1,5 @@
 import { EntityValidationError } from '@/domain/errors/validation-error'
-import { GrupoEntity } from '@/domain/entities/grupo.entity'
+import { GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
 import { mockGrupoProps } from '@/domain/mocks'
 
 describe('GrupoEntity', () => {

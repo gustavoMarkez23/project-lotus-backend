@@ -1,4 +1,4 @@
-import { Entity } from '@/domain/entities/entity'
+import { Entity } from '@/domain/entities/module-common/entity'
 
 type StubProps = {
   prop1: string
@@ -7,7 +7,7 @@ type StubProps = {
 
 class StubEntity extends Entity<StubProps> {
   public updateFields (obj: Partial<StubProps>): any {
-    return this.protectedFieldsToUpdate(obj)
+    return this.prepareFieldsToUpdate(obj)
   }
 }
 

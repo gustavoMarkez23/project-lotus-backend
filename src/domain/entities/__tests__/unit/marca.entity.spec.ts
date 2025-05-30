@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker'
-import { MarcaEntity, type MarcaProps } from '@/domain/entities/marca.entity'
+import { MarcaEntity, type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
 import { mockMarcaProps } from '@/domain/mocks'
 
 jest.mock('@/domain/validators/marca.validator')

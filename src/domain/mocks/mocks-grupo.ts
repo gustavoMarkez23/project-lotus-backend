@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker'
-import { type GrupoProps } from '@/domain/entities/grupo.entity'
+import { type GrupoProps } from '@/domain/entities/module-estoque/grupo.entity'
 
 export const mockGrupoProps = (props: Partial<GrupoProps>): GrupoProps => ({
   id: props.id ?? null,

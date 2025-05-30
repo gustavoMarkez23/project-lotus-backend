@@ -1,2 +1,3 @@
 export * from './mocks-grupo'
 export * from './mocks-marca'
+export * from './mocks-unidade-medida'

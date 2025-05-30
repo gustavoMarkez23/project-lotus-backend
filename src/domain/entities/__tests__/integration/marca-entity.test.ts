@@ -1,6 +1,6 @@
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { mockMarcaProps } from '@/domain/mocks'
-import { MarcaEntity } from '../../marca.entity'
+import { MarcaEntity } from '../../module-estoque/marca.entity'
 
 describe('MarcaEntity', () => {
   describe('Contructor method', () => {
