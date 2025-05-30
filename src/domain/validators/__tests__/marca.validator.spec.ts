@@ -1,5 +1,5 @@
 import { type MarcaProps } from '@/domain/entities/marca.entity'
-import { mockGrupoProps } from '@/domain/mocks'
+import { mockMarcaProps } from '@/domain/mocks'
 import { MarcaRules, type MarcaValidator, MarcaValidatorFactory } from '@/domain/validators/marca.validator'
 
 describe('MarcaValidator', () => {
@@ -7,7 +7,7 @@ describe('MarcaValidator', () => {
   let props: MarcaProps
   beforeEach(() => {
     sut = MarcaValidatorFactory()
-    props = mockGrupoProps({})
+    props = mockMarcaProps({})
   })
   describe('description field', () => {
     test('Should return error if no description provided', () => {
@@ -69,7 +69,7 @@ describe('MarcaValidator', () => {
       ])
     })
   })
-  test('Valid case for grupo ValidatorClass', () => {
+  test('Valid case for marca ValidatorClass', () => {
     const isValid = sut.validate(props)
     expect(isValid).toBeTruthy()
     expect(sut.validatedData).toStrictEqual(new MarcaRules(props))
