@@ -12,6 +12,7 @@
     "lint": "npx eslint ./src --fix",
     "test": "npx dotenv-cli -e .env.test -- jest --passWithNoTests --noStackTrace --runInBand",
     "test:unit": "yarn test -- --watch -c jest-unit-config.js",
+    "test:integration": "yarn test -- --watch -c jest-integration-config.js",
     "test:staged": "yarn test --findRelatedTests ./src/**/*.ts",
     "test:ci": "yarn test --coverage",
     "postinstall": "husky && bash setup_husky.sh"
