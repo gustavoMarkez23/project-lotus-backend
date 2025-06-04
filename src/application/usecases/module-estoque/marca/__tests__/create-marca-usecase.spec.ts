@@ -1,30 +1,17 @@
-import { type CreateMarcaRepositoryDto, type InputCreateMarcaDto, type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
 import { type CreateMarca } from '@/domain/protocols/module-estoque/marca/create-marca'
 import { EntityValidationError } from '@/domain/errors/validation-error'
-import { MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
 import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
-import { mockMarcaEntity, mockMarcaProps } from '@/domain/mocks'
+import { mockMarcaProps } from '@/domain/mocks'
 import { throwError } from '@/domain/errors/mock-shared'
+import { CreateMarcaUsecase } from '@/application/usecases/module-estoque/marca/create-marca-usecase'
+import { mockCreateMarcaRepository } from '@/application/mocks'
 
-class CreateMarcaUsecase implements CreateMarca {
-  constructor (private readonly createEntityRepository: CreateMarcaRepository) {}
-  async execute (input: InputCreateMarcaDto): Promise<OutputMarca> {
-    const entity = new MarcaEntity(input)
-    await this.createEntityRepository.create(entity.toJSON())
-    return await Promise.resolve(entity)
-  }
-}
-class CreateMarcaRepositoryStub implements CreateMarcaRepository {
-  async create (data: CreateMarcaRepositoryDto): Promise<MarcaEntity> {
-    return await Promise.resolve(mockMarcaEntity())
-  }
-}
 type SutType = {
   sut: CreateMarca
   createMarcaRepositoryStub: CreateMarcaRepository
 }
 const makeSut = (): SutType => {
-  const createMarcaRepositoryStub = new CreateMarcaRepositoryStub()
+  const createMarcaRepositoryStub = mockCreateMarcaRepository()
   const sut = new CreateMarcaUsecase(createMarcaRepositoryStub)
   return { sut, createMarcaRepositoryStub }
 }
