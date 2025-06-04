@@ -1,7 +1,7 @@
 import { type MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
 
 export type InputCreateMarcaDto = {
-  descricao: string
+  description: string
 }
 export type InputGetMarcaDto = {
   id: number
