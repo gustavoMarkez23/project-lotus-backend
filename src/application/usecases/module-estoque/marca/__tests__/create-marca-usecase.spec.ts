@@ -1,25 +1,45 @@
-import { type InputCreateMarcaDto, type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
+import { type CreateMarcaRepositoryDto, type InputCreateMarcaDto, type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
 import { type CreateMarca } from '@/domain/protocols/module-estoque/marca/create-marca'
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
+import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
+import { mockMarcaEntity, mockMarcaProps } from '@/domain/mocks'
 
 class CreateMarcaUsecase implements CreateMarca {
+  constructor (private readonly createEntityRepository: CreateMarcaRepository) {}
   async execute (input: InputCreateMarcaDto): Promise<OutputMarca> {
     const entity = new MarcaEntity(input)
+    await this.createEntityRepository.create(entity.toJSON())
     return await Promise.resolve(entity)
+  }
+}
+class CreateMarcaRepositoryStub implements CreateMarcaRepository {
+  async create (data: CreateMarcaRepositoryDto): Promise<MarcaEntity> {
+    return await Promise.resolve(mockMarcaEntity())
   }
 }
 type SutType = {
   sut: CreateMarca
+  createMarcaRepositoryStub: CreateMarcaRepository
 }
 const makeSut = (): SutType => {
-  const sut = new CreateMarcaUsecase()
-  return { sut }
+  const createMarcaRepositoryStub = new CreateMarcaRepositoryStub()
+  const sut = new CreateMarcaUsecase(createMarcaRepositoryStub)
+  return { sut, createMarcaRepositoryStub }
 }
 describe('CreateMarcaUsecase', () => {
   test('Should throw if description was not provided', async () => {
     const { sut } = makeSut()
     const promise = sut.execute({ description: '' })
     await expect(promise).rejects.toThrow(EntityValidationError)
+  })
+  test('Should call CreateMarcaRepository with correct params', async () => {
+    const { sut, createMarcaRepositoryStub } = makeSut()
+    const mockProps = mockMarcaProps({ id: null })
+    const createSpy = jest.spyOn(createMarcaRepositoryStub, 'create')
+    await sut.execute({ description: mockProps.description })
+    expect(createSpy).toHaveBeenCalledWith(expect.objectContaining({
+      description: mockProps.description
+    }))
   })
 })

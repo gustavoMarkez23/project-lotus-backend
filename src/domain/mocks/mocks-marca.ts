@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker'
-import { type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
+import { MarcaEntity, type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
 import { type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
 
 export const mockMarcaProps = (props: Partial<MarcaProps>): MarcaProps => ({
@@ -10,6 +10,8 @@ export const mockMarcaProps = (props: Partial<MarcaProps>): MarcaProps => ({
   deletedAt: props.deletedAt ?? null,
   active: props.active ?? true
 })
+
+export const mockMarcaEntity = (): MarcaEntity => new MarcaEntity(mockMarcaProps({}))
 
 export const mockOutputMarca = (): OutputMarca => ({
   id: faker.number.int(),
