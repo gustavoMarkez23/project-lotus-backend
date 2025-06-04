@@ -4,6 +4,7 @@ import { EntityValidationError } from '@/domain/errors/validation-error'
 import { MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
 import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
 import { mockMarcaEntity, mockMarcaProps } from '@/domain/mocks'
+import { throwError } from '@/domain/errors/mock-shared'
 
 class CreateMarcaUsecase implements CreateMarca {
   constructor (private readonly createEntityRepository: CreateMarcaRepository) {}
@@ -41,5 +42,11 @@ describe('CreateMarcaUsecase', () => {
     expect(createSpy).toHaveBeenCalledWith(expect.objectContaining({
       description: mockProps.description
     }))
+  })
+  test('Should throw if CreateMarcaRepository throws', async () => {
+    const { sut, createMarcaRepositoryStub } = makeSut()
+    jest.spyOn(createMarcaRepositoryStub, 'create').mockImplementationOnce(throwError)
+    const promise = sut.execute(mockMarcaProps({ id: null }))
+    await expect(promise).rejects.toThrow()
   })
 })
