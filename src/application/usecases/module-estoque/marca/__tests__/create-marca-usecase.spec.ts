@@ -49,4 +49,11 @@ describe('CreateMarcaUsecase', () => {
     const promise = sut.execute(mockMarcaProps({ id: null }))
     await expect(promise).rejects.toThrow()
   })
+  test('Should create a MarcaEntity on success', async () => {
+    const { sut } = makeSut()
+    const mockProps = mockMarcaProps({ id: null })
+    const marcaEntity = await sut.execute(mockProps)
+    expect(marcaEntity.id).toBeDefined()
+    expect(marcaEntity.description).toEqual(mockProps.description)
+  })
 })
