@@ -36,4 +36,11 @@ describe('CreateGrupoUsecase', () => {
     const promise = sut.execute(mockGrupoProps({ id: null }))
     await expect(promise).rejects.toThrow()
   })
+  test('Should create a GrupoEntity on success', async () => {
+    const { sut } = makeSut()
+    const mockProps = mockGrupoProps({ id: null })
+    const entity = await sut.execute(mockProps)
+    expect(entity.id).toBeDefined()
+    expect(entity.description).toEqual(mockProps.description)
+  })
 })
