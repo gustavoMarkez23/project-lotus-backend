@@ -1,0 +1,68 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Marca {
+  id        Int       @id @default(autoincrement()) @map("ID_MARCA")
+  descricao String    @map("DESCRICAO")
+  active    Boolean   @default(true) @map("ACTIVE")
+  createdAt DateTime  @default(now()) @map("CREATED_AT")
+  updatedAt DateTime  @updatedAt @map("UPDATED_AT")
+  deletedAt DateTime? @map("DELETED_AT")
+  Produto   Produto[]
+
+  @@map("MARCA")
+}
+
+model Grupo {
+  id        Int       @id @default(autoincrement()) @map("ID_GRUPO")
+  descricao String    @map("DESCRICAO")
+  active    Boolean   @default(true) @map("ACTIVE")
+  createdAt DateTime  @default(now()) @map("CREATED_AT")
+  updatedAt DateTime  @updatedAt @map("UPDATED_AT")
+  deletedAt DateTime? @map("DELETED_AT")
+  Produto   Produto[]
+
+  @@map("GRUPO")
+}
+
+model UnidadeMedida {
+  id        String    @id @map("ID_UNIDADEMEDIDA")
+  descricao String    @map("DESCRICAO")
+  active    Boolean   @default(true) @map("ACTIVE")
+  createdAt DateTime  @default(now()) @map("CREATED_AT")
+  updatedAt DateTime  @updatedAt @map("UPDATED_AT")
+  deletedAt DateTime? @map("DELETED_AT")
+  Produto   Produto[]
+
+  @@map("UNIDADEMEDIDA")
+}
+
+model Produto {
+  id              Int       @id @default(autoincrement()) @map("ID_PRODUTO")
+  descricao       String    @map("DESCRICAO")
+  active          Boolean   @default(true) @map("ACTIVE")
+  valorVendaVista Decimal   @map("VALORVENDAVISTA")
+  valorVendaPrazo Decimal   @map("VALORVENDAPRAZO")
+  codigoBarra     String?   @map("CODIGOBARRA")
+  valorCusto      Decimal   @map("VALORCUSTO")
+  margemLucro     Decimal   @map("MARGEMLUCRO")
+  createdAt       DateTime  @default(now()) @map("CREATED_AT")
+  updatedAt       DateTime  @updatedAt @map("UPDATED_AT")
+  deletedAt       DateTime? @map("DELETED_AT")
+
+  idGrupo         Int           @map("ID_GRUPO")
+  grupo           Grupo         @relation(fields: [idGrupo], references: [id])
+  idMarca         Int           @map("ID_MARCA")
+  marca           Marca         @relation(fields: [idMarca], references: [id])
+  idUnidadeMedida String        @map("ID_UNIDADEMEDIDA")
+  unidadeMedida   UnidadeMedida @relation(fields: [idUnidadeMedida], references: [id])
+
+  @@map("PRODUTO")
+}
