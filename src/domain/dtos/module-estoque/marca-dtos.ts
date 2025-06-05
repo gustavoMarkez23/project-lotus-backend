@@ -10,7 +10,6 @@ export type CreateMarcaRepositoryDto = {
   deletedAt: Date | null
   active: boolean
 }
-
 export type InputGetMarcaDto = {
   id: number
 }
@@ -18,7 +17,6 @@ export type InputUpdateMarcaDto = {
   id: number
   descricao: string
 }
-
 export type OutputMarca = {
   id: number | null
   description: string

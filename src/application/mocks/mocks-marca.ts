@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker'
 import { MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
-import { type CreateMarcaRepository } from '../protocols/marca/create-marca-repository'
+import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
 import { type CreateMarcaRepositoryDto } from '@/domain/dtos/module-estoque/marca-dtos'
 
 export const mockCreateMarcaRepository = (): CreateMarcaRepository => {
