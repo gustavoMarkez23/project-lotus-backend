@@ -4,6 +4,7 @@ import { CreateGrupoUsecase } from '@/application/usecases/module-estoque/grupo/
 import { mockCreateGrupoRepository } from '@/application/mocks'
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { mockGrupoProps } from '@/domain/mocks'
+import { throwError } from '@/domain/errors/mock-shared'
 
 type SutType = {
   sut: CreateGrupo
@@ -28,5 +29,11 @@ describe('CreateGrupoUsecase', () => {
     expect(createSpy).toHaveBeenCalledWith(expect.objectContaining({
       description: mockProps.description
     }))
+  })
+  test('Should throw if CreateGrupoRepository throws', async () => {
+    const { sut, createGrupoRepositoryStub } = makeSut()
+    jest.spyOn(createGrupoRepositoryStub, 'create').mockImplementationOnce(throwError)
+    const promise = sut.execute(mockGrupoProps({ id: null }))
+    await expect(promise).rejects.toThrow()
   })
 })
