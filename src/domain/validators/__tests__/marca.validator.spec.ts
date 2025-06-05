@@ -9,27 +9,27 @@ describe('MarcaValidator', () => {
     sut = MarcaValidatorFactory()
     props = mockMarcaProps({})
   })
-  describe('description field', () => {
-    test('Should return error if no description provided', () => {
-      const isValid = sut.validate({ description: '' })
+  describe('descricao field', () => {
+    test('Should return error if no descricao provided', () => {
+      const isValid = sut.validate({ descricao: '' })
       expect(isValid).toBeFalsy()
-      expect(sut.errors?.description).toStrictEqual([
-        'description should not be empty'
+      expect(sut.errors?.descricao).toStrictEqual([
+        'descricao should not be empty'
       ])
     })
-    test('Should return error if description is not string', () => {
-      const isValid = sut.validate({ ...props, description: 10 as any })
+    test('Should return error if descricao is not string', () => {
+      const isValid = sut.validate({ ...props, descricao: 10 as any })
       expect(isValid).toBeFalsy()
-      expect(sut.errors?.description).toStrictEqual([
-        'description must be a string',
-        'description must be shorter than or equal to 30 characters'
+      expect(sut.errors?.descricao).toStrictEqual([
+        'descricao must be a string',
+        'descricao must be shorter than or equal to 30 characters'
       ])
     })
-    test('Should return error if description is more than 30 caracterer', () => {
-      const isValid = sut.validate({ ...props, description: 'a'.repeat(31) })
+    test('Should return error if descricao is more than 30 caracterer', () => {
+      const isValid = sut.validate({ ...props, descricao: 'a'.repeat(31) })
       expect(isValid).toBeFalsy()
-      expect(sut.errors?.description).toStrictEqual([
-        'description must be shorter than or equal to 30 characters'
+      expect(sut.errors?.descricao).toStrictEqual([
+        'descricao must be shorter than or equal to 30 characters'
       ])
     })
   })

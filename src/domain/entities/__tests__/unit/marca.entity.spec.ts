@@ -13,7 +13,7 @@ describe('MarcaEntity', () => {
   })
   test('Constructor method', () => {
     expect(MarcaEntity.validate).toHaveBeenCalled()
-    expect(sut.description).toEqual(props.description)
+    expect(sut.descricao).toEqual(props.descricao)
     expect(sut.createdAt).toEqual(props.createdAt)
     expect(sut.createdAt).toBeInstanceOf(Date)
     expect(sut.deletedAt).toEqual(props.deletedAt)
@@ -42,10 +42,10 @@ describe('MarcaEntity', () => {
     const sut = new MarcaEntity(mockMarcaProps({}))
     expect(sut.id).toBeNull()
   })
-  test('Getter of description field', () => {
-    expect(sut.description).toBeDefined()
-    expect(sut.description).toEqual(props.description)
-    expect(typeof sut.description).toEqual('string')
+  test('Getter of descricao field', () => {
+    expect(sut.descricao).toBeDefined()
+    expect(sut.descricao).toEqual(props.descricao)
+    expect(typeof sut.descricao).toEqual('string')
   })
   test('Getter of createdAt field', () => {
     expect(sut.createdAt).toBeDefined()
@@ -79,11 +79,11 @@ describe('MarcaEntity', () => {
     expect(sut.active).toEqual(true)
   })
 
-  test('Should update the description and updatedAt values', () => {
+  test('Should update the descricao and updatedAt values', () => {
     const initialUpdatedAt = sut.updatedAt
     sut.update('New Marca')
 
-    expect(sut.description).toBe('New Marca')
+    expect(sut.descricao).toBe('New Marca')
     expect(sut.updatedAt).not.toBe(initialUpdatedAt)
   })
 

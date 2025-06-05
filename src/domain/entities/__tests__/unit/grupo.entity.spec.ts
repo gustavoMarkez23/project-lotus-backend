@@ -13,7 +13,7 @@ describe('GrupoEntity', () => {
   })
   test('Constructor method', () => {
     expect(GrupoEntity.validate).toHaveBeenCalled()
-    expect(sut.description).toEqual(props.description)
+    expect(sut.descricao).toEqual(props.descricao)
     expect(sut.createdAt).toEqual(props.createdAt)
     expect(sut.createdAt).toBeInstanceOf(Date)
     expect(sut.deletedAt).toEqual(props.deletedAt)
@@ -42,10 +42,10 @@ describe('GrupoEntity', () => {
     const sut = new GrupoEntity(mockGrupoProps({}))
     expect(sut.id).toBeNull()
   })
-  test('Getter of description field', () => {
-    expect(sut.description).toBeDefined()
-    expect(sut.description).toEqual(props.description)
-    expect(typeof sut.description).toEqual('string')
+  test('Getter of descricao field', () => {
+    expect(sut.descricao).toBeDefined()
+    expect(sut.descricao).toEqual(props.descricao)
+    expect(typeof sut.descricao).toEqual('string')
   })
   test('Getter of createdAt field', () => {
     expect(sut.createdAt).toBeDefined()
@@ -79,11 +79,11 @@ describe('GrupoEntity', () => {
     expect(sut.active).toEqual(true)
   })
 
-  test('Should update the description and updatedAt values', () => {
+  test('Should update the descricao and updatedAt values', () => {
     const initialUpdatedAt = sut.updatedAt
     sut.update('New Grupo')
 
-    expect(sut.description).toBe('New Grupo')
+    expect(sut.descricao).toBe('New Grupo')
     expect(sut.updatedAt).not.toBe(initialUpdatedAt)
   })
 

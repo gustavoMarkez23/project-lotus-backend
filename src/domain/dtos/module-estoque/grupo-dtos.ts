@@ -1,10 +1,10 @@
 import { type GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
 
 export type InputCreateGrupoDto = {
-  description: string
+  descricao: string
 }
 export type CreateGrupoRepositoryDto = {
-  description: string
+  descricao: string
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -19,7 +19,7 @@ export type InputUpdateGrupoDto = {
 }
 export type OutputGrupo = {
   id: number | null
-  description: string
+  descricao: string
   createdAt: Date
   updatedAt: Date | null
   deletedAt: Date | null

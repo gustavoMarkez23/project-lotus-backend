@@ -4,7 +4,7 @@ import { Entity } from '@/domain/entities/module-common/entity'
 
 export type MarcaProps = {
   id?: number | null
-  description: string
+  descricao: string
   createdAt?: Date
   updatedAt?: Date
   deletedAt?: Date | null
@@ -21,8 +21,8 @@ export class MarcaEntity extends Entity<MarcaProps> {
   }
 
   update (value: string): void {
-    MarcaEntity.validate({ ...this.props, description: value })
-    this.description = value
+    MarcaEntity.validate({ ...this.props, descricao: value })
+    this.descricao = value
   }
 
   activate (): void {
@@ -47,13 +47,13 @@ export class MarcaEntity extends Entity<MarcaProps> {
     return this.props.id ?? null
   }
 
-  private set description (value: string) {
-    this.props.description = value
+  private set descricao (value: string) {
+    this.props.descricao = value
     this.setUpdateAt()
   }
 
-  get description (): string {
-    return this.props.description
+  get descricao (): string {
+    return this.props.descricao
   }
 
   get createdAt (): Date {

@@ -12,7 +12,7 @@ describe('UnidadeMedidaEntity', () => {
   })
   test('Constructor method', () => {
     expect(UnidadeMedidaEntity.validate).toHaveBeenCalled()
-    expect(sut.description).toEqual(props.description)
+    expect(sut.descricao).toEqual(props.descricao)
     expect(sut.createdAt).toEqual(props.createdAt)
     expect(sut.createdAt).toBeInstanceOf(Date)
     expect(sut.deletedAt).toEqual(props.deletedAt)
@@ -40,10 +40,10 @@ describe('UnidadeMedidaEntity', () => {
     expect(sut.id).toEqual(props.id)
     expect(typeof sut.id).toEqual('string')
   })
-  test('Getter of description field', () => {
-    expect(sut.description).toBeDefined()
-    expect(sut.description).toEqual(props.description)
-    expect(typeof sut.description).toEqual('string')
+  test('Getter of descricao field', () => {
+    expect(sut.descricao).toBeDefined()
+    expect(sut.descricao).toEqual(props.descricao)
+    expect(typeof sut.descricao).toEqual('string')
   })
   test('Getter of createdAt field', () => {
     expect(sut.createdAt).toBeDefined()
@@ -76,17 +76,17 @@ describe('UnidadeMedidaEntity', () => {
     expect(typeof sut.active).toEqual('boolean')
     expect(sut.active).toEqual(true)
   })
-  test('Should update the description and updatedAt values', () => {
+  test('Should update the descricao and updatedAt values', () => {
     const initialUpdatedAt = sut.updatedAt
     const id = 'NU'
-    const description = 'New UnidadeMedida'
+    const descricao = 'New UnidadeMedida'
     sut.update({
-      description,
+      descricao,
       id
     })
 
     expect(sut.id).toBe(id)
-    expect(sut.description).toBe(description)
+    expect(sut.descricao).toBe(descricao)
     expect(sut.updatedAt).not.toBe(initialUpdatedAt)
   })
   test('Should activate the UnidadeMedidaEntity', () => {

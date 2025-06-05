@@ -4,7 +4,7 @@ import { Entity } from '@/domain/entities/module-common/entity'
 
 export type GrupoProps = {
   id?: number | null
-  description: string
+  descricao: string
   createdAt?: Date
   updatedAt?: Date
   deletedAt?: Date | null
@@ -21,8 +21,8 @@ export class GrupoEntity extends Entity<GrupoProps> {
   }
 
   update (value: string): void {
-    GrupoEntity.validate({ ...this.props, description: value })
-    this.description = value
+    GrupoEntity.validate({ ...this.props, descricao: value })
+    this.descricao = value
   }
 
   activate (): void {
@@ -47,13 +47,13 @@ export class GrupoEntity extends Entity<GrupoProps> {
     return this.props.id ?? null
   }
 
-  private set description (value: string) {
-    this.props.description = value
+  private set descricao (value: string) {
+    this.props.descricao = value
     this.setUpdateAt()
   }
 
-  get description (): string {
-    return this.props.description
+  get descricao (): string {
+    return this.props.descricao
   }
 
   get createdAt (): Date {

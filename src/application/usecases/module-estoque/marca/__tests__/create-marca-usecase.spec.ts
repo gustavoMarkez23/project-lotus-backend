@@ -16,18 +16,18 @@ const makeSut = (): SutType => {
   return { sut, createMarcaRepositoryStub }
 }
 describe('CreateMarcaUsecase', () => {
-  test('Should throw if description was not provided', async () => {
+  test('Should throw if descricao was not provided', async () => {
     const { sut } = makeSut()
-    const promise = sut.execute({ description: '' })
+    const promise = sut.execute({ descricao: '' })
     await expect(promise).rejects.toThrow(EntityValidationError)
   })
   test('Should call CreateMarcaRepository with correct params', async () => {
     const { sut, createMarcaRepositoryStub } = makeSut()
     const mockProps = mockMarcaProps({ id: null })
     const createSpy = jest.spyOn(createMarcaRepositoryStub, 'create')
-    await sut.execute({ description: mockProps.description })
+    await sut.execute({ descricao: mockProps.descricao })
     expect(createSpy).toHaveBeenCalledWith(expect.objectContaining({
-      description: mockProps.description
+      descricao: mockProps.descricao
     }))
   })
   test('Should throw if CreateMarcaRepository throws', async () => {
@@ -41,6 +41,6 @@ describe('CreateMarcaUsecase', () => {
     const mockProps = mockMarcaProps({ id: null })
     const marcaEntity = await sut.execute(mockProps)
     expect(marcaEntity.id).toBeDefined()
-    expect(marcaEntity.description).toEqual(mockProps.description)
+    expect(marcaEntity.descricao).toEqual(mockProps.descricao)
   })
 })

@@ -10,7 +10,7 @@ export class GrupoRules {
   @MaxLength(30)
   @IsString()
   @IsNotEmpty()
-    description!: string
+    descricao!: string
 
   @IsOptional()
   @IsBoolean()
@@ -28,8 +28,8 @@ export class GrupoRules {
   @IsOptional()
     deletedAt?: Date
 
-  constructor ({ id, active, createdAt, deletedAt, description, updatedAt }: GrupoProps) {
-    Object.assign(this, { id, description, active, createdAt, updatedAt, deletedAt })
+  constructor ({ id, active, createdAt, deletedAt, descricao, updatedAt }: GrupoProps) {
+    Object.assign(this, { id, descricao, active, createdAt, updatedAt, deletedAt })
   }
 }
 export class GrupoValidator extends ClassValidatorFields<GrupoProps> {

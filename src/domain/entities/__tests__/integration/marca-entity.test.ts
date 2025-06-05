@@ -6,13 +6,13 @@ describe('MarcaEntity', () => {
   describe('Contructor method', () => {
     test('Should throw an error when creating a marca with invalid descricao', () => {
       const mock = mockMarcaProps({})
-      expect(() => new MarcaEntity({ ...mock, description: null } as any)).toThrow(EntityValidationError)
+      expect(() => new MarcaEntity({ ...mock, descricao: null } as any)).toThrow(EntityValidationError)
 
-      expect(() => new MarcaEntity({ ...mock, description: '' })).toThrow(EntityValidationError)
+      expect(() => new MarcaEntity({ ...mock, descricao: '' })).toThrow(EntityValidationError)
 
-      expect(() => new MarcaEntity({ ...mock, description: 'a'.repeat(31) })).toThrow(EntityValidationError)
+      expect(() => new MarcaEntity({ ...mock, descricao: 'a'.repeat(31) })).toThrow(EntityValidationError)
 
-      expect(() => new MarcaEntity({ ...mock, description: 123 as any })).toThrow(EntityValidationError)
+      expect(() => new MarcaEntity({ ...mock, descricao: 123 as any })).toThrow(EntityValidationError)
     })
   })
 })

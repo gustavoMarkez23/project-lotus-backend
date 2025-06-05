@@ -4,7 +4,7 @@ import { Entity } from '@/domain/entities/module-common/entity'
 
 export type UnidadeMedidaProps = {
   id: string
-  description: string
+  descricao: string
   createdAt?: Date
   updatedAt?: Date
   deletedAt?: Date | null
@@ -48,8 +48,8 @@ export class UnidadeMedidaEntity extends Entity<UnidadeMedidaProps> {
     return this.props.id
   }
 
-  get description (): string {
-    return this.props.description
+  get descricao (): string {
+    return this.props.descricao
   }
 
   get createdAt (): Date {

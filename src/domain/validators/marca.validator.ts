@@ -10,7 +10,7 @@ export class MarcaRules {
   @MaxLength(30)
   @IsString()
   @IsNotEmpty()
-    description!: string
+    descricao!: string
 
   @IsOptional()
   @IsBoolean()
@@ -28,8 +28,8 @@ export class MarcaRules {
   @IsOptional()
     deletedAt?: Date
 
-  constructor ({ id, active, createdAt, deletedAt, description, updatedAt }: MarcaProps) {
-    Object.assign(this, { id, description, active, createdAt, updatedAt, deletedAt })
+  constructor ({ id, active, createdAt, deletedAt, descricao, updatedAt }: MarcaProps) {
+    Object.assign(this, { id, descricao, active, createdAt, updatedAt, deletedAt })
   }
 }
 export class MarcaValidator extends ClassValidatorFields<MarcaProps> {

@@ -1,10 +1,10 @@
 import { type MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
 
 export type InputCreateMarcaDto = {
-  description: string
+  descricao: string
 }
 export type CreateMarcaRepositoryDto = {
-  description: string
+  descricao: string
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -19,7 +19,7 @@ export type InputUpdateMarcaDto = {
 }
 export type OutputMarca = {
   id: number | null
-  description: string
+  descricao: string
   createdAt: Date
   updatedAt: Date | null
   deletedAt: Date | null

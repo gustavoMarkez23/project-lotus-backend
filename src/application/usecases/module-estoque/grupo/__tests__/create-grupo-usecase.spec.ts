@@ -16,18 +16,18 @@ const makeSut = (): SutType => {
   return { sut, createGrupoRepositoryStub }
 }
 describe('CreateGrupoUsecase', () => {
-  test('Should throw if description was not provided', async () => {
+  test('Should throw if descricao was not provided', async () => {
     const { sut } = makeSut()
-    const promise = sut.execute({ description: '' })
+    const promise = sut.execute({ descricao: '' })
     await expect(promise).rejects.toThrow(EntityValidationError)
   })
   test('Should call CreateGrupoRepository with correct params', async () => {
     const { sut, createGrupoRepositoryStub } = makeSut()
     const mockProps = mockGrupoProps({ id: null })
     const createSpy = jest.spyOn(createGrupoRepositoryStub, 'create')
-    await sut.execute({ description: mockProps.description })
+    await sut.execute({ descricao: mockProps.descricao })
     expect(createSpy).toHaveBeenCalledWith(expect.objectContaining({
-      description: mockProps.description
+      descricao: mockProps.descricao
     }))
   })
   test('Should throw if CreateGrupoRepository throws', async () => {
@@ -41,6 +41,6 @@ describe('CreateGrupoUsecase', () => {
     const mockProps = mockGrupoProps({ id: null })
     const entity = await sut.execute(mockProps)
     expect(entity.id).toBeDefined()
-    expect(entity.description).toEqual(mockProps.description)
+    expect(entity.descricao).toEqual(mockProps.descricao)
   })
 })
