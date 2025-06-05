@@ -35,9 +35,10 @@ describe('UnidadeMedidaEntity', () => {
     expect(sut.id).toEqual(props.id)
     expect(typeof sut.id).toEqual('string')
   })
-  test('Getter of id field should return null if not provided', () => {
-    const sut = new UnidadeMedidaEntity({ ...mockUnidadeMedidaProps({}), id: null })
-    expect(sut.id).toBeNull()
+  test('Getter of id field', () => {
+    expect(sut.id).toBeDefined()
+    expect(sut.id).toEqual(props.id)
+    expect(typeof sut.id).toEqual('string')
   })
   test('Getter of description field', () => {
     expect(sut.description).toBeDefined()

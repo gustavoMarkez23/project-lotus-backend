@@ -2,15 +2,22 @@ import { type UnidadeMedidaEntity } from '@/domain/entities/module-estoque/unida
 
 export type InputCreateUnidadeMedidaDto = {
   id: string
-  descricao: string
+  description: string
 }
-
+export type CreateUnidadeMedidaRepositoryDto = {
+  id: string
+  description: string
+  createdAt: Date
+  updatedAt: Date
+  deletedAt: Date | null
+  active: boolean
+}
 export type InputGetUnidadeMedidaDto = {
   id: string
 }
 export type InputUpdateUnidadeMedidaDto = {
   id: string
-  descricao: string
+  description: string
 }
 
 export type OutputUnidadeMedida = {

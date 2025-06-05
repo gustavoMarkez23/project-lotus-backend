@@ -6,7 +6,7 @@ export class UnidadeMedidaRules {
   @IsNotEmpty()
   @IsString()
   @MaxLength(2)
-    id?: string | null
+    id!: string
 
   @MaxLength(30)
   @IsString()

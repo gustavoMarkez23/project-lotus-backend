@@ -3,7 +3,7 @@ import { UnidadeMedidaValidatorFactory } from '@/domain/validators/unidade-medid
 import { Entity } from '@/domain/entities/module-common/entity'
 
 export type UnidadeMedidaProps = {
-  id: string | null
+  id: string
   description: string
   createdAt?: Date
   updatedAt?: Date
@@ -44,8 +44,8 @@ export class UnidadeMedidaEntity extends Entity<UnidadeMedidaProps> {
     this.props.updatedAt = new Date()
   }
 
-  get id (): string | null {
-    return this.props.id ?? null
+  get id (): string {
+    return this.props.id
   }
 
   get description (): string {
