@@ -4,7 +4,7 @@ import { CreateMarcaRequestDto } from '@/presentation/dtos/marca/create-marca-re
 import { MarcaPresenter } from '@/presentation/presenters/marca-presenter'
 import { CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
 import { type OutputGrupo } from '@/domain/dtos/module-estoque/grupo-dtos'
-import { type GrupoPresenter } from '@/presentation/presenters/grupo-presenter'
+import { GrupoPresenter } from '@/presentation/presenters/grupo-presenter'
 
 @ApiTags('grupos')
 @Controller('grupos')
@@ -18,7 +18,7 @@ export class GrupoController {
 
   @Post()
   @HttpCode(201)
-  @ApiResponse({ status: 201, description: 'Grupo criado' })
+  @ApiResponse({ status: 201, description: 'Grupo criado', type: GrupoPresenter })
   @ApiResponse({ status: 422, description: 'Corpo da requisição com dados inválidos' })
   @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
   async create (@Body() dto: CreateMarcaRequestDto): Promise<MarcaPresenter> {
