@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker'
-import { type UnidadeMedidaProps } from '@/domain/entities/module-estoque/unidade-medida.entity'
+import { UnidadeMedidaEntity, type UnidadeMedidaProps } from '@/domain/entities/module-estoque/unidade-medida.entity'
 
 export const mockUnidadeMedidaProps = (props: Partial<UnidadeMedidaProps>): UnidadeMedidaProps => ({
   id: props.id ?? faker.string.alpha({ length: { min: 2, max: 2 } }),
@@ -9,3 +9,5 @@ export const mockUnidadeMedidaProps = (props: Partial<UnidadeMedidaProps>): Unid
   deletedAt: props.deletedAt ?? null,
   active: props.active ?? true
 })
+
+export const mockUnidadeMedidaEntity = (): UnidadeMedidaEntity => new UnidadeMedidaEntity(mockUnidadeMedidaProps({}))
