@@ -17,6 +17,7 @@ export class MarcaController {
 
   @Post()
   @HttpCode(201)
+  @ApiResponse({ status: 201, description: 'Marca criada' })
   @ApiResponse({ status: 422, description: 'Corpo da requisição com dados inválidos' })
   @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
   async create (@Body() dto: CreateMarcaRequestDto): Promise<MarcaPresenter> {
