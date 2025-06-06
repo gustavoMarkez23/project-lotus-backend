@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker'
 import { GrupoEntity, type GrupoProps } from '@/domain/entities/module-estoque/grupo.entity'
+import { type OutputGrupo } from '@/domain/dtos/module-estoque/grupo-dtos'
 
 export const mockGrupoProps = (props: Partial<GrupoProps>): GrupoProps => ({
   id: props.id ?? null,
@@ -11,3 +12,12 @@ export const mockGrupoProps = (props: Partial<GrupoProps>): GrupoProps => ({
 })
 
 export const mockGrupoEntity = (): GrupoEntity => new GrupoEntity(mockGrupoProps({}))
+
+export const mockOutputGrupo = (): OutputGrupo => ({
+  id: faker.number.int(),
+  descricao: faker.person.firstName(),
+  active: true,
+  createdAt: faker.date.anytime(),
+  updatedAt: faker.date.anytime(),
+  deletedAt: null
+})
