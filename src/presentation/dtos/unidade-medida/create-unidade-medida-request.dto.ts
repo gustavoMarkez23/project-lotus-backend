@@ -10,7 +10,7 @@ export class CreateUnidadeMedidaRequestDto implements InputCreateUnidadeMedidaDt
   @IsNotEmpty()
   @MinLength(2)
   @MaxLength(2)
-    id: string = ''
+    codigo: string = ''
 
   @ApiProperty({
     description: 'Descrição'

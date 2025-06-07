@@ -21,7 +21,7 @@ export type InputUpdateUnidadeMedidaDto = {
 }
 
 export type OutputUnidadeMedida = {
-  codigo: string | null
+  codigo: string
   descricao: string
   createdAt: Date
   updatedAt: Date | null

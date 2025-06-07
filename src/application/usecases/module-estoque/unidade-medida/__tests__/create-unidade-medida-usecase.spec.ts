@@ -1,10 +1,10 @@
-import { mockCreateUnidadeMedidaRepository } from '@/application/mocks/mocks-unidade-medida'
 import { type CreateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/create-unidade-medida-repository'
 import { type CreateUnidadeMedida } from '@/domain/protocols/module-estoque/unidade-medida/create-unidade-medida'
 import { CreateUnidadeMedidaUsecase } from '@/application/usecases/module-estoque/unidade-medida/create-unidade-medida-usecase'
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { mockUnidadeMedidaProps } from '@/domain/mocks'
 import { throwError } from '@/domain/errors/mock-shared'
+import { mockCreateUnidadeMedidaRepository } from '@/application/mocks'
 
 type SutType = {
   sut: CreateUnidadeMedida
