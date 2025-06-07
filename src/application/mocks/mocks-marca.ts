@@ -1,9 +1,10 @@
 import { faker } from '@faker-js/faker'
 import { MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
-import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
 import { type InputCreateMarcaDto, type OutputMarca, type CreateMarcaRepositoryDto } from '@/domain/dtos/module-estoque/marca-dtos'
 import { type CreateMarca } from '@/domain/protocols/module-estoque/marca/create-marca'
-import { mockOutputMarca } from '@/domain/mocks'
+import { mockMarcaProps, mockOutputMarca } from '@/domain/mocks'
+import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
+import { type GetMarcaRepository } from '@/application/protocols/marca/get-marca-repository'
 
 export const mockCreateMarcaRepository = (): CreateMarcaRepository => {
   class CreateMarcaRepositoryStub implements CreateMarcaRepository {
@@ -12,6 +13,14 @@ export const mockCreateMarcaRepository = (): CreateMarcaRepository => {
     }
   }
   return new CreateMarcaRepositoryStub()
+}
+export const mockGetMarcaRepository = (): GetMarcaRepository => {
+  class GetMarcaRepositoryStub implements GetMarcaRepository {
+    async findById (id: number): Promise<MarcaEntity> {
+      return await Promise.resolve(new MarcaEntity(mockMarcaProps({ id })))
+    }
+  }
+  return new GetMarcaRepositoryStub()
 }
 
 export const mockCreateMarcaUsecase = (): CreateMarca => {

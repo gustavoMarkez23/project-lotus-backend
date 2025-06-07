@@ -1,8 +1,9 @@
-import { type CreateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/create-unidade-medida-repository'
+import { mockOutputUnidadeMedida, mockUnidadeMedidaProps } from '@/domain/mocks'
 import { UnidadeMedidaEntity } from '@/domain/entities/module-estoque/unidade-medida.entity'
-import { type InputCreateUnidadeMedidaDto, type OutputUnidadeMedida, type CreateUnidadeMedidaRepositoryDto } from '@/domain/dtos/module-estoque/unidade-medida-dtos'
 import { type CreateUnidadeMedida } from '@/domain/protocols/module-estoque/unidade-medida/create-unidade-medida'
-import { mockOutputUnidadeMedida } from '@/domain/mocks'
+import { type InputCreateUnidadeMedidaDto, type OutputUnidadeMedida, type CreateUnidadeMedidaRepositoryDto } from '@/domain/dtos/module-estoque/unidade-medida-dtos'
+import { type CreateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/create-unidade-medida-repository'
+import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/get-unidade-medida-repository'
 
 export const mockCreateUnidadeMedidaRepository = (): CreateUnidadeMedidaRepository => {
   class CreateUnidadeMedidaRepositoryStub implements CreateUnidadeMedidaRepository {
@@ -11,6 +12,14 @@ export const mockCreateUnidadeMedidaRepository = (): CreateUnidadeMedidaReposito
     }
   }
   return new CreateUnidadeMedidaRepositoryStub()
+}
+export const mockGetUnidadeMedidaRepository = (): GetUnidadeMedidaRepository => {
+  class GetUnidadeMedidaRepositoryStub implements GetUnidadeMedidaRepository {
+    async findByCodigo (codigo: string): Promise<UnidadeMedidaEntity | null> {
+      return await Promise.resolve(new UnidadeMedidaEntity(mockUnidadeMedidaProps({ codigo })))
+    }
+  }
+  return new GetUnidadeMedidaRepositoryStub()
 }
 
 export const mockCreateUnidadeMedidaUsecase = (): CreateUnidadeMedida => {

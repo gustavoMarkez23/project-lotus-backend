@@ -18,7 +18,7 @@ export type ProdutoProps = {
   createdAt?: Date
   updatedAt?: Date
   deletedAt?: Date | null
-  ativo?: boolean
+  active?: boolean
   grupo?: GrupoEntity
   marca?: MarcaEntity
 }
@@ -29,7 +29,7 @@ export class ProdutoEntity extends Entity<ProdutoProps> {
     ProdutoEntity.validate(props)
     this.props.createdAt = this.props.createdAt ?? new Date()
     this.props.updatedAt = this.props.updatedAt ?? new Date()
-    this.props.ativo = this.props.ativo ?? true
+    this.props.active = this.props.active ?? true
   }
 
   get id (): number | null {
@@ -88,12 +88,12 @@ export class ProdutoEntity extends Entity<ProdutoProps> {
     return this.props.deletedAt ?? null
   }
 
-  private set ativo (value: boolean) {
-    this.props.ativo = value
+  private set active (value: boolean) {
+    this.props.active = value
   }
 
-  get ativo (): boolean {
-    return this.props.ativo!
+  get active (): boolean {
+    return this.props.active!
   }
 
   update (fields: ProdutoUpdateProps): void {
@@ -104,15 +104,15 @@ export class ProdutoEntity extends Entity<ProdutoProps> {
   }
 
   activate (): void {
-    ProdutoEntity.validate({ ...this.props, ativo: true, deletedAt: null })
-    this.ativo = true
+    ProdutoEntity.validate({ ...this.props, active: true, deletedAt: null })
+    this.active = true
     this.deletedAt = null
     this.setUpdateAt()
   }
 
   inactive (): void {
-    ProdutoEntity.validate({ ...this.props, ativo: false, deletedAt: new Date() })
-    this.ativo = false
+    ProdutoEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
+    this.active = false
     this.deletedAt = new Date()
     this.setUpdateAt()
   }

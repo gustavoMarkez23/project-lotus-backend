@@ -53,7 +53,7 @@ export class ProdutoRules {
 
   @IsOptional()
   @IsBoolean()
-    ativo?: boolean
+    active?: boolean
 
   @IsDate()
   @IsOptional()

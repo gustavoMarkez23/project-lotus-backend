@@ -31,7 +31,7 @@ describe('ProdutoEntity', () => {
     expect(sut.deletedAt).toBeInstanceOf(Date)
     expect(sut.updatedAt).toEqual(props.updatedAt)
     expect(sut.updatedAt).toBeInstanceOf(Date)
-    expect(sut.ativo).toEqual(props.ativo)
+    expect(sut.active).toEqual(props.active)
   })
 
   test('Should set createdAt and updatedAt to current date if not provided', () => {
@@ -140,16 +140,16 @@ describe('ProdutoEntity', () => {
     expect(sut.updatedAt).toBeInstanceOf(Date)
   })
 
-  test('Getter of ativo field', () => {
-    expect(sut.ativo).toBeDefined()
-    expect(sut.ativo).toEqual(props.ativo)
-    expect(typeof sut.ativo).toEqual('boolean')
+  test('Getter of active field', () => {
+    expect(sut.active).toBeDefined()
+    expect(sut.active).toEqual(props.active)
+    expect(typeof sut.active).toEqual('boolean')
   })
 
-  test('Getter of ativo field should return true if not provided', () => {
-    const sut = new ProdutoEntity({ ...mockProdutoProps({}), ativo: null as any })
-    expect(sut.ativo).toBeDefined()
-    expect(sut.ativo).toEqual(true)
+  test('Getter of active field should return true if not provided', () => {
+    const sut = new ProdutoEntity({ ...mockProdutoProps({}), active: null as any })
+    expect(sut.active).toBeDefined()
+    expect(sut.active).toEqual(true)
   })
 
   test('Should update the descricao and updatedAt values', () => {
@@ -163,14 +163,14 @@ describe('ProdutoEntity', () => {
   test('Should activate the ProdutoEntity', () => {
     sut.activate()
 
-    expect(sut.ativo).toBe(true)
+    expect(sut.active).toBe(true)
     expect(sut.deletedAt).toBeNull()
   })
 
   test('Should inactivate the ProdutoEntity', () => {
     sut.inactive()
 
-    expect(sut.ativo).toBe(false)
+    expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)
   })
 })

@@ -218,12 +218,12 @@ describe('ProdutoValidator', () => {
       ])
     })
   })
-  describe('ativo', () => {
-    test('Should return error if ativo is not boolean', () => {
-      const isValid = sut.validate({ ...props, ativo: 10 as any })
+  describe('active', () => {
+    test('Should return error if active is not boolean', () => {
+      const isValid = sut.validate({ ...props, active: 10 as any })
       expect(isValid).toBeFalsy()
-      expect(sut.errors?.ativo).toStrictEqual([
-        'ativo must be a boolean value'
+      expect(sut.errors?.active).toStrictEqual([
+        'active must be a boolean value'
       ])
     })
   })

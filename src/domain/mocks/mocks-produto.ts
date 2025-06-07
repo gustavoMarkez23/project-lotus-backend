@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker'
-import { type ProdutoProps } from '@/domain/entities/module-common/produto.entity'
+import { ProdutoEntity, type ProdutoProps } from '@/domain/entities/module-common/produto.entity'
+import { type OutputProduto } from '@/domain/dtos/module-common/produto-dtos'
 
 export const mockProdutoProps = (props: Partial<ProdutoProps>): ProdutoProps => ({
   id: props.id ?? null,
@@ -15,5 +16,16 @@ export const mockProdutoProps = (props: Partial<ProdutoProps>): ProdutoProps => 
   createdAt: props.createdAt ?? faker.date.anytime(),
   updatedAt: props.updatedAt ?? faker.date.anytime(),
   deletedAt: props.deletedAt ?? null,
-  ativo: props.ativo ?? true
+  active: props.active ?? true
+})
+
+export const mockProdutoEntity = (): ProdutoEntity => new ProdutoEntity(mockProdutoProps({}))
+
+export const mockOutputProduto = (): OutputProduto => ({
+  ...mockProdutoProps({}),
+  id: faker.number.int(),
+  createdAt: faker.date.anytime(),
+  updatedAt: faker.date.anytime(),
+  deletedAt: null,
+  active: true
 })
