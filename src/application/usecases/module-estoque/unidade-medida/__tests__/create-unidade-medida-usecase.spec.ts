@@ -18,22 +18,22 @@ const makeSut = (): SutType => {
 describe('CreateUnidadeMedidaUsecase', () => {
   test('Should throw if descricao was not provided', async () => {
     const { sut } = makeSut()
-    const promise = sut.execute({ descricao: '', id: 'any_id' })
+    const promise = sut.execute({ descricao: '', codigo: 'any_id' })
     await expect(promise).rejects.toThrow(EntityValidationError)
   })
   test('Should throw if id was not provided', async () => {
     const { sut } = makeSut()
-    const promise = sut.execute({ descricao: 'any_descricao', id: '' })
+    const promise = sut.execute({ descricao: 'any_descricao', codigo: '' })
     await expect(promise).rejects.toThrow(EntityValidationError)
   })
   test('Should call CreateUnidadeMedidaRepository with correct params', async () => {
     const { sut, createUnidadeMedidaRepositoryStub } = makeSut()
     const mockProps = mockUnidadeMedidaProps({})
     const createSpy = jest.spyOn(createUnidadeMedidaRepositoryStub, 'create')
-    await sut.execute({ descricao: mockProps.descricao, id: mockProps.id })
+    await sut.execute({ descricao: mockProps.descricao, codigo: mockProps.codigo })
     expect(createSpy).toHaveBeenCalledWith(expect.objectContaining({
       descricao: mockProps.descricao,
-      id: mockProps.id
+      codigo: mockProps.codigo
     }))
   })
   test('Should throw if CreateUnidadeMedidaRepository throws', async () => {
@@ -47,8 +47,8 @@ describe('CreateUnidadeMedidaUsecase', () => {
     const { sut } = makeSut()
     const mockProps = mockUnidadeMedidaProps({ })
     const entity = await sut.execute(mockProps)
-    expect(entity.id).toBeDefined()
-    expect(entity.id).toEqual(mockProps.id)
+    expect(entity.codigo).toBeDefined()
+    expect(entity.codigo).toEqual(mockProps.codigo)
     expect(entity.descricao).toEqual(mockProps.descricao)
   })
 })

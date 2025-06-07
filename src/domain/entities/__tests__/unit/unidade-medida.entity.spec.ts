@@ -31,14 +31,14 @@ describe('UnidadeMedidaEntity', () => {
     expect(sut.updatedAt).toBeInstanceOf(Date)
   })
   test('Getter of unidade field', () => {
-    expect(sut.id).toBeDefined()
-    expect(sut.id).toEqual(props.id)
-    expect(typeof sut.id).toEqual('string')
+    expect(sut.codigo).toBeDefined()
+    expect(sut.codigo).toEqual(props.codigo)
+    expect(typeof sut.codigo).toEqual('string')
   })
-  test('Getter of id field', () => {
-    expect(sut.id).toBeDefined()
-    expect(sut.id).toEqual(props.id)
-    expect(typeof sut.id).toEqual('string')
+  test('Getter of codigo field', () => {
+    expect(sut.codigo).toBeDefined()
+    expect(sut.codigo).toEqual(props.codigo)
+    expect(typeof sut.codigo).toEqual('string')
   })
   test('Getter of descricao field', () => {
     expect(sut.descricao).toBeDefined()
@@ -78,14 +78,14 @@ describe('UnidadeMedidaEntity', () => {
   })
   test('Should update the descricao and updatedAt values', () => {
     const initialUpdatedAt = sut.updatedAt
-    const id = 'NU'
+    const codigo = 'NU'
     const descricao = 'New UnidadeMedida'
     sut.update({
       descricao,
-      id
+      codigo
     })
 
-    expect(sut.id).toBe(id)
+    expect(sut.codigo).toBe(codigo)
     expect(sut.descricao).toBe(descricao)
     expect(sut.updatedAt).not.toBe(initialUpdatedAt)
   })

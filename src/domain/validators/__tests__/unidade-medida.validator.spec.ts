@@ -11,7 +11,7 @@ describe('UnidadeMedidaValidator', () => {
   })
   describe('descricao field', () => {
     test('Should return error if no descricao provided', () => {
-      const isValid = sut.validate({ id: 'UN', descricao: '' })
+      const isValid = sut.validate({ codigo: 'UN', descricao: '' })
       expect(isValid).toBeFalsy()
       expect(sut.errors?.descricao).toStrictEqual([
         'descricao should not be empty'

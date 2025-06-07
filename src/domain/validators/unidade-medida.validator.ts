@@ -6,7 +6,7 @@ export class UnidadeMedidaRules {
   @IsNotEmpty()
   @IsString()
   @MaxLength(2)
-    id!: string
+    codigo!: string
 
   @MaxLength(30)
   @IsString()
@@ -29,8 +29,8 @@ export class UnidadeMedidaRules {
   @IsOptional()
     deletedAt?: Date
 
-  constructor ({ id, active, createdAt, deletedAt, descricao, updatedAt }: UnidadeMedidaProps) {
-    Object.assign(this, { id, descricao, active, createdAt, updatedAt, deletedAt })
+  constructor ({ codigo, active, createdAt, deletedAt, descricao, updatedAt }: UnidadeMedidaProps) {
+    Object.assign(this, { codigo, descricao, active, createdAt, updatedAt, deletedAt })
   }
 }
 

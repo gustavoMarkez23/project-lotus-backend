@@ -10,7 +10,7 @@ import { type CreateUnidadeMedidaRepositoryDto } from '@/domain/dtos/module-esto
 import { faker } from '@faker-js/faker'
 
 const createUnidadeMedidaMock = (): CreateUnidadeMedidaRepositoryDto => ({
-  id: faker.string.alpha({ length: { min: 2, max: 2 } }),
+  codigo: faker.string.alpha({ length: { min: 2, max: 2 } }),
   descricao: faker.person.firstName(),
   active: true,
   createdAt: new Date(),
@@ -42,7 +42,7 @@ describe('UnidadeMedidaPrismaRepository', () => {
       prismaMock.unidadeMedida.create.mockResolvedValueOnce(mockUnidadeMedida as any)
       const unidadeMedida = await sut.create(mockUnidadeMedida)
       expect(unidadeMedida).toBeTruthy()
-      expect(unidadeMedida.id).toEqual(mockUnidadeMedida.id)
+      expect(unidadeMedida.codigo).toEqual(mockUnidadeMedida.codigo)
       expect(unidadeMedida.descricao).toEqual(mockUnidadeMedida.descricao)
       expect(unidadeMedida.createdAt).toEqual(mockUnidadeMedida.createdAt)
     })

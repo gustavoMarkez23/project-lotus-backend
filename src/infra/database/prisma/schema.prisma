@@ -33,7 +33,7 @@ model Grupo {
 }
 
 model UnidadeMedida {
-  id        String    @id @map("ID_UNIDADEMEDIDA")
+  codigo    String    @id @map("ID_UNIDADEMEDIDA")
   descricao String    @map("DESCRICAO")
   active    Boolean   @default(true) @map("ACTIVE")
   createdAt DateTime  @default(now()) @map("CREATED_AT")
@@ -62,7 +62,7 @@ model Produto {
   idMarca         Int           @map("ID_MARCA")
   marca           Marca         @relation(fields: [idMarca], references: [id])
   idUnidadeMedida String        @map("ID_UNIDADEMEDIDA")
-  unidadeMedida   UnidadeMedida @relation(fields: [idUnidadeMedida], references: [id])
+  unidadeMedida   UnidadeMedida @relation(fields: [idUnidadeMedida], references: [codigo])
 
   @@map("PRODUTO")
 }
