@@ -50,7 +50,7 @@ model Produto {
   active          Boolean   @default(true) @map("ACTIVE")
   valorVendaVista Decimal   @map("VALORVENDAVISTA")
   valorVendaPrazo Decimal   @map("VALORVENDAPRAZO")
-  codigoBarra     String?   @map("CODIGOBARRA")
+  codigoBarra     String    @map("CODIGOBARRA")
   valorCusto      Decimal   @map("VALORCUSTO")
   margemLucro     Decimal   @map("MARGEMLUCRO")
   createdAt       DateTime  @default(now()) @map("CREATED_AT")

@@ -37,7 +37,7 @@ describe('UnidadeMedidaPrismaRepository', () => {
       const promise = sut.create(mockUnidadeMedidaEntity())
       await expect(promise).rejects.toThrow()
     })
-    test('Should return a MarcaEntity on success', async () => {
+    test('Should return a UnidadeMedidaEntity on success', async () => {
       const mockUnidadeMedida = createUnidadeMedidaMock()
       prismaMock.unidadeMedida.create.mockResolvedValueOnce(mockUnidadeMedida as any)
       const unidadeMedida = await sut.create(mockUnidadeMedida)
