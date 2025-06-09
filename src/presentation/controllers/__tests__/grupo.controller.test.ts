@@ -5,7 +5,7 @@ import { mockCreateGrupoUsecase } from '@/application/mocks'
 import { applyGlobalConfig } from '@/global-config'
 import { mockOutputGrupo } from '@/domain/mocks'
 import { type CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
-import { GrupoController } from '@/presentation/controllers/module-estoque/grupo.controller'
+import { GrupoController } from '@/presentation/controllers/grupo.controller'
 
 describe('GrupoController', () => {
   let app: INestApplication

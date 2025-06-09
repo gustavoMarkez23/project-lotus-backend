@@ -3,7 +3,7 @@ import { mockCreateUnidadeMedidaUsecase } from '@/application/mocks'
 import { type CreateUnidadeMedida } from '@/domain/protocols/module-estoque/unidade-medida/create-unidade-medida'
 import { type INestApplication } from '@nestjs/common'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { UnidadeMedidaController } from '@/presentation/controllers/module-estoque/unidade-medida.controller'
+import { UnidadeMedidaController } from '@/presentation/controllers/unidade-medida.controller'
 import { applyGlobalConfig } from '@/global-config'
 import { faker } from '@faker-js/faker'
 import { type CreateUnidadeMedidaRequestDto } from '@/presentation/dtos/unidade-medida/create-unidade-medida-request.dto'
@@ -54,38 +54,38 @@ describe('UnidadeMedidaController', () => {
         .send(mockInvalidRequest)
         .expect(422)
     })
-  })
-  test('Should return 422 when non-allowed fields are sent', async () => {
-    const createDto = { ...mockRequest, invalidField: 'not allowed' }
+    test('Should return 422 when non-allowed fields are sent', async () => {
+      const createDto = { ...mockRequest, invalidField: 'not allowed' }
 
-    const response = await request(app.getHttpServer())
-      .post(endpoint)
-      .send(createDto)
-      .expect(422)
+      const response = await request(app.getHttpServer())
+        .post(endpoint)
+        .send(createDto)
+        .expect(422)
 
-    expect(response.body.message).toContain('property invalidField should not exist')
-  })
-  test('Should return internal server error (500) if an unexpected exception occurs', async () => {
-    const createDto = mockRequest
+      expect(response.body.message).toContain('property invalidField should not exist')
+    })
+    test('Should return internal server error (500) if an unexpected exception occurs', async () => {
+      const createDto = mockRequest
 
-    jest.spyOn(createUnidadeMedidaUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+      jest.spyOn(createUnidadeMedidaUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
 
-    const response = await request(app.getHttpServer())
-      .post(endpoint)
-      .send(createDto)
-      .expect(500)
+      const response = await request(app.getHttpServer())
+        .post(endpoint)
+        .send(createDto)
+        .expect(500)
 
-    expect(response.body.message).toBe('Internal server error')
-  })
-  test('Should create a new unidade de medida with success', async () => {
-    const mockUnidadeMedidaOutput = mockOutputUnidadeMedida()
-    const createUnidadeMedidaDto = { descricao: mockUnidadeMedidaOutput.descricao, codigo: mockUnidadeMedidaOutput.codigo }
+      expect(response.body.message).toBe('Internal server error')
+    })
+    test('Should create a new unidade de medida with success', async () => {
+      const mockUnidadeMedidaOutput = mockOutputUnidadeMedida()
+      const createUnidadeMedidaDto = { descricao: mockUnidadeMedidaOutput.descricao, codigo: mockUnidadeMedidaOutput.codigo }
 
-    await request(app.getHttpServer())
-      .post(endpoint)
-      .send(createUnidadeMedidaDto)
-      .expect(201)
+      await request(app.getHttpServer())
+        .post(endpoint)
+        .send(createUnidadeMedidaDto)
+        .expect(201)
 
-    expect(createUnidadeMedidaUsecaseStub.execute).toHaveBeenCalledWith(createUnidadeMedidaDto)
+      expect(createUnidadeMedidaUsecaseStub.execute).toHaveBeenCalledWith(createUnidadeMedidaDto)
+    })
   })
 })

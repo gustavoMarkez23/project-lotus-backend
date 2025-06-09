@@ -1,7 +1,7 @@
 import * as request from 'supertest'
 import { type INestApplication } from '@nestjs/common'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { MarcaController } from '@/presentation/controllers/module-estoque/marca.controller'
+import { MarcaController } from '@/presentation/controllers/marca.controller'
 import { type CreateMarca } from '@/domain/protocols/module-estoque/marca/create-marca'
 import { mockCreateMarcaUsecase } from '@/application/mocks'
 import { applyGlobalConfig } from '@/global-config'

@@ -2,7 +2,7 @@ import { type CreateMarcaRepository } from '@/application/protocols/marca/create
 import { CreateMarcaUsecase } from '@/application/usecases/module-estoque/marca/create-marca-usecase'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { MarcaPrismaRepository } from '@/infra/database/repositories/marca/marca-prisma-repository'
-import { MarcaController } from '@/presentation/controllers/module-estoque/marca.controller'
+import { MarcaController } from '@/presentation/controllers/marca.controller'
 import { Module } from '@nestjs/common'
 
 @Module({

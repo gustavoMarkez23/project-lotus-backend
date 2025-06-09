@@ -1,7 +1,9 @@
-import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
-import { type CreateProdutoRepository } from '../protocols/produto/create-produto-repository'
-import { type CreateProdutoRepositoryDto } from '@/domain/dtos/module-common/produto-dtos'
 import { faker } from '@faker-js/faker'
+import { mockOutputProduto } from '@/domain/mocks'
+import { type InputCreateProdutoDto, type OutputProduto, type CreateProdutoRepositoryDto } from '@/domain/dtos/module-common/produto-dtos'
+import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
+import { type CreateProduto } from '@/domain/protocols/module-common/produto/create-produto'
+import { type CreateProdutoRepository } from '@/application/protocols/produto/create-produto-repository'
 
 export const mockCreateProdutoRepository = (): CreateProdutoRepository => {
   class CreateProdutoRepositoryStub implements CreateProdutoRepository {
@@ -10,4 +12,13 @@ export const mockCreateProdutoRepository = (): CreateProdutoRepository => {
     }
   }
   return new CreateProdutoRepositoryStub()
+}
+
+export const mockCreateProdutoUsecase = (): CreateProduto => {
+  class CreateProdutoUsecaseStub implements CreateProduto {
+    async execute (input: InputCreateProdutoDto): Promise<OutputProduto> {
+      return mockOutputProduto()
+    }
+  }
+  return new CreateProdutoUsecaseStub()
 }

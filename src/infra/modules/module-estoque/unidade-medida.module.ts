@@ -2,7 +2,7 @@ import { type CreateUnidadeMedidaRepository } from '@/application/protocols/unid
 import { CreateUnidadeMedidaUsecase } from '@/application/usecases/module-estoque/unidade-medida/create-unidade-medida-usecase'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { UnidadeMedidaPrismaRepository } from '@/infra/database/repositories/unidade-medida/unidade-medida-prisma-repository'
-import { UnidadeMedidaController } from '@/presentation/controllers/module-estoque/unidade-medida.controller'
+import { UnidadeMedidaController } from '@/presentation/controllers/unidade-medida.controller'
 import { Module } from '@nestjs/common'
 
 @Module({

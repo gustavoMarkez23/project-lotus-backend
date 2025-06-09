@@ -2,7 +2,7 @@ import { type CreateGrupoRepository } from '@/application/protocols/grupo/create
 import { CreateGrupoUsecase } from '@/application/usecases/module-estoque/grupo/create-grupo-usecase'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { GrupoPrismaRepository } from '@/infra/database/repositories/grupo/grupo-prisma-repository'
-import { GrupoController } from '@/presentation/controllers/module-estoque/grupo.controller'
+import { GrupoController } from '@/presentation/controllers/grupo.controller'
 import { Module } from '@nestjs/common'
 
 @Module({
