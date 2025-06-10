@@ -1,4 +1,4 @@
-import { EnvConfigModule } from '@/infra/modules/common/env-config.module'
+import { EnvConfigModule } from '@/infra/modules/module-common/env-config.module'
 import { Test, type TestingModule } from '@nestjs/testing'
 import { EnvConfigService } from '@/infra/config/env-config/env-config.service'
 
