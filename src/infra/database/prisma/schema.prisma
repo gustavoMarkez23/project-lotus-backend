@@ -66,3 +66,15 @@ model Produto {
 
   @@map("PRODUTO")
 }
+
+model NaturezaOperacao {
+  id        Int       @id @default(autoincrement()) @map("ID_NATUREZAOPERACAO")
+  descricao String    @map("DESCRICAO")
+  cfop      String    @map("CFOP") @db.VarChar(4)
+  active    Boolean   @default(true) @map("ACTIVE")
+  createdAt DateTime  @default(now()) @map("CREATED_AT")
+  updatedAt DateTime  @updatedAt @map("UPDATED_AT")
+  deletedAt DateTime? @map("DELETED_AT")
+
+  @@map("NATUREZAOPERACAO")
+}
