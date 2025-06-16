@@ -1,6 +1,8 @@
 import { type CreateNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/create-natureza-operacao-repository'
 import { NaturezaOperacaoEntity } from '@/domain/entities/module-common/natureza-operacao.entity'
-import { type CreateNaturezaOperacaoRepositoryDto } from '@/domain/dtos/module-common/natureza-operacao-dtos'
+import { type InputCreateNaturezaOperacaoDto, type OutputNaturezaOperacao, type CreateNaturezaOperacaoRepositoryDto } from '@/domain/dtos/module-common/natureza-operacao-dtos'
+import { type CreateNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/create-natureza-operacao'
+import { mockOutputNaturezaOperacao } from '@/domain/mocks'
 
 export const mockCreateNaturezaOperacaoRepository = (): CreateNaturezaOperacaoRepository => {
   class CreateNaturezaOperacaoRepositoryStub implements CreateNaturezaOperacaoRepository {
@@ -19,11 +21,11 @@ export const mockCreateNaturezaOperacaoRepository = (): CreateNaturezaOperacaoRe
 //   return new GetUnidadeMedidaRepositoryStub()
 // }
 
-// export const mockCreateUnidadeMedidaUsecase = (): CreateUnidadeMedida => {
-//   class CreateUnidadeMedidaUsecaseStub implements CreateUnidadeMedida {
-//     async execute (input: InputCreateUnidadeMedidaDto): Promise<OutputUnidadeMedida> {
-//       return mockOutputUnidadeMedida()
-//     }
-//   }
-//   return new CreateUnidadeMedidaUsecaseStub()
-// }
+export const mockCreateNaturezaOperacaoUsecase = (): CreateNaturezaOperacao => {
+  class CreateNaturezaOperacaoUsecaseStub implements CreateNaturezaOperacao {
+    async execute (input: InputCreateNaturezaOperacaoDto): Promise<OutputNaturezaOperacao> {
+      return mockOutputNaturezaOperacao()
+    }
+  }
+  return new CreateNaturezaOperacaoUsecaseStub()
+}

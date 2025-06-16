@@ -1,5 +1,5 @@
 import { type DynamicModule, Module } from '@nestjs/common'
-import { EnvConfigModule } from '@/infra/modules/module-common/env-config.module'
+import { EnvConfigModule } from '@/presentation/modules/module-common/env-config.module'
 import { EnvConfigService } from '@/infra/config/env-config/env-config.service'
 import { type PrismaClient } from '@prisma/client'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
