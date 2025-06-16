@@ -5,7 +5,8 @@ module.exports = {
   ],
   coverageDirectory: 'coverage',
   testEnvironment: 'node',
-  // setupFilesAfterEnv: ['<rootDir>/src/infra/helpers/prisma-helper-mock.ts'],
+  setupFiles: ['reflect-metadata'],
+  setupFilesAfterEnv: ['<rootDir>/src/infra/helpers/prisma-helper-mock.ts'],
   coveragePathIgnorePatterns: [
     'src/.+/index.ts'
   ],
