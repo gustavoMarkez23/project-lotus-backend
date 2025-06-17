@@ -1,14 +1,7 @@
 import { faker } from '@faker-js/faker'
-import { type CompraProps, MetodoPagamento, SituacaoCompra } from '@/domain/entities/module-estoque/compra.entity'
-import { CompraItemEntity, type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
+import { MetodoPagamento, SituacaoCompra, type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
+import { mockCompraItem } from '@/domain/mocks'
 
-export const mockCompraItem = (): CompraItemEntity => new CompraItemEntity(mockCompraItemProps({}))
-export const mockCompraItemProps = (props: Partial<CompraItemProps>): CompraItemProps => ({
-  id: props.id ?? null,
-  idProduto: props.idProduto ?? faker.number.int(),
-  quantidade: props.quantidade ?? faker.number.float({ min: 1, max: 100, fractionDigits: 2 }),
-  valorUnitario: props.valorUnitario ?? faker.number.float({ min: 1, max: 1000, fractionDigits: 2 })
-})
 export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   id: props.id ?? null,
   idNaturezaOperacao: props.idNaturezaOperacao ?? faker.number.int(),
@@ -26,9 +19,7 @@ export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   deletedAt: props.deletedAt ?? null,
   active: props.active ?? true,
 
-  itens: [
-    mockCompraItem(), mockCompraItem()
-  ]
+  itens: props.itens ?? [mockCompraItem(), mockCompraItem()]
 })
 
 // export const mockMarcaEntity = (): MarcaEntity => new MarcaEntity(mockMarcaProps({}))

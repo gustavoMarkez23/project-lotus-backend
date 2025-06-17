@@ -1,7 +1,6 @@
-import 'reflect-metadata'
 import { type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
-import { mockCompraProps } from '@/domain/mocks'
-import { type CompraValidator, CompraValidatorFactory } from '@/domain/validators/compra-validator'
+import { CompraRules, type CompraValidator, CompraValidatorFactory } from '@/domain/validators/compra-validator'
+import { mockCompraProps } from '@/domain/mocks/mocks-compra'
 
 describe('CompraValidator', () => {
   let sut: CompraValidator
@@ -167,9 +166,9 @@ describe('CompraValidator', () => {
       ])
     })
   })
-  // test('Valid case for grupo ValidatorClass', () => {
-  //   const isValid = sut.validate(props)
-  //   expect(isValid).toBeTruthy()
-  //   expect(sut.validatedData).toStrictEqual(new CompraRules(props))
-  // })
+  test('Valid case for compra ValidatorClass', () => {
+    const isValid = sut.validate(props)
+    expect(isValid).toBeTruthy()
+    expect(sut.validatedData).toStrictEqual(new CompraRules(props))
+  })
 })

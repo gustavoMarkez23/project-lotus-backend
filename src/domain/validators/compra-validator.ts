@@ -1,7 +1,7 @@
-import { IsBoolean, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, Min, ValidateNested } from 'class-validator'
-import { type CompraProps, MetodoPagamento, SituacaoCompra } from '@/domain/entities/module-estoque/compra.entity'
-import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
+import { IsBoolean, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, Min } from 'class-validator'
 import { Type } from 'class-transformer'
+import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
+import { type CompraProps, MetodoPagamento, SituacaoCompra } from '@/domain/entities/module-estoque/compra.entity'
 import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 
 export class CompraRules {
@@ -14,7 +14,6 @@ export class CompraRules {
     idNaturezaOperacao!: number
 
   @IsDate()
-  @Type(() => Date)
   @IsNotEmpty()
     dataCompra!: Date
 
@@ -41,7 +40,6 @@ export class CompraRules {
   @IsOptional()
     valorOutrasDespesas!: number
 
-  @ValidateNested({ each: true })
   @Type(() => CompraItemEntity)
   @IsOptional()
     itens!: CompraItemEntity[]
@@ -51,12 +49,10 @@ export class CompraRules {
     active?: boolean
 
   @IsDate()
-  @Type(() => Date)
   @IsOptional()
     createdAt?: Date
 
   @IsDate()
-  @Type(() => Date)
   @IsOptional()
     updatedAt?: Date
 

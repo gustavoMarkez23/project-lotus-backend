@@ -1,11 +1,29 @@
-import { Entity } from '../module-common/entity'
-import { type CompraItemEntity } from './compra-item.entity'
+import { CompraValidatorFactory } from '@/domain/validators/compra-validator'
+import { Entity } from '@/domain/entities/module-common/entity'
+import { type CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
+import { EntityValidationError } from '@/domain/errors/validation-error'
+
+// export const SituacaoCompra = {
+//   ORCAMENTO: 'ORCAMENTO',
+//   FINALIZADA: 'FINALIZADA',
+//   CANCELADA: 'CANCELADA'
+// } as const
+
+// export type SituacaoCompra = typeof SituacaoCompra[keyof typeof SituacaoCompra]
+
+// export const MetodoPagamento = {
+//   VISTA: 'VISTA',
+//   PRAZO: 'PRAZO'
+// } as const
+
+// export type MetodoPagamento = typeof MetodoPagamento[keyof typeof MetodoPagamento]
 
 export enum SituacaoCompra {
   ORCAMENTO = 'ORCAMENTO',
   FINALIZADA = 'FINALIZADA',
   CANCELADA = 'CANCELADA'
 }
+
 export enum MetodoPagamento {
   VISTA = 'VISTA',
   PRAZO = 'PRAZO'
@@ -34,10 +52,10 @@ export type CompraProps = {
   active?: boolean
 }
 export class CompraEntity extends Entity<CompraProps> {
-  constructor (props: CompraProps) {
+  constructor (protected readonly props: CompraProps) {
     super(props)
-    // CompraEntity.validate(props)
-    this.props.situacao = this.props.situacao ?? 'ORCAMENTO'
+    this.props.situacao = this.props.situacao ?? SituacaoCompra.ORCAMENTO
+    CompraEntity.validate(props)
     this.props.valorDesconto = this.props.valorDesconto ?? 0
     this.props.valorFrete = this.props.valorFrete ?? 0
     this.props.valorOutrasDespesas = this.props.valorOutrasDespesas ?? 0
@@ -46,12 +64,14 @@ export class CompraEntity extends Entity<CompraProps> {
     this.props.updatedAt = this.props.updatedAt ?? new Date()
     this.props.active = this.props.active ?? true
   }
-  // static validate (props: CompraProps): void {
-  //   const validator = CompraValidatorFactory()
-  //   const isValid = validator.validate(props)
-  //   if (!isValid) {
-  //     const errors = validator.errors!
-  //     throw new EntityValidationError(errors)
-  //   }
-  // }
+
+  static validate (props: CompraProps): void {
+    const validator = CompraValidatorFactory()
+    const isValid = validator.validate(props)
+    console.log(validator)
+    if (!isValid) {
+      const errors = validator.errors!
+      throw new EntityValidationError(errors)
+    }
+  }
 }

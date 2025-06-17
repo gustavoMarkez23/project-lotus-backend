@@ -5,7 +5,7 @@ module.exports = {
   ],
   coverageDirectory: 'coverage',
   testEnvironment: 'node',
-  setupFiles: ['reflect-metadata'],
+  setupFiles: ['<rootDir>/jest.setup.ts'],
   setupFilesAfterEnv: ['<rootDir>/src/infra/helpers/prisma-helper-mock.ts'],
   coveragePathIgnorePatterns: [
     'src/.+/index.ts'

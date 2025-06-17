@@ -14,7 +14,7 @@ const compat = new FlatCompat({
 export default [{
     ignores: ["**/node_modules", "**/dist", "./data", "./husky", "**/mysql_data"],
 }, ...compat.extends("standard-with-typescript"), {
-    files: ["**/*.ts"],
+    files: ["**/*.ts", "jest.setup.ts"],
     languageOptions: {
         ecmaVersion: 5,
         sourceType: "script",
