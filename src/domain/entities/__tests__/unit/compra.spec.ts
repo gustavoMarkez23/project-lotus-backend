@@ -31,6 +31,25 @@ describe('CompraEntity', () => {
     expect(sut.active).toEqual(props.active)
   })
 
+  describe('addItem()', () => {
+    test('Should create a new item if product does not exist', () => {
+      const sut = new CompraEntity({ ...mockCompraProps({}), itens: [] })
+      for (let i = 0; i < 2; i++) { sut.addItem(faker.number.int(), faker.number.int(), faker.number.int()) }
+
+      expect(sut.itens).toHaveLength(2)
+    })
+    test('Should update quantity of product with same id and price', () => {
+      const sut = new CompraEntity({ ...mockCompraProps({}), itens: [] })
+      sut
+        .addItem(1, 2, 3)
+        .addItem(1, 2, 3)
+        .addItem(1, 2, 2)
+
+      expect(sut.itens).toHaveLength(2)
+      expect(sut.itens[0].quantidade).toBe(4)
+    })
+  })
+
   test('Should set createdAt and updatedAt to current date if not provided', () => {
     const mockPropsWithoutDates = { ...mockCompraProps({}), createdAt: undefined, updatedAt: undefined }
     const sut = new CompraEntity(mockPropsWithoutDates)

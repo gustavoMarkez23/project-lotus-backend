@@ -1,6 +1,6 @@
 import { CompraValidatorFactory } from '@/domain/validators/compra-validator'
 import { Entity } from '@/domain/entities/module-common/entity'
-import { type CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
+import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { type MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
@@ -41,11 +41,15 @@ export class CompraEntity extends Entity<CompraProps> {
     this.props.active = this.props.active ?? true
   }
 
-  // addItem (idProduto: number, quantidade: number, valorUnitario: number): this {
-  //   const item = new CompraItemEntity({ idProduto, quantidade, valorUnitario })
-  //   this.props.itens?.push(item)
-  //   return this
-  // }
+  addItem (idProduto: number, quantidade: number, valorUnitario: number): this {
+    const existinsItens = this.itens.find(item => item.idProduto === idProduto && item.valorUnitario === valorUnitario)
+    if (!existinsItens) {
+      const item = new CompraItemEntity({ idProduto, quantidade, valorUnitario })
+      this.props.itens?.push(item)
+    } else { existinsItens.update(existinsItens.quantidade + quantidade, valorUnitario) }
+
+    return this
+  }
 
   get id (): number | null {
     return this.props.id ?? null
