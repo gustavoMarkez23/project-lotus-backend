@@ -30,8 +30,8 @@ export type CompraProps = {
 export class CompraEntity extends Entity<CompraProps> {
   constructor (protected readonly props: CompraProps) {
     super(props)
-    this.props.situacao = this.props.situacao ?? SituacaoCompra.ORCAMENTO
     CompraEntity.validate(props)
+    this.props.situacao = this.props.situacao ?? SituacaoCompra.ORCAMENTO
     this.props.valorDesconto = this.props.valorDesconto ?? 0
     this.props.valorFrete = this.props.valorFrete ?? 0
     this.props.valorOutrasDespesas = this.props.valorOutrasDespesas ?? 0
@@ -46,6 +46,54 @@ export class CompraEntity extends Entity<CompraProps> {
   //   this.props.itens?.push(item)
   //   return this
   // }
+
+  get id (): number | null {
+    return this.props.id ?? null
+  }
+
+  get idNaturezaOperacao (): number {
+    return this.props.idNaturezaOperacao
+  }
+
+  get dataCompra (): Date {
+    return this.props.dataCompra
+  }
+
+  get situacao (): SituacaoCompra {
+    return this.props.situacao
+  }
+
+  get metodoPagamento (): MetodoPagamento {
+    return this.props.metodoPagamento
+  }
+
+  get valorDesconto (): number {
+    return this.props.valorDesconto ?? 0
+  }
+
+  get valorFrete (): number {
+    return this.props.valorFrete ?? 0
+  }
+
+  get valorOutrasDespesas (): number {
+    return this.props.valorOutrasDespesas ?? 0
+  }
+
+  get createdAt (): Date {
+    return this.props.createdAt!
+  }
+
+  get updatedAt (): Date {
+    return this.props.updatedAt!
+  }
+
+  get deletedAt (): Date | null {
+    return this.props.deletedAt ?? null
+  }
+
+  get active (): boolean {
+    return this.props.active!
+  }
 
   static validate (props: CompraProps): void {
     const validator = CompraValidatorFactory()
