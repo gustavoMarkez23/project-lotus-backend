@@ -1,4 +1,4 @@
-import { mockCompraProps } from '@/domain/mocks'
+import { mockCompraItem, mockCompraProps } from '@/domain/mocks'
 import { CompraEntity, type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { faker } from '@faker-js/faker'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
@@ -21,6 +21,7 @@ describe('CompraEntity', () => {
     expect(sut.valorDesconto).toEqual(props.valorDesconto)
     expect(sut.valorFrete).toEqual(props.valorFrete)
     expect(sut.valorOutrasDespesas).toEqual(props.valorOutrasDespesas)
+    expect(sut.itens).toEqual(props.itens)
     expect(sut.createdAt).toEqual(props.createdAt)
     expect(sut.createdAt).toBeInstanceOf(Date)
     expect(sut.deletedAt).toEqual(props.deletedAt)
@@ -121,6 +122,19 @@ describe('CompraEntity', () => {
     expect(sut.valorOutrasDespesas).toBeDefined()
     expect(sut.valorOutrasDespesas).toEqual(props.valorOutrasDespesas)
     expect(typeof sut.valorOutrasDespesas).toEqual('number')
+  })
+
+  test('Getter of itens field', () => {
+    const props = { ...mockCompraProps({}), itens: [mockCompraItem(), mockCompraItem()] }
+    const sut = new CompraEntity(props)
+    expect(sut.itens).toBeDefined()
+    expect(sut.itens).toEqual(props.itens)
+    expect(sut.itens.length).toBe(2)
+  })
+
+  test('Getter of itens field should return empty array if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), itens: null as any })
+    expect(sut.itens.length).toEqual(0)
   })
 
   test('Getter of createdAt field', () => {

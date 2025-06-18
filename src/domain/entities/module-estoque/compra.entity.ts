@@ -79,6 +79,10 @@ export class CompraEntity extends Entity<CompraProps> {
     return this.props.valorOutrasDespesas ?? 0
   }
 
+  get itens (): CompraItemEntity[] {
+    return this.props.itens ?? []
+  }
+
   get createdAt (): Date {
     return this.props.createdAt!
   }
