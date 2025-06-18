@@ -42,12 +42,17 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   addItem (idProduto: number, quantidade: number, valorUnitario: number): this {
-    const existinsItens = this.itens.find(item => item.idProduto === idProduto && item.valorUnitario === valorUnitario)
+    const existinsItens = this.itens.find(item => item.idProduto === idProduto)
     if (!existinsItens) {
       const item = new CompraItemEntity({ idProduto, quantidade, valorUnitario })
       this.props.itens?.push(item)
     } else { existinsItens.update(existinsItens.quantidade + quantidade, valorUnitario) }
 
+    return this
+  }
+
+  removeItem (idProduto): this {
+    this.props.itens = this.itens.filter(item => item.idProduto !== idProduto)
     return this
   }
 

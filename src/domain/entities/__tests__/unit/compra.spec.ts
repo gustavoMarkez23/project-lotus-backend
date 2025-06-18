@@ -38,15 +38,24 @@ describe('CompraEntity', () => {
 
       expect(sut.itens).toHaveLength(2)
     })
-    test('Should update quantity of product with same id and price', () => {
+    test('Should update quantity of product with same id', () => {
       const sut = new CompraEntity({ ...mockCompraProps({}), itens: [] })
       sut
         .addItem(1, 2, 3)
         .addItem(1, 2, 3)
-        .addItem(1, 2, 2)
+        .addItem(2, 2, 2)
 
       expect(sut.itens).toHaveLength(2)
       expect(sut.itens[0].quantidade).toBe(4)
+    })
+  })
+
+  describe('removeItem()', () => {
+    test('Should remove item correctly', () => {
+      const itens = [mockCompraItem(), mockCompraItem(), mockCompraItem()]
+      const sut = new CompraEntity({ ...mockCompraProps({}), itens })
+      sut.removeItem(itens[0].idProduto)
+      expect(sut.itens).toHaveLength(2)
     })
   })
 
