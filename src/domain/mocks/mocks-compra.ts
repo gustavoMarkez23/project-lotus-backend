@@ -1,6 +1,8 @@
 import { faker } from '@faker-js/faker'
-import { MetodoPagamento, SituacaoCompra, type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
+import { type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { mockCompraItem } from '@/domain/mocks'
+import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
+import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 
 export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   id: props.id ?? null,
