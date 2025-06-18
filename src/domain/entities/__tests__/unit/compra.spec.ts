@@ -1,6 +1,7 @@
 import { mockCompraProps } from '@/domain/mocks'
 import { CompraEntity, type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { faker } from '@faker-js/faker'
+import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 
 jest.mock('@/domain/validators/compra-validator')
 describe('CompraEntity', () => {
@@ -66,9 +67,60 @@ describe('CompraEntity', () => {
     expect(sut.dataCompra).toBeInstanceOf(Date)
   })
 
+  test('Getter of situacao field should return ORCAMENTO if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), situacao: null as any })
+    expect(sut.situacao).toEqual(SituacaoCompra.ORCAMENTO)
+  })
+
+  test('Getter of situacao field', () => {
+    expect(sut.situacao).toBeDefined()
+    expect(sut.situacao).toEqual(props.situacao)
+    expect(typeof sut.situacao).toEqual('string')
+  })
+
+  test('Getter of metodoPagamento field', () => {
+    expect(sut.metodoPagamento).toBeDefined()
+    expect(sut.metodoPagamento).toEqual(props.metodoPagamento)
+    expect(typeof sut.metodoPagamento).toEqual('string')
+  })
+
   test('Getter of valorDesconto field should return 0 if not provided', () => {
     const sut = new CompraEntity({ ...mockCompraProps({}), valorDesconto: null })
     expect(sut.valorDesconto).toEqual(0)
+  })
+
+  test('Getter of valorDesconto field', () => {
+    const props = { ...mockCompraProps({}), valorDesconto: faker.number.float({ min: 0, max: 100, fractionDigits: 2 }) }
+    const sut = new CompraEntity(props)
+    expect(sut.valorDesconto).toBeDefined()
+    expect(sut.valorDesconto).toEqual(props.valorDesconto)
+    expect(typeof sut.valorDesconto).toEqual('number')
+  })
+
+  test('Getter of valorFrete field should return 0 if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), valorFrete: null })
+    expect(sut.valorFrete).toEqual(0)
+  })
+
+  test('Getter of valorFrete field', () => {
+    const props = { ...mockCompraProps({}), valorFrete: faker.number.float({ min: 0, max: 100, fractionDigits: 2 }) }
+    const sut = new CompraEntity(props)
+    expect(sut.valorFrete).toBeDefined()
+    expect(sut.valorFrete).toEqual(props.valorFrete)
+    expect(typeof sut.valorFrete).toEqual('number')
+  })
+
+  test('Getter of valorOutrasDespesas field should return 0 if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), valorOutrasDespesas: null })
+    expect(sut.valorOutrasDespesas).toEqual(0)
+  })
+
+  test('Getter of valorOutrasDespesas field', () => {
+    const props = { ...mockCompraProps({}), valorOutrasDespesas: faker.number.float({ min: 0, max: 100, fractionDigits: 2 }) }
+    const sut = new CompraEntity(props)
+    expect(sut.valorOutrasDespesas).toBeDefined()
+    expect(sut.valorOutrasDespesas).toEqual(props.valorOutrasDespesas)
+    expect(typeof sut.valorOutrasDespesas).toEqual('number')
   })
 
   test('Getter of createdAt field', () => {
@@ -98,5 +150,11 @@ describe('CompraEntity', () => {
     expect(sut.active).toBeDefined()
     expect(sut.active).toEqual(props.active)
     expect(typeof sut.active).toEqual('boolean')
+  })
+
+  test('Getter of active field should return true if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), active: null as any })
+    expect(sut.active).toBeDefined()
+    expect(sut.active).toEqual(true)
   })
 })
