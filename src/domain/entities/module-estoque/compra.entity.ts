@@ -2,32 +2,8 @@ import { CompraValidatorFactory } from '@/domain/validators/compra-validator'
 import { Entity } from '@/domain/entities/module-common/entity'
 import { type CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 import { EntityValidationError } from '@/domain/errors/validation-error'
-
-// export const SituacaoCompra = {
-//   ORCAMENTO: 'ORCAMENTO',
-//   FINALIZADA: 'FINALIZADA',
-//   CANCELADA: 'CANCELADA'
-// } as const
-
-// export type SituacaoCompra = typeof SituacaoCompra[keyof typeof SituacaoCompra]
-
-// export const MetodoPagamento = {
-//   VISTA: 'VISTA',
-//   PRAZO: 'PRAZO'
-// } as const
-
-// export type MetodoPagamento = typeof MetodoPagamento[keyof typeof MetodoPagamento]
-
-export enum SituacaoCompra {
-  ORCAMENTO = 'ORCAMENTO',
-  FINALIZADA = 'FINALIZADA',
-  CANCELADA = 'CANCELADA'
-}
-
-export enum MetodoPagamento {
-  VISTA = 'VISTA',
-  PRAZO = 'PRAZO'
-}
+import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
+import { type MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 
 export type CompraProps = {
   id?: number | null
@@ -65,10 +41,15 @@ export class CompraEntity extends Entity<CompraProps> {
     this.props.active = this.props.active ?? true
   }
 
+  // addItem (idProduto: number, quantidade: number, valorUnitario: number): this {
+  //   const item = new CompraItemEntity({ idProduto, quantidade, valorUnitario })
+  //   this.props.itens?.push(item)
+  //   return this
+  // }
+
   static validate (props: CompraProps): void {
     const validator = CompraValidatorFactory()
     const isValid = validator.validate(props)
-    console.log(validator)
     if (!isValid) {
       const errors = validator.errors!
       throw new EntityValidationError(errors)
