@@ -28,4 +28,75 @@ describe('CompraEntity', () => {
     expect(sut.updatedAt).toBeInstanceOf(Date)
     expect(sut.active).toEqual(props.active)
   })
+
+  test('Should set createdAt and updatedAt to current date if not provided', () => {
+    const mockPropsWithoutDates = { ...mockCompraProps({}), createdAt: undefined, updatedAt: undefined }
+    const sut = new CompraEntity(mockPropsWithoutDates)
+
+    expect(sut.createdAt).toBeDefined()
+    expect(sut.createdAt).toBeInstanceOf(Date)
+    expect(sut.updatedAt).toBeDefined()
+    expect(sut.updatedAt).toBeInstanceOf(Date)
+  })
+
+  test('Getter of id field', () => {
+    const props = { ...mockCompraProps({}), id: faker.number.int() }
+    const sut = new CompraEntity(props)
+    expect(sut.id).toBeDefined()
+    expect(sut.id).toEqual(props.id)
+    expect(typeof sut.id).toEqual('number')
+  })
+
+  test('Getter of id field should return null if not provided', () => {
+    const sut = new CompraEntity(mockCompraProps({}))
+    expect(sut.id).toBeNull()
+  })
+
+  test('Getter of idNaturezaOperacao field', () => {
+    const props = { ...mockCompraProps({}), idNaturezaOperacao: faker.number.int() }
+    const sut = new CompraEntity(props)
+    expect(sut.idNaturezaOperacao).toBeDefined()
+    expect(sut.idNaturezaOperacao).toEqual(props.idNaturezaOperacao)
+    expect(typeof sut.idNaturezaOperacao).toEqual('number')
+  })
+
+  test('Getter of dataCompra field', () => {
+    expect(sut.dataCompra).toBeDefined()
+    expect(sut.dataCompra).toEqual(props.dataCompra)
+    expect(sut.dataCompra).toBeInstanceOf(Date)
+  })
+
+  test('Getter of valorDesconto field should return 0 if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), valorDesconto: null })
+    expect(sut.valorDesconto).toEqual(0)
+  })
+
+  test('Getter of createdAt field', () => {
+    expect(sut.createdAt).toBeDefined()
+    expect(sut.createdAt).toEqual(props.createdAt)
+    expect(sut.createdAt).toBeInstanceOf(Date)
+  })
+
+  test('Getter of deletedAt field', () => {
+    expect(sut.deletedAt).toBeDefined()
+    expect(sut.deletedAt).toEqual(props.deletedAt)
+    expect(sut.deletedAt).toBeInstanceOf(Date)
+  })
+
+  test('Getter of deletedAt field should return null if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), deletedAt: null })
+    expect(sut.deletedAt).toBeNull()
+  })
+
+  test('Getter of updatedAt field', () => {
+    expect(sut.updatedAt).toBeDefined()
+    expect(sut.updatedAt).toEqual(props.updatedAt)
+    expect(sut.updatedAt).toBeInstanceOf(Date)
+  })
+
+  test('Getter of active field', () => {
+    expect(sut.active).toBeDefined()
+    expect(sut.active).toEqual(props.active)
+    expect(typeof sut.active).toEqual('boolean')
+  })
 })
