@@ -1,8 +1,10 @@
 import { IsBoolean, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, Min } from 'class-validator'
 import { Type } from 'class-transformer'
 import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
-import { type CompraProps, MetodoPagamento, SituacaoCompra } from '@/domain/entities/module-estoque/compra.entity'
+import { type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
+import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
+import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 
 export class CompraRules {
   @IsOptional()
