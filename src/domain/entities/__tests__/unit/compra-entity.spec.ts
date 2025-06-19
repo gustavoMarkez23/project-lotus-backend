@@ -107,7 +107,7 @@ describe('CompraEntity', () => {
     })
   })
 
-  describe('cancelar', () => {
+  describe('cancelar()', () => {
     test('Should throw if SituacaoCompra is CANCELADA', () => {
       const sut = new CompraEntity(mockCompraProps({ situacao: SituacaoCompra.FINALIZADA }))
       expect(() => { sut.cancelar() }).toThrow(InvalidOperationError)

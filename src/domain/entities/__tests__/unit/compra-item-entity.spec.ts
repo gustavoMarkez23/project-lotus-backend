@@ -1,5 +1,6 @@
 import { CompraItemEntity, type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
 import { mockCompraItemProps } from '@/domain/mocks'
+import { faker } from '@faker-js/faker'
 
 jest.mock('@/domain/validators/compra-item-validator')
 describe('CompraItemEntity', () => {
@@ -15,5 +16,16 @@ describe('CompraItemEntity', () => {
     expect(sut.idProduto).toEqual(props.idProduto)
     expect(sut.quantidade).toEqual(props.quantidade)
     expect(sut.valorUnitario).toEqual(props.valorUnitario)
+  })
+  test('Getter of id field', () => {
+    const props = { ...mockCompraItemProps({}), id: faker.number.int() }
+    const sut = new CompraItemEntity(props)
+    expect(sut.id).toBeDefined()
+    expect(sut.id).toEqual(props.id)
+    expect(typeof sut.id).toEqual('number')
+  })
+  test('Getter of id field should return null if not provided', () => {
+    const sut = new CompraItemEntity(mockCompraItemProps({}))
+    expect(sut.id).toBeNull()
   })
 })
