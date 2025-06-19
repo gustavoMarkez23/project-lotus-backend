@@ -43,4 +43,9 @@ describe('CompraItemEntity', () => {
     expect(sut.valorUnitario).toEqual(props.valorUnitario)
     expect(typeof sut.valorUnitario).toEqual('number')
   })
+  test('Getter of valorTotal field', () => {
+    expect(sut.valorTotal).toBeDefined()
+    expect(sut.valorTotal).toEqual((props.quantidade * props.valorUnitario))
+    expect(typeof sut.valorTotal).toEqual('number')
+  })
 })
