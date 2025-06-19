@@ -1,4 +1,5 @@
 import { CompraItemEntity, type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
+import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 import { mockCompraItemProps } from '@/domain/mocks'
 import { faker } from '@faker-js/faker'
 
@@ -16,6 +17,23 @@ describe('CompraItemEntity', () => {
     expect(sut.idProduto).toEqual(props.idProduto)
     expect(sut.quantidade).toEqual(props.quantidade)
     expect(sut.valorUnitario).toEqual(props.valorUnitario)
+  })
+  describe('update()', () => {
+    test('Should throw if quantidade is not valid value', () => {
+      expect(() => { sut.update(-1, props.valorUnitario) }).toThrow(InvalidOperationError)
+      expect(() => { sut.update(-1, props.valorUnitario) }).toThrow('Quantidade deve ser maior que zero')
+    })
+    test('Should throw if valorUnitario is not valid value', () => {
+      expect(() => { sut.update(props.quantidade, -1) }).toThrow(InvalidOperationError)
+      expect(() => { sut.update(props.quantidade, -1) }).toThrow('Valor deve ser maior que zero')
+    })
+    test('Should update item', () => {
+      const { quantidade: newQtd, valorUnitario: newValue } = mockCompraItemProps({})
+      sut.update(newQtd, newValue)
+      expect(sut.quantidade).toBe(newQtd)
+      expect(sut.valorUnitario).toBe(newValue)
+      expect(sut.valorTotal).toBe((newQtd * newValue))
+    })
   })
   test('Getter of id field', () => {
     const props = { ...mockCompraItemProps({}), id: faker.number.int() }

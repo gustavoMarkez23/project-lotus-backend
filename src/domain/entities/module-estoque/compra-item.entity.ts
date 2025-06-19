@@ -1,6 +1,7 @@
 import { CompraItemValidatorFactory } from '@/domain/validators/compra-item-validator'
 import { Entity } from '../module-common/entity'
 import { EntityValidationError } from '@/domain/errors/validation-error'
+import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 
 export interface CompraItemProps {
   id?: number | null
@@ -16,8 +17,8 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
   }
 
   update (quantidade: number, valorUnitario: number): void {
-    this.props.quantidade = quantidade
-    this.props.valorUnitario = valorUnitario
+    this.quantidade = quantidade
+    this.valorUnitario = valorUnitario
   }
 
   get id (): number | null {
@@ -28,8 +29,18 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
     return this.props.idProduto
   }
 
+  private set quantidade (value: number) {
+    if (value <= 0) { throw new InvalidOperationError('Quantidade deve ser maior que zero') }
+    this.props.quantidade = value
+  }
+
   get quantidade (): number {
     return this.props.quantidade
+  }
+
+  private set valorUnitario (value: number) {
+    if (value <= 0) { throw new InvalidOperationError('Valor deve ser maior que zero') }
+    this.props.valorUnitario = value
   }
 
   get valorUnitario (): number {
