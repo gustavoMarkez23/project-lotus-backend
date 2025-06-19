@@ -8,6 +8,17 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum SituacaoCompra {
+  ORCAMENTO
+  FINALIZADA
+  CANCELADA
+}
+
+enum MetodoPagamento {
+  VISTA
+  PRAZO
+}
+
 model Marca {
   id        Int       @id @default(autoincrement()) @map("ID_MARCA")
   descricao String    @map("DESCRICAO")
@@ -77,4 +88,35 @@ model NaturezaOperacao {
   deletedAt DateTime? @map("DELETED_AT")
 
   @@map("NATUREZAOPERACAO")
+}
+
+model Compra {
+  id                  Int             @id @default(autoincrement()) @map("ID_COMPRA")
+  idNaturezaOperacao  Int
+  dataCompra          DateTime
+  situacao            SituacaoCompra
+  metodoPagamento     MetodoPagamento
+  valorDesconto       Decimal         @default(0.00)
+  valorFrete          Decimal         @default(0.00)
+  valorOutrasDespesas Decimal         @default(0.00)
+
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  deletedAt DateTime?
+  active    Boolean      @default(true)
+  itens     CompraItem[]
+
+  @@map("COMPRA")
+}
+
+model CompraItem {
+  id            Int     @id @default(autoincrement())
+  idCompra      Int
+  idProduto     Int
+  quantidade    Decimal
+  valorUnitario Decimal
+
+  compra Compra @relation(fields: [idCompra], references: [id])
+
+  @@map("COMPRAPRODUTO")
 }

@@ -1,5 +1,5 @@
 import { type PrismaService } from '@/infra/database/prisma/prisma.service'
-import { GrupoModelMapper } from './grupo-model-mapper'
+import { GrupoModelMapper } from '@/infra/database/repositories/grupo/grupo-model-mapper'
 import { type CreateGrupoRepository } from '@/application/protocols/grupo/create-grupo-repository'
 import { type GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
 import { type CreateGrupoRepositoryDto } from '@/domain/dtos/module-estoque/grupo-dtos'
