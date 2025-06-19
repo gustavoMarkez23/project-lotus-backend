@@ -1,5 +1,5 @@
 import { CompraItemValidatorFactory } from '@/domain/validators/compra-item-validator'
-import { Entity } from '../module-common/entity'
+import { Entity } from '@/domain/entities/module-common/entity'
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 

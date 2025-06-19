@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker'
 import { CompraItemEntity, type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
+import { type OutputCompraItem } from '../dtos/module-estoque/compra-item-dtos'
 
 export const mockCompraItem = (): CompraItemEntity => new CompraItemEntity(mockCompraItemProps({}))
 export const mockCompraItemProps = (props: Partial<CompraItemProps>): CompraItemProps => ({
@@ -8,6 +9,19 @@ export const mockCompraItemProps = (props: Partial<CompraItemProps>): CompraItem
   quantidade: props.quantidade ?? faker.number.float({ min: 1, max: 100, fractionDigits: 2 }),
   valorUnitario: props.valorUnitario ?? faker.number.float({ min: 1, max: 1000, fractionDigits: 2 })
 })
+
+export const mockOutputCompraItem = (): OutputCompraItem => {
+  const quantidade = faker.number.float({ min: 1, max: 100, fractionDigits: 2 })
+  const valorTotal = faker.number.float({ min: 1, max: 100, fractionDigits: 2 })
+  const valorUnitario = quantidade * valorTotal
+  return {
+    id: faker.number.int(),
+    idProduto: faker.number.int(),
+    quantidade,
+    valorTotal,
+    valorUnitario
+  }
+}
 
 // export const mockMarcaEntity = (): MarcaEntity => new MarcaEntity(mockMarcaProps({}))
 

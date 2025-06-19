@@ -13,7 +13,7 @@ export type CompraProps = {
   idNaturezaOperacao: number
 
   dataCompra: Date
-  situacao: SituacaoCompra
+  situacao?: SituacaoCompra
   metodoPagamento: MetodoPagamento
 
   // valorProdutos: number
@@ -32,7 +32,6 @@ export type CompraProps = {
 export class CompraEntity extends Entity<CompraProps> {
   constructor (protected readonly props: CompraProps) {
     super(props)
-    CompraEntity.validate(props)
     this.props.situacao = this.props.situacao ?? SituacaoCompra.ORCAMENTO
     this.props.valorDesconto = this.props.valorDesconto ?? 0
     this.props.valorFrete = this.props.valorFrete ?? 0
@@ -41,6 +40,7 @@ export class CompraEntity extends Entity<CompraProps> {
     this.props.createdAt = this.props.createdAt ?? new Date()
     this.props.updatedAt = this.props.updatedAt ?? new Date()
     this.props.active = this.props.active ?? true
+    CompraEntity.validate(props)
   }
 
   addItem (idProduto: number, quantidade: number, valorUnitario: number): this {
@@ -117,7 +117,7 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   get situacao (): SituacaoCompra {
-    return this.props.situacao
+    return this.props.situacao!
   }
 
   get metodoPagamento (): MetodoPagamento {

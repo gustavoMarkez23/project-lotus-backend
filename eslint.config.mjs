@@ -33,6 +33,7 @@ export default [{
         "@typescript-eslint/no-non-null-assertion": "off",
         "n/handle-callback-err": "off",
         "@typescript-eslint/unbound-method": "off",
-        "@typescript-eslint/no-unsafe-argument": "off"
+        "@typescript-eslint/no-unsafe-argument": "off",
+        "@typescript-eslint/no-extraneous-class": "off"
     },
 }];

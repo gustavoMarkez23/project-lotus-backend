@@ -1,8 +1,9 @@
 import { faker } from '@faker-js/faker'
 import { type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
-import { mockCompraItem } from '@/domain/mocks'
+import { mockCompraItem, mockCompraItemProps, mockOutputCompraItem } from '@/domain/mocks'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
+import { type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
 
 export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   id: props.id ?? null,
@@ -23,6 +24,46 @@ export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
 
   itens: props.itens ?? [mockCompraItem(), mockCompraItem()]
 })
+
+export const mockInputCreateCompraDto = (): InputCreateCompraDto => ({
+  idNaturezaOperacao: faker.number.int(),
+  dataCompra: faker.date.anytime(),
+  metodoPagamento: faker.helpers.arrayElement<MetodoPagamento>([MetodoPagamento.VISTA, MetodoPagamento.PRAZO]),
+  valorDesconto: faker.number.float({ min: 0, max: 100, fractionDigits: 2 }),
+  valorFrete: faker.number.float({ min: 0, max: 200, fractionDigits: 2 }),
+  valorOutrasDespesas: faker.number.float({ min: 0, max: 100, fractionDigits: 2 }),
+  itens: [mockCompraItemProps({})]
+})
+
+export const mockOutputCompra = (): OutputCompra => {
+  const valorDesconto = faker.number.float({ min: 0, max: 100, fractionDigits: 2 })
+  const valorFrete = faker.number.float({ min: 0, max: 200, fractionDigits: 2 })
+  const valorOutrasDespesas = faker.number.float({ min: 0, max: 100, fractionDigits: 2 })
+  const itens = [
+    mockOutputCompraItem(),
+    mockOutputCompraItem()
+  ]
+  const valorProdutos = itens.reduce((acc, item): number => acc + item.valorTotal, 0)
+  const valorTotal = valorProdutos + valorFrete + valorOutrasDespesas - valorDesconto
+  return {
+    id: faker.number.int(),
+    dataCompra: faker.date.anytime(),
+    idNaturezaOperacao: faker.number.int(),
+    metodoPagamento: faker.helpers.arrayElement<MetodoPagamento>([MetodoPagamento.VISTA, MetodoPagamento.PRAZO]),
+    situacao: faker.helpers.arrayElement<SituacaoCompra>([SituacaoCompra.ORCAMENTO, SituacaoCompra.CANCELADA, SituacaoCompra.FINALIZADA]),
+
+    valorDesconto,
+    valorFrete,
+    valorOutrasDespesas,
+    valorProdutos,
+    valorTotal,
+    itens,
+    active: true,
+    createdAt: faker.date.anytime(),
+    updatedAt: faker.date.anytime(),
+    deletedAt: null
+  }
+}
 
 // export const mockMarcaEntity = (): MarcaEntity => new MarcaEntity(mockMarcaProps({}))
 
