@@ -20,6 +20,10 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
     this.props.valorUnitario = valorUnitario
   }
 
+  get id (): number | null {
+    return this.props.id ?? null
+  }
+
   get idProduto (): number {
     return this.props.idProduto
   }
