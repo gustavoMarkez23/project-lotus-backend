@@ -4,6 +4,8 @@ import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.e
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { type MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
+import { NotFoundError } from '@/domain/errors/not-found-error'
+import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 
 export type CompraProps = {
   id?: number | null
@@ -56,6 +58,43 @@ export class CompraEntity extends Entity<CompraProps> {
     return this
   }
 
+  updateItem (idProduto: number, quantidade: number, valorUnitario: number): this {
+    const item = this.props.itens?.find(item => item.idProduto === idProduto)
+    if (!item) throw new NotFoundError(`Item with idProduto ${idProduto} not found`)
+
+    item.update(quantidade, valorUnitario)
+    return this
+  }
+
+  finalizar (): void {
+    if (this.props.situacao !== SituacaoCompra.ORCAMENTO) { throw new InvalidOperationError('Somente compras em orçamento podem ser finalizadas') }
+
+    if (this.itens.length === 0) { throw new InvalidOperationError('Não é possível finalizar compras sem itens') }
+
+    if (this.valorTotal === 0) { throw new InvalidOperationError('O valor total da compra deve ser maior que zero para finalizar.') }
+
+    this.props.situacao = SituacaoCompra.FINALIZADA
+    this.setUpdateAt()
+  }
+
+  activate (): void {
+    this.setUpdateAt()
+    CompraEntity.validate({ ...this.props, active: true, deletedAt: null })
+    this.active = true
+    this.deletedAt = null
+  }
+
+  inactive (): void {
+    this.setUpdateAt()
+    CompraEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
+    this.active = false
+    this.deletedAt = new Date()
+  }
+
+  private setUpdateAt (): void {
+    this.props.updatedAt = new Date()
+  }
+
   get id (): number | null {
     return this.props.id ?? null
   }
@@ -77,19 +116,31 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   get valorDesconto (): number {
-    return this.props.valorDesconto ?? 0
+    return this.props.valorDesconto!
   }
 
   get valorFrete (): number {
-    return this.props.valorFrete ?? 0
+    return this.props.valorFrete!
   }
 
   get valorOutrasDespesas (): number {
-    return this.props.valorOutrasDespesas ?? 0
+    return this.props.valorOutrasDespesas!
   }
 
   get itens (): CompraItemEntity[] {
-    return this.props.itens ?? []
+    return this.props.itens!
+  }
+
+  get valorProdutos (): number {
+    if (this.props.itens) { return this.props.itens.reduce((acc, item) => acc + item.valorTotal, 0) }
+    return 0
+  }
+
+  get valorTotal (): number {
+    return this.valorProdutos +
+      this.props.valorFrete! +
+      this.props.valorOutrasDespesas! -
+      this.props.valorDesconto!
   }
 
   get createdAt (): Date {
@@ -100,8 +151,16 @@ export class CompraEntity extends Entity<CompraProps> {
     return this.props.updatedAt!
   }
 
+  private set deletedAt (value: Date | null) {
+    this.props.deletedAt = value
+  }
+
   get deletedAt (): Date | null {
     return this.props.deletedAt ?? null
+  }
+
+  private set active (value: boolean) {
+    this.props.active = value
   }
 
   get active (): boolean {

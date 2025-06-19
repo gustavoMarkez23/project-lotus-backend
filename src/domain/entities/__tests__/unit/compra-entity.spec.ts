@@ -1,7 +1,10 @@
-import { mockCompraItem, mockCompraProps } from '@/domain/mocks'
+import { mockCompraItem, mockCompraItemProps, mockCompraProps } from '@/domain/mocks'
 import { CompraEntity, type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { faker } from '@faker-js/faker'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
+import { NotFoundError } from '@/domain/errors/not-found-error'
+import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
+import { CompraItemEntity } from '../../module-estoque/compra-item.entity'
 
 jest.mock('@/domain/validators/compra-validator')
 describe('CompraEntity', () => {
@@ -56,6 +59,49 @@ describe('CompraEntity', () => {
       const sut = new CompraEntity({ ...mockCompraProps({}), itens })
       sut.removeItem(itens[0].idProduto)
       expect(sut.itens).toHaveLength(2)
+    })
+  })
+
+  describe('updateItem()', () => {
+    test('Should throw if item does exists', () => {
+      const sut = new CompraEntity({ ...mockCompraProps({}), itens: [] })
+      const mockId = faker.number.int()
+
+      expect(() => sut.updateItem(mockId, 1, 1)).toThrow(NotFoundError)
+      expect(() => sut.updateItem(mockId, 1, 1)).toThrow(`Item with idProduto ${mockId} not found`)
+    })
+
+    test('Should update item', () => {
+      const item = mockCompraItem()
+      const sut = new CompraEntity({ ...mockCompraProps({}), itens: [item] })
+      sut.updateItem(item.idProduto, 5, 20)
+      const updatedItens = sut.itens
+      expect(updatedItens[0].quantidade).toBe(5)
+      expect(updatedItens[0].valorUnitario).toBe(20)
+    })
+  })
+
+  describe('finalizar()', () => {
+    test('Should throw if SituacaoCompra is CANCELADA', () => {
+      const sut = new CompraEntity(mockCompraProps({ situacao: SituacaoCompra.CANCELADA }))
+      expect(() => { sut.finalizar() }).toThrow(InvalidOperationError)
+      expect(() => { sut.finalizar() }).toThrow('Somente compras em orçamento podem ser finalizadas')
+    })
+    test('Should throw if compra has no itens', () => {
+      const sut = new CompraEntity(mockCompraProps({ itens: [], situacao: SituacaoCompra.ORCAMENTO }))
+      expect(() => { sut.finalizar() }).toThrow(InvalidOperationError)
+      expect(() => { sut.finalizar() }).toThrow('Não é possível finalizar compras sem itens')
+    })
+    test('Should throw if compra values is 0', () => {
+      const itens = [new CompraItemEntity(mockCompraItemProps({ quantidade: 1, valorUnitario: 10 }))]
+      const sut = new CompraEntity(mockCompraProps({ itens, valorDesconto: 10, valorFrete: 0, valorOutrasDespesas: 0, situacao: SituacaoCompra.ORCAMENTO }))
+      expect(() => { sut.finalizar() }).toThrow(InvalidOperationError)
+      expect(() => { sut.finalizar() }).toThrow('O valor total da compra deve ser maior que zero para finalizar.')
+    })
+    test('Should finalize compra correctly when valid', () => {
+      sut.finalizar()
+      expect(sut.situacao).toBe(SituacaoCompra.FINALIZADA)
+      expect(sut.updatedAt).toBeInstanceOf(Date)
     })
   })
 
@@ -198,5 +244,19 @@ describe('CompraEntity', () => {
     const sut = new CompraEntity({ ...mockCompraProps({}), active: null as any })
     expect(sut.active).toBeDefined()
     expect(sut.active).toEqual(true)
+  })
+
+  test('Should activate the GrupoEntity', () => {
+    sut.activate()
+
+    expect(sut.active).toBe(true)
+    expect(sut.deletedAt).toBeNull()
+  })
+
+  test('Should inactivate the GrupoEntity', () => {
+    sut.inactive()
+
+    expect(sut.active).toBe(false)
+    expect(sut.deletedAt).toBeInstanceOf(Date)
   })
 })
