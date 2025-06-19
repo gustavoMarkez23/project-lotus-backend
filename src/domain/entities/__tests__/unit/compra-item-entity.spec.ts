@@ -33,9 +33,14 @@ describe('CompraItemEntity', () => {
     expect(sut.idProduto).toEqual(props.idProduto)
     expect(typeof sut.idProduto).toEqual('number')
   })
-  test('Getter of idProduto field', () => {
+  test('Getter of quantidade field', () => {
     expect(sut.quantidade).toBeDefined()
     expect(sut.quantidade).toEqual(props.quantidade)
     expect(typeof sut.quantidade).toEqual('number')
+  })
+  test('Getter of valorUnitario field', () => {
+    expect(sut.valorUnitario).toBeDefined()
+    expect(sut.valorUnitario).toEqual(props.valorUnitario)
+    expect(typeof sut.valorUnitario).toEqual('number')
   })
 })
