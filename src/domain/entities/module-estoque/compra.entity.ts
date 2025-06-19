@@ -59,7 +59,7 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   updateItem (idProduto: number, quantidade: number, valorUnitario: number): this {
-    const item = this.props.itens?.find(item => item.idProduto === idProduto)
+    const item = this.itens.find(item => item.idProduto === idProduto)
     if (!item) throw new NotFoundError(`Item with idProduto ${idProduto} not found`)
 
     item.update(quantidade, valorUnitario)
@@ -73,7 +73,16 @@ export class CompraEntity extends Entity<CompraProps> {
 
     if (this.valorTotal === 0) { throw new InvalidOperationError('O valor total da compra deve ser maior que zero para finalizar.') }
 
-    this.props.situacao = SituacaoCompra.FINALIZADA
+    this.#changeSituacao(SituacaoCompra.FINALIZADA)
+  }
+
+  cancelar (): void {
+    if (this.props.situacao !== SituacaoCompra.ORCAMENTO) { throw new InvalidOperationError('Somente compras em orçamento podem ser canceladas') }
+    this.#changeSituacao(SituacaoCompra.CANCELADA)
+  }
+
+  #changeSituacao (situacao: SituacaoCompra): void {
+    this.props.situacao = situacao
     this.setUpdateAt()
   }
 
@@ -132,8 +141,7 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   get valorProdutos (): number {
-    if (this.props.itens) { return this.props.itens.reduce((acc, item) => acc + item.valorTotal, 0) }
-    return 0
+    return this.itens.reduce((acc, item) => acc + item.valorTotal, 0)
   }
 
   get valorTotal (): number {

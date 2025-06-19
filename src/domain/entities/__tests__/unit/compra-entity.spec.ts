@@ -99,8 +99,24 @@ describe('CompraEntity', () => {
       expect(() => { sut.finalizar() }).toThrow('O valor total da compra deve ser maior que zero para finalizar.')
     })
     test('Should finalize compra correctly when valid', () => {
+      const sut = new CompraEntity(mockCompraProps({ situacao: SituacaoCompra.ORCAMENTO }))
+
       sut.finalizar()
       expect(sut.situacao).toBe(SituacaoCompra.FINALIZADA)
+      expect(sut.updatedAt).toBeInstanceOf(Date)
+    })
+  })
+
+  describe('cancelar', () => {
+    test('Should throw if SituacaoCompra is CANCELADA', () => {
+      const sut = new CompraEntity(mockCompraProps({ situacao: SituacaoCompra.FINALIZADA }))
+      expect(() => { sut.cancelar() }).toThrow(InvalidOperationError)
+      expect(() => { sut.cancelar() }).toThrow('Somente compras em orçamento podem ser canceladas')
+    })
+    test('Should cancel compra correctly when valid', () => {
+      const sut = new CompraEntity(mockCompraProps({ situacao: SituacaoCompra.ORCAMENTO }))
+      sut.cancelar()
+      expect(sut.situacao).toBe(SituacaoCompra.CANCELADA)
       expect(sut.updatedAt).toBeInstanceOf(Date)
     })
   })
@@ -121,6 +137,20 @@ describe('CompraEntity', () => {
     expect(sut.id).toBeDefined()
     expect(sut.id).toEqual(props.id)
     expect(typeof sut.id).toEqual('number')
+  })
+
+  test('Getter of valorProdutos should return 0 if itens not provided', () => {
+    const sut = new CompraEntity(mockCompraProps({ itens: [] }))
+    expect(sut.valorProdutos).toBe(0)
+  })
+
+  test('Getter of valorProdutos', () => {
+    const itens = [
+      new CompraItemEntity(mockCompraItemProps({ quantidade: 1, valorUnitario: 1 })),
+      new CompraItemEntity(mockCompraItemProps({ quantidade: 1, valorUnitario: 2 }))
+    ]
+    const sut = new CompraEntity(mockCompraProps({ itens }))
+    expect(sut.valorProdutos).toEqual(3)
   })
 
   test('Getter of id field should return null if not provided', () => {

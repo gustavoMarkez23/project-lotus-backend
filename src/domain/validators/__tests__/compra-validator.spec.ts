@@ -1,6 +1,7 @@
 import { type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { CompraRules, type CompraValidator, CompraValidatorFactory } from '@/domain/validators/compra-validator'
 import { mockCompraProps } from '@/domain/mocks/mocks-compra'
+import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 
 describe('CompraValidator', () => {
   let sut: CompraValidator
@@ -170,5 +171,18 @@ describe('CompraValidator', () => {
     const isValid = sut.validate(props)
     expect(isValid).toBeTruthy()
     expect(sut.validatedData).toStrictEqual(new CompraRules(props))
+  })
+  test('Should accept itens as array of CompraItemEntity', () => {
+    const itens = [
+      new CompraItemEntity({ idProduto: 1, quantidade: 2, valorUnitario: 10 }),
+      new CompraItemEntity({ idProduto: 2, quantidade: 1, valorUnitario: 20 })
+    ]
+
+    const isValid = sut.validate({ ...props, itens })
+
+    expect(isValid).toBeTruthy()
+    expect(sut.validatedData?.itens).toHaveLength(2)
+    expect(sut.validatedData?.itens?.[0]).toBeInstanceOf(CompraItemEntity)
+    expect(sut.validatedData?.itens?.[1]).toBeInstanceOf(CompraItemEntity)
   })
 })
