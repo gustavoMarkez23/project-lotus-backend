@@ -1,32 +1,14 @@
 import { mockCreateCompraRepository, mockGetNaturezaOperacaoRepository } from '@/application/mocks'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/get-natureza-operacao-repository'
-import { type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
+import { type InputCreateCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
 import { throwError } from '@/domain/errors/mock-shared'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { EntityValidationError } from '@/domain/errors/validation-error'
-import { CompraBuilder } from '@/domain/factories/compra-builder'
 import { mockInputCreateCompraDto } from '@/domain/mocks'
 import { type CreateCompra } from '@/domain/protocols/module-estoque/compra/create-compra'
+import { CreateCompraUsecase } from '@/application/usecases/module-estoque/compra/create-compra-usecase'
 
-class CreateCompraUsecase implements CreateCompra {
-  constructor (
-    private readonly getNaturezaOperacaoRepository: GetNaturezaOperacaoRepository,
-    private readonly createCompraRepository: CreateCompraRepository
-  ) {}
-
-  async execute (input: InputCreateCompraDto): Promise<OutputCompra> {
-    await this.validateNaturezaOperacao(input.idNaturezaOperacao)
-    const entity = CompraBuilder.build(input)
-    const compra = await this.createCompraRepository.create(entity)
-    return compra
-  }
-
-  private async validateNaturezaOperacao (idNaturezaOperacao: number): Promise<void> {
-    const grupo = await this.getNaturezaOperacaoRepository.findById(idNaturezaOperacao)
-    if (!grupo) throw new NotFoundError(`NaturezaOperacao not found using ID ${idNaturezaOperacao}`)
-  }
-}
 type SutType = {
   sut: CreateCompra
   getNaturezaOperacaoRepositoryStub: GetNaturezaOperacaoRepository
