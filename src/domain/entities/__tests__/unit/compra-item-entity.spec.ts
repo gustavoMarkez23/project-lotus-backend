@@ -28,4 +28,9 @@ describe('CompraItemEntity', () => {
     const sut = new CompraItemEntity(mockCompraItemProps({}))
     expect(sut.id).toBeNull()
   })
+  test('Getter of idProduto field', () => {
+    expect(sut.idProduto).toBeDefined()
+    expect(sut.idProduto).toEqual(props.idProduto)
+    expect(typeof sut.idProduto).toEqual('number')
+  })
 })
