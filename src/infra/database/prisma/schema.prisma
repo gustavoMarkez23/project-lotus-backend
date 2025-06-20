@@ -120,3 +120,14 @@ model CompraItem {
 
   @@map("COMPRAPRODUTO")
 }
+
+model LocalEstoque {
+  id        Int       @id @default(autoincrement()) @map("ID_LOCALESTOQUE")
+  descricao String    @map("DESCRICAO")
+  active    Boolean   @default(true) @map("ACTIVE")
+  createdAt DateTime  @default(now()) @map("CREATED_AT")
+  updatedAt DateTime  @updatedAt @map("UPDATED_AT")
+  deletedAt DateTime? @map("DELETED_AT")
+
+  @@map("LOCALESTOQUE")
+}
