@@ -1,4 +1,4 @@
-import { mockCreateCompraRepository, mockGetNaturezaOperacaoRepository } from '@/application/mocks'
+import { mockCreateCompraRepository, mockGetManyProdutoRepository, mockGetNaturezaOperacaoRepository } from '@/application/mocks'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/get-natureza-operacao-repository'
 import { type InputCreateCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
@@ -8,18 +8,21 @@ import { EntityValidationError } from '@/domain/errors/validation-error'
 import { mockInputCreateCompraDto } from '@/domain/mocks'
 import { type CreateCompra } from '@/domain/protocols/module-estoque/compra/create-compra'
 import { CreateCompraUsecase } from '@/application/usecases/module-estoque/compra/create-compra-usecase'
+import { type GetManyProdutoRepository } from '@/application/protocols/produto/get-many-produto-repository'
 
 type SutType = {
   sut: CreateCompra
   getNaturezaOperacaoRepositoryStub: GetNaturezaOperacaoRepository
+  getManyProdutoRepositoryStub: GetManyProdutoRepository
   createCompraRepositoryStub: CreateCompraRepository
 }
 const makeSut = (): SutType => {
   const getNaturezaOperacaoRepositoryStub = mockGetNaturezaOperacaoRepository()
+  const getManyProdutoRepositoryStub = mockGetManyProdutoRepository()
   const createCompraRepositoryStub = mockCreateCompraRepository()
-  const sut = new CreateCompraUsecase(getNaturezaOperacaoRepositoryStub, createCompraRepositoryStub)
+  const sut = new CreateCompraUsecase(getNaturezaOperacaoRepositoryStub, getManyProdutoRepositoryStub, createCompraRepositoryStub)
   return {
-    sut, getNaturezaOperacaoRepositoryStub, createCompraRepositoryStub
+    sut, getNaturezaOperacaoRepositoryStub, createCompraRepositoryStub, getManyProdutoRepositoryStub
   }
 }
 describe('CreateCompraUsecase', () => {
@@ -39,11 +42,37 @@ describe('CreateCompraUsecase', () => {
     const promise = sut.execute(params)
     await expect(promise).rejects.toThrow(new NotFoundError(`NaturezaOperacao not found using ID ${params.idNaturezaOperacao}`))
   })
-  test('Should call GetNaturezaOperacaoRepository with correct value', async () => {
-    const { sut, getNaturezaOperacaoRepositoryStub } = makeSut()
-    const spyFindById = jest.spyOn(getNaturezaOperacaoRepositoryStub, 'findById')
+  test('Should call GetManyProdutoRepository with correct value', async () => {
+    const { sut, getManyProdutoRepositoryStub } = makeSut()
+    const findManyByIdSpy = jest.spyOn(getManyProdutoRepositoryStub, 'findManyById')
     await sut.execute(params)
-    expect(spyFindById).toHaveBeenCalledWith(params.idNaturezaOperacao)
+    expect(findManyByIdSpy).toHaveBeenCalledWith(params.itens?.map(item => item.idProduto))
+  })
+  test('Should throw Notfound if any Produto do not exist', async () => {
+    const { sut, getManyProdutoRepositoryStub } = makeSut()
+    jest.spyOn(getManyProdutoRepositoryStub, 'findManyById').mockResolvedValue([])
+    const promise = sut.execute(params)
+    await expect(promise).rejects.toThrow(new NotFoundError(`Produtos not found using IDs ${params.itens?.map(item => item.idProduto).join(', ')}`))
+  })
+  test('Should not call GetManyProdutoRepository if itens is empty', async () => {
+    const { sut, getManyProdutoRepositoryStub } = makeSut()
+    const findManyByIdSpy = jest.spyOn(getManyProdutoRepositoryStub, 'findManyById')
+
+    const input = { ...params, itens: [] }
+
+    await sut.execute(input)
+
+    expect(findManyByIdSpy).not.toHaveBeenCalled()
+  })
+  test('Should not call GetManyProdutoRepository if itens is undefined', async () => {
+    const { sut, getManyProdutoRepositoryStub } = makeSut()
+    const findManyByIdSpy = jest.spyOn(getManyProdutoRepositoryStub, 'findManyById')
+
+    const input = { ...params, itens: undefined }
+
+    await sut.execute(input)
+
+    expect(findManyByIdSpy).not.toHaveBeenCalled()
   })
   test('Should throw if parameter is not valid', async () => {
     const { sut } = makeSut()

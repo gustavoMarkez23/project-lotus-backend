@@ -1,9 +1,10 @@
 import { faker } from '@faker-js/faker'
-import { mockOutputProduto } from '@/domain/mocks'
+import { mockOutputProduto, mockProdutoProps } from '@/domain/mocks'
 import { type InputCreateProdutoDto, type OutputProduto, type CreateProdutoRepositoryDto } from '@/domain/dtos/module-common/produto-dtos'
 import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
 import { type CreateProduto } from '@/domain/protocols/module-common/produto/create-produto'
 import { type CreateProdutoRepository } from '@/application/protocols/produto/create-produto-repository'
+import { type GetManyProdutoRepository } from '@/application/protocols/produto/get-many-produto-repository'
 
 export const mockCreateProdutoRepository = (): CreateProdutoRepository => {
   class CreateProdutoRepositoryStub implements CreateProdutoRepository {
@@ -12,6 +13,15 @@ export const mockCreateProdutoRepository = (): CreateProdutoRepository => {
     }
   }
   return new CreateProdutoRepositoryStub()
+}
+
+export const mockGetManyProdutoRepository = (): GetManyProdutoRepository => {
+  class GetManyProdutoRepositoryStub implements GetManyProdutoRepository {
+    async findManyById (ids: number[]): Promise<ProdutoEntity[]> {
+      return ids.map(id => new ProdutoEntity(mockProdutoProps({ id })))
+    }
+  }
+  return new GetManyProdutoRepositoryStub()
 }
 
 export const mockCreateProdutoUsecase = (): CreateProduto => {

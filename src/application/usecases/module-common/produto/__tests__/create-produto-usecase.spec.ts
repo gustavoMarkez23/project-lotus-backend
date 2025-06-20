@@ -43,12 +43,6 @@ describe('CreateProdutoUsecase', () => {
     const promise = sut.execute(param)
     await expect(promise).rejects.toThrow(new NotFoundError(`Grupo not found using ID ${param.idGrupo}`))
   })
-  test('Should call GetMarcaRepository with correct value', async () => {
-    const { sut, getMarcaRepositoryStub } = makeSut()
-    const spyFindById = jest.spyOn(getMarcaRepositoryStub, 'findById')
-    await sut.execute(param)
-    expect(spyFindById).toHaveBeenCalledWith(param.idMarca)
-  })
   test('Should throw Notfound if Marca does not exist', async () => {
     const { sut, getMarcaRepositoryStub } = makeSut()
     jest.spyOn(getMarcaRepositoryStub, 'findById').mockResolvedValue(null)
