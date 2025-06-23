@@ -10,9 +10,6 @@ export type CreateGrupoRepositoryDto = {
   deletedAt: Date | null
   active: boolean
 }
-export type InputGetGrupoDto = {
-  id: number
-}
 export type InputUpdateGrupoDto = {
   id: number
   descricao: string
