@@ -3,7 +3,8 @@ import { type CreateLocalEstoqueRepository } from '@/application/protocols/local
 import { LocalEstoqueEntity } from '@/domain/entities/module-estoque/local-estoque.entity'
 import { type CreateLocalEstoqueRepositoryDto, type InputCreateLocalEstoqueDto, type OutputLocalEstoque } from '@/domain/dtos/module-estoque/local-estoque-dtos'
 import { type CreateLocalEstoque } from '@/domain/protocols/module-estoque/local-estoque/create-local-estoque'
-import { mockOutputLocalEstoque } from '@/domain/mocks'
+import { mockLocalEstoqueProps, mockOutputLocalEstoque } from '@/domain/mocks'
+import { type GetLocalEstoqueRepository } from '@/application/protocols/local-estoque/get-local-estoque-repository'
 
 export const mockCreateLocalEstoqueRepository = (): CreateLocalEstoqueRepository => {
   class CreateLocalEstoqueRepositoryStub implements CreateLocalEstoqueRepository {
@@ -12,6 +13,14 @@ export const mockCreateLocalEstoqueRepository = (): CreateLocalEstoqueRepository
     }
   }
   return new CreateLocalEstoqueRepositoryStub()
+}
+export const mockGetLocalEstoqueRepository = (): GetLocalEstoqueRepository => {
+  class GetLocalEstoqueRepositoryStub implements GetLocalEstoqueRepository {
+    async findById (id: number): Promise<LocalEstoqueEntity> {
+      return await Promise.resolve(new LocalEstoqueEntity(mockLocalEstoqueProps({ id })))
+    }
+  }
+  return new GetLocalEstoqueRepositoryStub()
 }
 export const mockCreateLocalEstoqueUsecase = (): CreateLocalEstoque => {
   class CreateLocalEstoqueUsecaseStub implements CreateLocalEstoque {

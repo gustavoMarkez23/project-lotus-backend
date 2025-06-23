@@ -12,9 +12,6 @@ export type CreateUnidadeMedidaRepositoryDto = {
   deletedAt: Date | null
   active: boolean
 }
-export type InputGetUnidadeMedidaDto = {
-  codigo: string
-}
 export type InputUpdateUnidadeMedidaDto = {
   codigo: string
   descricao: string

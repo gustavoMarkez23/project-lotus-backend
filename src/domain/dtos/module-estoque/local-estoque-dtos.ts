@@ -10,9 +10,6 @@ export type CreateLocalEstoqueRepositoryDto = {
   deletedAt: Date | null
   active: boolean
 }
-export type InputGetLocalEstoqueDto = {
-  id: number
-}
 export type InputUpdateLocalEstoqueDto = {
   id: number
   descricao: string
