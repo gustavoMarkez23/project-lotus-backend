@@ -5,6 +5,7 @@ import { type InputCreateGrupoDto, type OutputGrupo, type CreateGrupoRepositoryD
 import { type CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
 import { type CreateGrupoRepository } from '@/application/protocols/grupo/create-grupo-repository'
+import { type UpdateGrupoRepository } from '../protocols/grupo/update-grupo-repository'
 
 export const mockCreateGrupoRepository = (): CreateGrupoRepository => {
   class CreateGrupoRepositoryStub implements CreateGrupoRepository {
@@ -21,6 +22,12 @@ export const mockGetGrupoRepository = (): GetGrupoRepository => {
     }
   }
   return new GetGrupoRepositoryStub()
+}
+export const mockUpdateGrupoRepository = (): UpdateGrupoRepository => {
+  class UpdateGrupoRepositoryStub implements UpdateGrupoRepository {
+    async update (data: GrupoEntity, id: number): Promise<void> {}
+  }
+  return new UpdateGrupoRepositoryStub()
 }
 
 export const mockCreateGrupoUsecase = (): CreateGrupo => {
