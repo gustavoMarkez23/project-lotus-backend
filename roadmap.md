@@ -16,8 +16,8 @@
 - [x] Implementar funcionalidade `atualizar`
 - [x] Implementar funcionalidade `listar por id`
 - [ ] Implementar funcionalidade `pesquisar`
-- [ ] Implementar funcionalidade `ativar`
-- [ ] Implementar funcionalidade `inativa`
+- [X] Implementar funcionalidade `ativar`
+- [X] Implementar funcionalidade `inativa`
 
 
 ## Unidade de Medida - Versão 0.3.0
