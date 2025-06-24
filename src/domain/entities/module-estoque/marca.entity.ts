@@ -32,7 +32,7 @@ export class MarcaEntity extends Entity<MarcaProps> {
     this.deletedAt = null
   }
 
-  inactive (): void {
+  inactivate (): void {
     this.setUpdateAt()
     MarcaEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false

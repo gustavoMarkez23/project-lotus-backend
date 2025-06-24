@@ -95,7 +95,7 @@ describe('MarcaEntity', () => {
   })
 
   test('Should inactivate the MarcaEntity', () => {
-    sut.inactive()
+    sut.inactivate()
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)

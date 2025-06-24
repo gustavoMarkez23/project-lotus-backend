@@ -6,8 +6,8 @@
 - [X] Implementar funcionalidade `atualizar`
 - [x] Implementar funcionalidade `listar por id`
 - [ ] Implementar funcionalidade `pesquisar`
-- [ ] Implementar funcionalidade `ativar`
-- [ ] Implementar funcionalidade `inativar`
+- [X] Implementar funcionalidade `ativar`
+- [X] Implementar funcionalidade `inativar`
 
 
 ## Grupo - Versão 0.2.0
