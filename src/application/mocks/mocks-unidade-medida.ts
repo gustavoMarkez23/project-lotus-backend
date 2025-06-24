@@ -4,6 +4,7 @@ import { type CreateUnidadeMedida } from '@/domain/protocols/module-estoque/unid
 import { type InputCreateUnidadeMedidaDto, type OutputUnidadeMedida, type CreateUnidadeMedidaRepositoryDto } from '@/domain/dtos/module-estoque/unidade-medida-dtos'
 import { type CreateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/create-unidade-medida-repository'
 import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/get-unidade-medida-repository'
+import { type UpdateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/update-unidade-medida-repository'
 
 export const mockCreateUnidadeMedidaRepository = (): CreateUnidadeMedidaRepository => {
   class CreateUnidadeMedidaRepositoryStub implements CreateUnidadeMedidaRepository {
@@ -20,6 +21,13 @@ export const mockGetUnidadeMedidaRepository = (): GetUnidadeMedidaRepository => 
     }
   }
   return new GetUnidadeMedidaRepositoryStub()
+}
+
+export const mockUpdateUnidadeMedidaRepository = (): UpdateUnidadeMedidaRepository => {
+  class UpdateUnidadeMedidaRepositoryStub implements UpdateUnidadeMedidaRepository {
+    async update (data: UnidadeMedidaEntity, codigo: string): Promise<void> { }
+  }
+  return new UpdateUnidadeMedidaRepositoryStub()
 }
 
 export const mockCreateUnidadeMedidaUsecase = (): CreateUnidadeMedida => {

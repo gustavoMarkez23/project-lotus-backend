@@ -3,7 +3,7 @@
 ## Marca - Versão 0.1.0
 ### Funcionalidades Principais
 - [X] Implementar funcionalidade `inserir`
-- [ ] Implementar funcionalidade `atualizar`
+- [X] Implementar funcionalidade `atualizar`
 - [x] Implementar funcionalidade `listar por id`
 - [ ] Implementar funcionalidade `pesquisar`
 - [ ] Implementar funcionalidade `ativar`
@@ -17,13 +17,13 @@
 - [x] Implementar funcionalidade `listar por id`
 - [ ] Implementar funcionalidade `pesquisar`
 - [ ] Implementar funcionalidade `ativar`
-- [ ] Implementar funcionalidade `inativa
+- [ ] Implementar funcionalidade `inativa`
 
 
 ## Unidade de Medida - Versão 0.3.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
-- [ ] Implementar funcionalidade `atualizar`
+- [X] Implementar funcionalidade `atualizar`
 - [x] Implementar funcionalidade `listar por id`
 - [ ] Implementar funcionalidade `pesquisar`
 - [ ] Implementar funcionalidade `ativar`
