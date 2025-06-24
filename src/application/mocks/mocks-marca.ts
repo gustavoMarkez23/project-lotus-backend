@@ -5,6 +5,7 @@ import { type CreateMarca } from '@/domain/protocols/module-estoque/marca/create
 import { mockMarcaProps, mockOutputMarca } from '@/domain/mocks'
 import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
 import { type GetMarcaRepository } from '@/application/protocols/marca/get-marca-repository'
+import { type UpdateMarcaRepository } from '../protocols/marca/update-marca-repository'
 
 export const mockCreateMarcaRepository = (): CreateMarcaRepository => {
   class CreateMarcaRepositoryStub implements CreateMarcaRepository {
@@ -21,6 +22,13 @@ export const mockGetMarcaRepository = (): GetMarcaRepository => {
     }
   }
   return new GetMarcaRepositoryStub()
+}
+
+export const mockUpdateMarcaRepository = (): UpdateMarcaRepository => {
+  class UpdateMarcaRepositoryStub implements UpdateMarcaRepository {
+    async update (data: MarcaEntity, id: number): Promise<void> {}
+  }
+  return new UpdateMarcaRepositoryStub()
 }
 
 export const mockCreateMarcaUsecase = (): CreateMarca => {
