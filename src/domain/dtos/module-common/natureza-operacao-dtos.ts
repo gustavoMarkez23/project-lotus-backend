@@ -4,7 +4,11 @@ export type InputCreateNaturezaOperacaoDto = {
   descricao: string
   cfop: string
 }
-
+export type InputUpdateNaturezaOperacaoDto = {
+  id: number
+  descricao: string
+  cfop: string
+}
 export type CreateNaturezaOperacaoRepositoryDto = InputCreateNaturezaOperacaoDto & {
   createdAt: Date
   updatedAt: Date

@@ -11,7 +11,7 @@ export type NaturezaOperacaoProps = {
   deletedAt?: Date | null
   active?: boolean
 }
-export type NaturezaOperacaoUpdateProps = Partial<Omit<NaturezaOperacaoProps, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'ativo'>>
+export type NaturezaOperacaoUpdateProps = Partial<Omit<NaturezaOperacaoProps, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'active'>>
 export class NaturezaOperacaoEntity extends Entity<NaturezaOperacaoProps> {
   constructor (protected readonly props: NaturezaOperacaoProps) {
     super(props)
