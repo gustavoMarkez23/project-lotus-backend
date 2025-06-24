@@ -32,7 +32,7 @@ export class GrupoEntity extends Entity<GrupoProps> {
     this.deletedAt = null
   }
 
-  inactive (): void {
+  inactivate (): void {
     this.setUpdateAt()
     GrupoEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false

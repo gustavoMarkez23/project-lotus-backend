@@ -95,7 +95,7 @@ describe('GrupoEntity', () => {
   })
 
   test('Should inactivate the GrupoEntity', () => {
-    sut.inactive()
+    sut.inactivate()
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)
