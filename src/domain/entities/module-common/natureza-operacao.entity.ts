@@ -71,7 +71,7 @@ export class NaturezaOperacaoEntity extends Entity<NaturezaOperacaoProps> {
     this.setUpdateAt()
   }
 
-  inactive (): void {
+  inactivate (): void {
     NaturezaOperacaoEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false
     this.deletedAt = new Date()

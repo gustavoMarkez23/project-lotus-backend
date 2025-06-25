@@ -113,7 +113,7 @@ describe('NaturezaOperacaoEntity', () => {
   })
 
   test('Should inactivate the NaturezaOperacaoEntity', () => {
-    sut.inactive()
+    sut.inactivate()
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)
