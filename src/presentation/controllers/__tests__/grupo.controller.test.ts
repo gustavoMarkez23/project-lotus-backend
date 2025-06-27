@@ -1,21 +1,34 @@
 import * as request from 'supertest'
 import { type INestApplication } from '@nestjs/common'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { mockCreateGrupoUsecase, mockgetGrupoUsecase } from '@/application/mocks'
 import { applyGlobalConfig } from '@/global-config'
-import { mockOutputGrupo } from '@/domain/mocks'
+import { mockActivateGrupoUsecase, mockCreateGrupoUsecase, mockDeactivateGrupoUsecase, mockgetGrupoUsecase, mockOutputGrupo, mockUpdateGrupoUsecase } from '@/domain/mocks'
 import { type CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
 import { GrupoController } from '@/presentation/controllers/grupo.controller'
 import { type GetGrupo } from '@/domain/protocols/module-estoque/grupo/get-grupo'
+import { type ActivateGrupo } from '@/domain/protocols/module-estoque/grupo/activate-grupo'
+import { type UpdateGrupo } from '@/domain/protocols/module-estoque/grupo/update-grupo'
+import { type DeactivateGrupo } from '@/domain/protocols/module-estoque/grupo/deactivate-grupo'
+import { faker } from '@faker-js/faker'
+import { NotFoundError } from '@/domain/errors/not-found-error'
+import { type UpdateGrupoRequestDto } from '@/presentation/dtos/grupo/update-grupo-request.dto'
 
 describe('GrupoController', () => {
   let app: INestApplication
   let createGrupoUsecaseStub: CreateGrupo
   let getGrupoUsecaseStub: GetGrupo
+  let updateGrupoUsecaseStub: UpdateGrupo
+  let activateGrupoUsecaseStub: ActivateGrupo
+  let deactivateGrupoUsecaseStub: DeactivateGrupo
+  let groupId: number
+  let dtoFake: UpdateGrupoRequestDto
 
   beforeAll(async () => {
     createGrupoUsecaseStub = mockCreateGrupoUsecase()
     getGrupoUsecaseStub = mockgetGrupoUsecase()
+    updateGrupoUsecaseStub = mockUpdateGrupoUsecase()
+    activateGrupoUsecaseStub = mockActivateGrupoUsecase()
+    deactivateGrupoUsecaseStub = mockDeactivateGrupoUsecase()
     const module: TestingModule = await Test.createTestingModule({
       controllers: [GrupoController],
       providers: [
@@ -26,6 +39,18 @@ describe('GrupoController', () => {
         {
           provide: 'GetGrupoUsecase',
           useValue: getGrupoUsecaseStub
+        },
+        {
+          provide: 'UpdateGrupoUsecase',
+          useValue: updateGrupoUsecaseStub
+        },
+        {
+          provide: 'ActivateGrupoUsecase',
+          useValue: activateGrupoUsecaseStub
+        },
+        {
+          provide: 'DeactivateGrupoUsecase',
+          useValue: deactivateGrupoUsecaseStub
         }
       ]
     }).compile()
@@ -34,6 +59,12 @@ describe('GrupoController', () => {
 
     applyGlobalConfig(app)
     await app.init()
+  })
+  beforeEach(() => {
+    groupId = faker.number.int()
+    dtoFake = {
+      descricao: faker.commerce.department()
+    }
   })
   describe('/POST grupos', () => {
     test('Should return 422 when invalid data is provided', async () => {
@@ -75,6 +106,147 @@ describe('GrupoController', () => {
         .expect(201)
 
       expect(createGrupoUsecaseStub.execute).toHaveBeenCalledWith(createGrupoDto)
+    })
+  })
+  describe('/GET/:id grupos', () => {
+    test('Should return 404 if grupo does not exist', async () => {
+      jest.spyOn(getGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
+
+      const response = await request(app.getHttpServer())
+        .get(`/grupos/${groupId}`)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Grupo not found using ID ${groupId}`)
+    })
+    test('Should return bad request (400) when id is not a number', async () => {
+      const invalidGroupId = 'abc'
+
+      const response = await request(app.getHttpServer())
+        .get(`/grupos/${invalidGroupId}`)
+        .expect(400)
+
+      expect(response.body.message).toContain('Validation failed')
+    })
+    test('should return internal server error (500) if an unexpected exception occurs', async () => {
+      jest.spyOn(getGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .get(`/grupos/${groupId}`)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
+    })
+
+    test('Should return 200 and the grupo when found', async () => {
+      const mockGrupo = mockOutputGrupo()
+      jest.spyOn(getGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupo)
+
+      const response = await request(app.getHttpServer())
+        .get(`/grupos/${mockGrupo.id}`)
+        .expect(200)
+
+      expect(response.body.id).toBe(mockGrupo.id)
+      expect(response.body.descricao).toBe(mockGrupo.descricao)
+    })
+  })
+  describe('/PATCH grupos/:id', () => {
+    test('Should return 404 when group is not found', async () => {
+      jest.spyOn(updateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${groupId}`)
+        .send(dtoFake)
+        .expect(404)
+
+      expect(response.body.message).toContain(`Grupo not found using ID ${groupId}`)
+    })
+    test('Should return bad request (400) when id is not a number', async () => {
+      const invalidGroupId = 'abc'
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${invalidGroupId}`)
+        .send(dtoFake)
+        .expect(400)
+
+      expect(response.body.message).toContain('Validation failed')
+    })
+    test('Should return 200 when grupo is successfully updated', async () => {
+      const mockGrupo = mockOutputGrupo()
+
+      jest.spyOn(updateGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupo)
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${mockGrupo.id}`)
+        .send(dtoFake)
+        .expect(200)
+
+      expect(updateGrupoUsecaseStub.execute).toHaveBeenCalledWith({ ...dtoFake, id: mockGrupo.id })
+      expect(response.body.id).toBe(mockGrupo.id)
+      expect(response.body.descricao).toBe(mockGrupo.descricao)
+    })
+  })
+  describe('/PATCH grupos/:id/activate', () => {
+    test('Should return 404 if grupo is not found', async () => {
+      jest.spyOn(activateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${groupId}/activate`)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Grupo not found using ID ${groupId}`)
+    })
+
+    test('Should return 500 if an unexpected error occurs', async () => {
+      jest.spyOn(activateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected'))
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${groupId}/activate`)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
+    })
+
+    test('Should return 200 when grupo is activated successfully', async () => {
+      const mockGrupoOutput = mockOutputGrupo()
+      jest.spyOn(activateGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupoOutput)
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${groupId}/activate`)
+        .expect(200)
+
+      expect(response.body.id).toBe(mockGrupoOutput.id)
+      expect(activateGrupoUsecaseStub.execute).toHaveBeenCalledWith(groupId)
+    })
+  })
+  describe('/PATCH grupos/:id/deactivate', () => {
+    test('Should return 404 if grupo is not found', async () => {
+      jest.spyOn(deactivateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${groupId}/deactivate`)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Grupo not found using ID ${groupId}`)
+    })
+    test('Should return 500 if an unexpected error occurs', async () => {
+      jest.spyOn(deactivateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected'))
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${groupId}/deactivate`)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
+    })
+    test('Should return 200 when grupo is deactivated successfully', async () => {
+      const mockGrupoOutput = mockOutputGrupo()
+      jest.spyOn(deactivateGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupoOutput)
+
+      const response = await request(app.getHttpServer())
+        .patch(`/grupos/${groupId}/deactivate`)
+        .expect(200)
+
+      expect(response.body.id).toBe(mockGrupoOutput.id)
+      expect(deactivateGrupoUsecaseStub.execute).toHaveBeenCalledWith(groupId)
     })
   })
 })

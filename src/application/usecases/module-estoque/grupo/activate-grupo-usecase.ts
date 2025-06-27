@@ -1,6 +1,6 @@
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
 import { type UpdateGrupoRepository } from '@/application/protocols/grupo/update-grupo-repository'
-import { type OutputGrupo } from '@/domain/dtos/module-estoque/grupo-dtos'
+import { GrupoOutputMapper, type OutputGrupo } from '@/domain/dtos/module-estoque/grupo-dtos'
 import { type ActivateGrupo } from '@/domain/protocols/module-estoque/grupo/activate-grupo'
 import { BaseGrupoUsecase } from '@/application/usecases/module-estoque/grupo/base-grupo-usecase'
 
@@ -16,6 +16,6 @@ export class ActivateGrupoUsecase extends BaseGrupoUsecase implements ActivateGr
     const entity = await this.getEntity(input)
     entity.activate()
     await this.updateGrupoRepository.update(entity, input)
-    return entity
+    return GrupoOutputMapper(entity)
   }
 }

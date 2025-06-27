@@ -1,5 +1,6 @@
 import { type INestApplication, ValidationPipe } from '@nestjs/common'
-import { EntityValidationErrorFilter } from './infra/filters/entity-validation.filter'
+import { EntityValidationErrorFilter } from '@/presentation/exceptions/entity-validation.filter'
+import { NotFoundErrorFilter } from '@/presentation/exceptions/not-found-error.filter'
 
 export const applyGlobalConfig = (app: INestApplication): void => {
   app.enableCors()
@@ -12,5 +13,8 @@ export const applyGlobalConfig = (app: INestApplication): void => {
     })
   )
 
-  app.useGlobalFilters(new EntityValidationErrorFilter())
+  app.useGlobalFilters(
+    new NotFoundErrorFilter(),
+    new EntityValidationErrorFilter()
+  )
 }
