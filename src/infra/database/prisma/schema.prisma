@@ -19,6 +19,19 @@ enum MetodoPagamento {
   PRAZO
 }
 
+enum TipoLancamentoEstoque {
+  ENTRADA
+  SAIDA
+  AJUSTE
+  TRANSFERENCIA
+}
+
+enum OrigemLancamentoEstoque {
+  COMPRA
+  VENDA
+  AJUSTE
+}
+
 model Marca {
   id        Int       @id @default(autoincrement()) @map("ID_MARCA")
   descricao String    @map("DESCRICAO")
@@ -68,12 +81,14 @@ model Produto {
   updatedAt       DateTime  @updatedAt @map("UPDATED_AT")
   deletedAt       DateTime? @map("DELETED_AT")
 
-  idGrupo         Int           @map("ID_GRUPO")
-  grupo           Grupo         @relation(fields: [idGrupo], references: [id])
-  idMarca         Int           @map("ID_MARCA")
-  marca           Marca         @relation(fields: [idMarca], references: [id])
-  idUnidadeMedida String        @map("ID_UNIDADEMEDIDA")
-  unidadeMedida   UnidadeMedida @relation(fields: [idUnidadeMedida], references: [codigo])
+  idGrupo           Int                 @map("ID_GRUPO")
+  grupo             Grupo               @relation(fields: [idGrupo], references: [id])
+  idMarca           Int                 @map("ID_MARCA")
+  marca             Marca               @relation(fields: [idMarca], references: [id])
+  idUnidadeMedida   String              @map("ID_UNIDADEMEDIDA")
+  unidadeMedida     UnidadeMedida       @relation(fields: [idUnidadeMedida], references: [codigo])
+  Estoque           Estoque[]
+  LancamentoEstoque LancamentoEstoque[]
 
   @@map("PRODUTO")
 }
@@ -122,12 +137,45 @@ model CompraItem {
 }
 
 model LocalEstoque {
-  id        Int       @id @default(autoincrement()) @map("ID_LOCALESTOQUE")
-  descricao String    @map("DESCRICAO")
-  active    Boolean   @default(true) @map("ACTIVE")
-  createdAt DateTime  @default(now()) @map("CREATED_AT")
-  updatedAt DateTime  @updatedAt @map("UPDATED_AT")
-  deletedAt DateTime? @map("DELETED_AT")
+  id                Int                 @id @default(autoincrement()) @map("ID_LOCALESTOQUE")
+  descricao         String              @map("DESCRICAO")
+  active            Boolean             @default(true) @map("ACTIVE")
+  createdAt         DateTime            @default(now()) @map("CREATED_AT")
+  updatedAt         DateTime            @updatedAt @map("UPDATED_AT")
+  deletedAt         DateTime?           @map("DELETED_AT")
+  Estoque           Estoque[]
+  LancamentoEstoque LancamentoEstoque[]
 
   @@map("LOCALESTOQUE")
+}
+
+model Estoque {
+  id             Int       @id @default(autoincrement()) @map("ID_ESTOQUE")
+  idProduto      Int       @map("ID_PRODUTO")
+  idLocalEstoque Int       @map("ID_LOCALESTOQUE")
+  quantidade     Decimal   @map("QUANTIDADE")
+  updatedAt      DateTime  @updatedAt @map("UPDATED_AT")
+  deletedAt      DateTime? @map("DELETED_AT")
+
+  produto      Produto      @relation(fields: [idProduto], references: [id])
+  localEstoque LocalEstoque @relation(fields: [idLocalEstoque], references: [id])
+
+  @@map("ESTOQUE")
+}
+
+model LancamentoEstoque {
+  id             Int                     @id @default(autoincrement()) @map("ID_LANCAMENTOESTOQUE")
+  idProduto      Int                     @map("ID_PRODUTO")
+  idLocalEstoque Int                     @map("ID_LOCALESTOQUE")
+  tipo           TipoLancamentoEstoque   @map("TIPO")
+  origem         OrigemLancamentoEstoque @map("ORIGEM")
+  idReferencia   Int?                    @map("ID_REFERENCIA")
+  quantidade     Decimal                 @map("QUANTIDADE")
+  data           DateTime                @default(now()) @map("DATA")
+  observacao     String?                 @map("OBSERVACAO")
+
+  produto      Produto      @relation(fields: [idProduto], references: [id])
+  localEstoque LocalEstoque @relation(fields: [idLocalEstoque], references: [id])
+
+  @@map("LANCAMENTOESTOQUE")
 }

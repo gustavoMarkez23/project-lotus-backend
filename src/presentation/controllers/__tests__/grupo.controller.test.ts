@@ -1,24 +1,31 @@
 import * as request from 'supertest'
 import { type INestApplication } from '@nestjs/common'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { mockCreateGrupoUsecase } from '@/application/mocks'
+import { mockCreateGrupoUsecase, mockgetGrupoUsecase } from '@/application/mocks'
 import { applyGlobalConfig } from '@/global-config'
 import { mockOutputGrupo } from '@/domain/mocks'
 import { type CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
 import { GrupoController } from '@/presentation/controllers/grupo.controller'
+import { type GetGrupo } from '@/domain/protocols/module-estoque/grupo/get-grupo'
 
 describe('GrupoController', () => {
   let app: INestApplication
   let createGrupoUsecaseStub: CreateGrupo
+  let getGrupoUsecaseStub: GetGrupo
 
   beforeAll(async () => {
     createGrupoUsecaseStub = mockCreateGrupoUsecase()
+    getGrupoUsecaseStub = mockgetGrupoUsecase()
     const module: TestingModule = await Test.createTestingModule({
       controllers: [GrupoController],
       providers: [
         {
           provide: 'CreateGrupoUsecase',
           useValue: createGrupoUsecaseStub
+        },
+        {
+          provide: 'GetGrupoUsecase',
+          useValue: getGrupoUsecaseStub
         }
       ]
     }).compile()

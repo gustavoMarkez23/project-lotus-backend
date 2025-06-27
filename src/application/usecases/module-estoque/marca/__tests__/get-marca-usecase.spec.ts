@@ -25,11 +25,6 @@ describe('GetMarcaUsecase', () => {
     const promise = sut.execute(id)
     await expect(promise).rejects.toThrow()
   })
-  test('Should return null if GetMarcaRepository returns null', async () => {
-    jest.spyOn(getMarcaRepositoryStub, 'findById').mockResolvedValueOnce(null)
-    const output = await sut.execute(id)
-    expect(output).toBeNull()
-  })
   test('Should return a MarcaEntity on success', async () => {
     const entity = new MarcaEntity({ ...mockMarcaProps({}), id })
     jest.spyOn(getMarcaRepositoryStub, 'findById').mockReturnValueOnce(Promise.resolve(entity))

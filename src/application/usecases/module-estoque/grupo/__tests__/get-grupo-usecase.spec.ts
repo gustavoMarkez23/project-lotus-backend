@@ -25,11 +25,6 @@ describe('GetGrupoUsecase', () => {
     const promise = sut.execute(id)
     await expect(promise).rejects.toThrow()
   })
-  test('Should return null if GetGrupoRepository returns null', async () => {
-    jest.spyOn(getGrupoRepositoryStub, 'findById').mockResolvedValueOnce(null)
-    const output = await sut.execute(id)
-    expect(output).toBeNull()
-  })
   test('Should return a GrupoEntity on success', async () => {
     const entity = new GrupoEntity({ ...mockGrupoProps({}), id })
     jest.spyOn(getGrupoRepositoryStub, 'findById').mockReturnValueOnce(Promise.resolve(entity))

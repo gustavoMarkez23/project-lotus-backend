@@ -6,6 +6,7 @@ import { type CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
 import { type CreateGrupoRepository } from '@/application/protocols/grupo/create-grupo-repository'
 import { type UpdateGrupoRepository } from '../protocols/grupo/update-grupo-repository'
+import { type GetGrupo } from '@/domain/protocols/module-estoque/grupo/get-grupo'
 
 export const mockCreateGrupoRepository = (): CreateGrupoRepository => {
   class CreateGrupoRepositoryStub implements CreateGrupoRepository {
@@ -37,4 +38,12 @@ export const mockCreateGrupoUsecase = (): CreateGrupo => {
     }
   }
   return new CreateGrupoUsecaseStub()
+}
+export const mockgetGrupoUsecase = (): GetGrupo => {
+  class GetGrupoUsecaseStub implements GetGrupo {
+    async execute (input: number): Promise<OutputGrupo> {
+      return await Promise.resolve(mockOutputGrupo())
+    }
+  }
+  return new GetGrupoUsecaseStub()
 }

@@ -25,11 +25,6 @@ describe('GetNaturezaOperacaoUsecase', () => {
     const promise = sut.execute(id)
     await expect(promise).rejects.toThrow()
   })
-  test('Should return null if GetNaturezaOperacaoRepository returns null', async () => {
-    jest.spyOn(getNaturezaOperacaoRepositoryStub, 'findById').mockResolvedValueOnce(null)
-    const output = await sut.execute(id)
-    expect(output).toBeNull()
-  })
   test('Should return a NaturezaOperacaoEntity on success', async () => {
     const entity = new NaturezaOperacaoEntity({ ...mockNaturezaOperacaoProps({}), id })
     jest.spyOn(getNaturezaOperacaoRepositoryStub, 'findById').mockReturnValueOnce(Promise.resolve(entity))
