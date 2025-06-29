@@ -54,7 +54,7 @@ import { Module } from '@nestjs/common'
       inject: ['GetGrupoRepository', 'UpdateGrupoRepository']
     },
     {
-      provide: 'InactiveGrupoUsecase',
+      provide: 'DeactivateGrupoUsecase',
       useFactory: (getGrupoRepository: GetGrupoRepository, updateGrupoRepository: UpdateGrupoRepository) => new DeactivateGrupoUsecase(getGrupoRepository, updateGrupoRepository),
       inject: ['GetGrupoRepository', 'UpdateGrupoRepository']
     }

@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker'
 import { MarcaEntity, type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
-import { type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
+import { type InputCreateMarcaDto, type InputUpdateMarcaDto, type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
+import { type ActivateMarca, type CreateMarca, type DeactivateMarca, type GetMarca, type UpdateMarca } from '@/domain/protocols/module-estoque/marca'
 
 export const mockMarcaProps = (props: Partial<MarcaProps>): MarcaProps => ({
   id: props.id ?? null,
@@ -21,3 +22,44 @@ export const mockOutputMarca = (): OutputMarca => ({
   updatedAt: faker.date.anytime(),
   deletedAt: null
 })
+
+export const mockCreateMarcaUsecase = (): CreateMarca => {
+  class CreateMarcaUsecaseStub implements CreateMarca {
+    async execute (input: InputCreateMarcaDto): Promise<OutputMarca> {
+      return mockOutputMarca()
+    }
+  }
+  return new CreateMarcaUsecaseStub()
+}
+export const mockgetMarcaUsecase = (): GetMarca => {
+  class GetMarcaUsecaseStub implements GetMarca {
+    async execute (input: number): Promise<OutputMarca> {
+      return await Promise.resolve(mockOutputMarca())
+    }
+  }
+  return new GetMarcaUsecaseStub()
+}
+export const mockUpdateMarcaUsecase = (): UpdateMarca => {
+  class UpdateMarcaUsecaseStub implements UpdateMarca {
+    async execute (input: InputUpdateMarcaDto): Promise<OutputMarca> {
+      return await Promise.resolve(mockOutputMarca())
+    }
+  }
+  return new UpdateMarcaUsecaseStub()
+}
+export const mockDeactivateMarcaUsecase = (): DeactivateMarca => {
+  class DeactivateMarcaUsecaseStub implements DeactivateMarca {
+    async execute (input: number): Promise<OutputMarca> {
+      return await Promise.resolve(mockOutputMarca())
+    }
+  }
+  return new DeactivateMarcaUsecaseStub()
+}
+export const mockActivateMarcaUsecase = (): ActivateMarca => {
+  class ActivateMarcaUsecaseStub implements ActivateMarca {
+    async execute (input: number): Promise<OutputMarca> {
+      return await Promise.resolve(mockOutputMarca())
+    }
+  }
+  return new ActivateMarcaUsecaseStub()
+}

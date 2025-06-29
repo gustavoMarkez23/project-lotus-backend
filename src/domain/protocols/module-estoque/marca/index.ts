@@ -1,0 +1,6 @@
+export * from './activate-marca'
+export * from './deactivate-marca'
+export * from './create-marca'
+export * from './get-marca'
+export * from './search-marca'
+export * from './update-marca'
