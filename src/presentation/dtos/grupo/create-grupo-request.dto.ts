@@ -9,5 +9,5 @@ export class CreateGrupoRequestDto implements InputCreateGrupoDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(30)
-    descricao: string = ''
+    descricao!: string
 }

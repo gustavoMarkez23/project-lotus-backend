@@ -7,7 +7,8 @@ import { DatabaseModule } from '@/presentation/modules/module-common/database.mo
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { NaturezaOperacaoPrismaRepository } from '@/infra/database/repositories/natureza-operacao/natureza-operacao-prisma-repository'
 import { type CreateNaturezaOperacaoRepositoryDto } from '@/domain/dtos/module-common/natureza-operacao-dtos'
-import { mockNaturezaOperacaoEntity } from '@/domain/mocks'
+import { mockNaturezaOperacaoEntity, mockNaturezaOperacaoProps } from '@/domain/mocks'
+import { NaturezaOperacaoEntity } from '@/domain/entities/module-common/natureza-operacao.entity'
 
 const createNaturezaOperacaoMock = (): CreateNaturezaOperacaoRepositoryDto => ({
   descricao: faker.person.firstName(),
@@ -20,6 +21,7 @@ const createNaturezaOperacaoMock = (): CreateNaturezaOperacaoRepositoryDto => ({
 describe('NaturezaOperacaoPrismaRepository', () => {
   const prismaService = prismaHelper
   let sut: NaturezaOperacaoPrismaRepository
+  let fakeId: number
   beforeAll(async () => {
     await Test.createTestingModule({
       imports: [DatabaseModule.forTest(prismaService)]
@@ -29,6 +31,7 @@ describe('NaturezaOperacaoPrismaRepository', () => {
       .compile()
   })
   beforeEach(() => {
+    fakeId = faker.number.int()
     sut = new NaturezaOperacaoPrismaRepository(prismaService as any)
   })
   describe('create()', () => {
@@ -45,6 +48,41 @@ describe('NaturezaOperacaoPrismaRepository', () => {
       expect(naturezaOperacao.cfop).toEqual(mockNaturezaOperacao.cfop)
       expect(naturezaOperacao.descricao).toEqual(mockNaturezaOperacao.descricao)
       expect(naturezaOperacao.createdAt).toEqual(mockNaturezaOperacao.createdAt)
+    })
+  })
+  describe('findUnique()', () => {
+    test('Should throws if prisma throw', async () => {
+      prismaMock.naturezaOperacao.findUnique.mockImplementationOnce(throwError)
+      const entity = mockNaturezaOperacaoEntity()
+      const promise = sut.findById(Number(entity.id))
+      await expect(promise).rejects.toThrow()
+    })
+    test('Should returns null if entity not found', async () => {
+      prismaMock.naturezaOperacao.findUnique.mockResolvedValue(null)
+      const output = await sut.findById(fakeId)
+      expect(output).toBeNull()
+    })
+    test('Should finds a entity by id', async () => {
+      const entity = new NaturezaOperacaoEntity(mockNaturezaOperacaoProps({ id: fakeId }))
+      prismaMock.naturezaOperacao.findUnique.mockResolvedValue(
+        { ...entity.toJSON(), deletedAt: null, id: fakeId }
+      )
+      const output = await sut.findById(fakeId)
+      expect(output).toBeTruthy()
+      expect(output?.toJSON()).toStrictEqual(entity.toJSON())
+    })
+  })
+  describe('update()', () => {
+    test('Should throws if prisma throw', async () => {
+      prismaMock.naturezaOperacao.update.mockImplementationOnce(throwError)
+      const entity = new NaturezaOperacaoEntity(mockNaturezaOperacaoProps({ id: fakeId }))
+      const promise = sut.update(entity, fakeId)
+      await expect(promise).rejects.toThrow()
+    })
+    test('Should update a entity', async () => {
+      const mockEntity = mockNaturezaOperacaoEntity()
+      prismaMock.naturezaOperacao.update.mockResolvedValue({ ...mockEntity.toJSON(), id: fakeId })
+      await sut.update(mockEntity, fakeId)
     })
   })
 })

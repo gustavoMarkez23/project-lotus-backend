@@ -1,0 +1,5 @@
+export * from './activate-natureza-operacao'
+export * from './create-natureza-operacao'
+export * from './deactivate-natureza-operacao'
+export * from './get-natureza-operacao'
+export * from './update-natureza-operacao'

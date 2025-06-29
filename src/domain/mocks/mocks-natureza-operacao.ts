@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker'
 import { NaturezaOperacaoEntity, type NaturezaOperacaoProps } from '@/domain/entities/module-common/natureza-operacao.entity'
-import { type OutputNaturezaOperacao } from '@/domain/dtos/module-common/natureza-operacao-dtos'
+import { type InputCreateNaturezaOperacaoDto, type InputUpdateNaturezaOperacaoDto, type OutputNaturezaOperacao } from '@/domain/dtos/module-common/natureza-operacao-dtos'
+import { type ActivateNaturezaOperacao, type CreateNaturezaOperacao, type DeactivateNaturezaOperacao, type GetNaturezaOperacao, type UpdateNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao'
 
 export const mockNaturezaOperacaoProps = (props: Partial<NaturezaOperacaoProps>): NaturezaOperacaoProps => ({
   id: props.id ?? null,
@@ -23,3 +24,44 @@ export const mockOutputNaturezaOperacao = (): OutputNaturezaOperacao => ({
   updatedAt: faker.date.anytime(),
   deletedAt: null
 })
+
+export const mockCreateNaturezaOperacaoUsecase = (): CreateNaturezaOperacao => {
+  class CreateNaturezaOperacaoUsecaseStub implements CreateNaturezaOperacao {
+    async execute (input: InputCreateNaturezaOperacaoDto): Promise<OutputNaturezaOperacao> {
+      return mockOutputNaturezaOperacao()
+    }
+  }
+  return new CreateNaturezaOperacaoUsecaseStub()
+}
+export const mockgetNaturezaOperacaoUsecase = (): GetNaturezaOperacao => {
+  class GetNaturezaOperacaoUsecaseStub implements GetNaturezaOperacao {
+    async execute (input: number): Promise<OutputNaturezaOperacao> {
+      return await Promise.resolve(mockOutputNaturezaOperacao())
+    }
+  }
+  return new GetNaturezaOperacaoUsecaseStub()
+}
+export const mockUpdateNaturezaOperacaoUsecase = (): UpdateNaturezaOperacao => {
+  class UpdateNaturezaOperacaoUsecaseStub implements UpdateNaturezaOperacao {
+    async execute (input: InputUpdateNaturezaOperacaoDto): Promise<OutputNaturezaOperacao> {
+      return await Promise.resolve(mockOutputNaturezaOperacao())
+    }
+  }
+  return new UpdateNaturezaOperacaoUsecaseStub()
+}
+export const mockDeactivateNaturezaOperacaoUsecase = (): DeactivateNaturezaOperacao => {
+  class DeactivateNaturezaOperacaoUsecaseStub implements DeactivateNaturezaOperacao {
+    async execute (input: number): Promise<OutputNaturezaOperacao> {
+      return await Promise.resolve(mockOutputNaturezaOperacao())
+    }
+  }
+  return new DeactivateNaturezaOperacaoUsecaseStub()
+}
+export const mockActivateNaturezaOperacaoUsecase = (): ActivateNaturezaOperacao => {
+  class ActivateNaturezaOperacaoUsecaseStub implements ActivateNaturezaOperacao {
+    async execute (input: number): Promise<OutputNaturezaOperacao> {
+      return await Promise.resolve(mockOutputNaturezaOperacao())
+    }
+  }
+  return new ActivateNaturezaOperacaoUsecaseStub()
+}

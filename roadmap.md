@@ -23,8 +23,8 @@
 ## Unidade de Medida - Versão 0.3.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
-- [X] Implementar funcionalidade `atualizar`
-- [x] Implementar funcionalidade `listar por id`
+- [ ] Implementar funcionalidade `atualizar`
+- [ ] Implementar funcionalidade `listar por id`
 - [ ] Implementar funcionalidade `pesquisar`
 - [ ] Implementar funcionalidade `ativar`
 - [ ] Implementar funcionalidade `inativar`
@@ -33,11 +33,13 @@
 ## Natureza Operacao - Versão 0.4.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
-- [x] Implementar funcionalidade `atualizar`
-- [x] Implementar funcionalidade `listar por id`
+- [ ] Implementar funcionalidade `atualizar`
+- [ ] Implementar funcionalidade `listar por id`
 - [ ] Implementar funcionalidade `pesquisar`
-- [X] Implementar funcionalidade `ativar`
-- [X] Implementar funcionalidade `inativar`
+- [ ] Implementar funcionalidade `ativar`
+- [ ] Implementar funcionalidade `inativar`
+
+
 
 
 

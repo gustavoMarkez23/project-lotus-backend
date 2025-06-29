@@ -3,11 +3,33 @@ import { type CreateNaturezaOperacaoRepository } from '@/application/protocols/n
 import { type CreateNaturezaOperacaoRepositoryDto } from '@/domain/dtos/module-common/natureza-operacao-dtos'
 import { type NaturezaOperacaoEntity } from '@/domain/entities/module-common/natureza-operacao.entity'
 import { NaturezaOperacaoModelMapper } from '@/infra/database/repositories/natureza-operacao/natureza-operacao-model-mapper'
+import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/get-natureza-operacao-repository'
+import { type UpdateNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/update-natureza-operacao-repository'
 
-export class NaturezaOperacaoPrismaRepository implements CreateNaturezaOperacaoRepository {
+export class NaturezaOperacaoPrismaRepository implements CreateNaturezaOperacaoRepository, GetNaturezaOperacaoRepository, UpdateNaturezaOperacaoRepository {
   constructor (private readonly prismaService: PrismaService) {}
   async create (data: CreateNaturezaOperacaoRepositoryDto): Promise<NaturezaOperacaoEntity> {
     const naturezaOperacaoModel = await this.prismaService.naturezaOperacao.create({ data })
     return NaturezaOperacaoModelMapper(naturezaOperacaoModel)
+  }
+
+  async findById (id: number): Promise<NaturezaOperacaoEntity | null> {
+    const model = await this.prismaService.naturezaOperacao.findUnique({ where: { id } })
+    if (model) { return NaturezaOperacaoModelMapper(model) }
+    return null
+  }
+
+  async update (data: NaturezaOperacaoEntity, id: number): Promise<void> {
+    await this.prismaService.naturezaOperacao.update({
+      where: { id },
+      data: {
+        descricao: data.descricao,
+        cfop: data.cfop,
+        active: data.active,
+        createdAt: data.createdAt,
+        deletedAt: data.deletedAt,
+        updatedAt: data.updatedAt
+      }
+    })
   }
 }
