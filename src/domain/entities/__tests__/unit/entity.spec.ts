@@ -9,6 +9,14 @@ class StubEntity extends Entity<StubProps> {
   public updateFields (obj: Partial<StubProps>): any {
     return this.prepareFieldsToUpdate(obj)
   }
+
+  public addEvent (event: any): void {
+    this.addDomainEvent(event)
+  }
+
+  public getEvents (): any[] {
+    return this.pullDomainEvents()
+  }
 }
 
 describe('Entity', () => {
@@ -29,5 +37,27 @@ describe('Entity', () => {
 
     const result = sut.updateFields(input)
     expect(result).toStrictEqual({ prop2: 3 })
+  })
+  test('Should add and pull domain events correctly', () => {
+    const event1 = { type: 'EVENT_1', payload: 'test1' }
+    const event2 = { type: 'EVENT_2', payload: 'test2' }
+
+    sut.addEvent(event1)
+    sut.addEvent(event2)
+
+    const events = sut.getEvents()
+    expect(events).toHaveLength(2)
+    expect(events).toEqual([event1, event2])
+  })
+
+  test('Should clear domain events after pulling them', () => {
+    const event = { type: 'EVENT_1', payload: 'test' }
+
+    sut.addEvent(event)
+    const firstPull = sut.getEvents()
+    expect(firstPull).toEqual([event])
+
+    const secondPull = sut.getEvents()
+    expect(secondPull).toEqual([])
   })
 })
