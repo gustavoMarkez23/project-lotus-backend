@@ -56,7 +56,7 @@ describe('EstoqueValidator', () => {
       const isValid = sut.validate(invalidProps)
       expect(isValid).toBeFalsy()
       expect(sut.errors?.quantidade).toStrictEqual([
-        'quantidade must be a positive number',
+        'quantidade must not be less than 0',
         'quantidade should not be empty',
         'quantidade must be a number conforming to the specified constraints'
       ])
@@ -66,7 +66,7 @@ describe('EstoqueValidator', () => {
       const isValid = sut.validate({ ...props, quantidade: 'invalid' as any })
       expect(isValid).toBeFalsy()
       expect(sut.errors?.quantidade).toStrictEqual([
-        'quantidade must be a positive number',
+        'quantidade must not be less than 0',
         'quantidade must be a number conforming to the specified constraints'
       ])
     })

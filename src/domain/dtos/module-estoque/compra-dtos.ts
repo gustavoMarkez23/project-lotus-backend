@@ -13,6 +13,11 @@ export type InputCreateCompraDto = {
   itens?: CompraItemProps[]
 }
 
+export type InputFinishCompraDto = {
+  idCompra: number
+  idLocalEstoque: number
+}
+
 export type OutputCompra = {
   id: number | null
   idNaturezaOperacao: number

@@ -1,4 +1,4 @@
-import { IsBoolean, IsDate, IsNotEmpty, IsNumber, IsOptional, IsPositive } from 'class-validator'
+import { IsBoolean, IsDate, IsNotEmpty, IsNumber, IsOptional, Min } from 'class-validator'
 import { type EstoqueProps } from '@/domain/entities/module-estoque/estoque.entity'
 import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
 
@@ -17,7 +17,7 @@ export class EstoqueRules {
 
   @IsNumber()
   @IsNotEmpty()
-  @IsPositive()
+  @Min(0)
     quantidade!: number
 
   @IsOptional()
