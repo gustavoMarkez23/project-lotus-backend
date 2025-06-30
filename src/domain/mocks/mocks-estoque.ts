@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker'
-import { type EstoqueProps } from '@/domain/entities/module-estoque/estoque.entity'
+import { EstoqueEntity, type EstoqueProps } from '@/domain/entities/module-estoque/estoque.entity'
 
 export const mockEstoqueProps = (props: Partial<EstoqueProps>): EstoqueProps => ({
   id: props.id ?? null,
@@ -11,3 +11,4 @@ export const mockEstoqueProps = (props: Partial<EstoqueProps>): EstoqueProps => 
   deletedAt: props.deletedAt ?? null,
   active: props.active ?? true
 })
+export const mockEstoqueEntity = (): EstoqueEntity => (new EstoqueEntity(mockEstoqueProps({})))

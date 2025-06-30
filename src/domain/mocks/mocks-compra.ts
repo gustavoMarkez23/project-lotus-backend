@@ -10,7 +10,7 @@ export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   idNaturezaOperacao: props.idNaturezaOperacao ?? faker.number.int(),
 
   dataCompra: props.dataCompra ?? faker.date.anytime(),
-  situacao: props.situacao ?? faker.helpers.arrayElement<SituacaoCompra>([SituacaoCompra.ORCAMENTO, SituacaoCompra.CANCELADA, SituacaoCompra.FINALIZADA]),
+  situacao: props.situacao ?? SituacaoCompra.ORCAMENTO,
   metodoPagamento: props.metodoPagamento ?? faker.helpers.arrayElement<MetodoPagamento>([MetodoPagamento.VISTA, MetodoPagamento.PRAZO]),
 
   valorDesconto: props.valorDesconto ?? faker.number.float({ min: 0, max: 100, fractionDigits: 2 }),
