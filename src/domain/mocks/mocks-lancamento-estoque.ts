@@ -28,9 +28,9 @@ export const mockEntradaEstoqueEvent = (props: { idProduto?: number, idLocalEsto
   )
 }
 
-export const mockCreateLancamentoEstoque = (): CreateLancamentoEstoque => {
-  class CreateLancamentoEstoqueStub implements CreateLancamentoEstoque {
+export const mockCreateLancamentoHandlerEstoque = (): CreateLancamentoEstoque => {
+  class CreateLancamentoEstoqueHandlerStub implements CreateLancamentoEstoque {
     async handle (input: AbstractLancamentoEstoqueEvent): Promise<void> {}
   }
-  return new CreateLancamentoEstoqueStub()
+  return new CreateLancamentoEstoqueHandlerStub()
 }
