@@ -1,7 +1,8 @@
 import { type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
 import { type MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 import { type SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
-import { type OutputCompraItem } from './compra-item-dtos'
+import { CompraItemOutputMapper, type OutputCompraItem } from './compra-item-dtos'
+import { type CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 
 export type InputCreateCompraDto = {
   idNaturezaOperacao: number
@@ -34,4 +35,15 @@ export type OutputCompra = {
   updatedAt: Date | null
   deletedAt: Date | null
   active: boolean
+}
+
+export const CompraOutputMapper = (compra: CompraEntity): OutputCompra => {
+  const data = compra.toJSON()
+  const valorProdutos = compra.valorProdutos
+  const valorTotal = compra.valorTotal
+  const valorDesconto = compra.valorDesconto
+  const valorFrete = compra.valorFrete
+  const valorOutrasDespesas = compra.valorOutrasDespesas
+  const itens = compra.itens.map(item => CompraItemOutputMapper(item))
+  return { ...data, valorProdutos, valorTotal, valorDesconto, valorOutrasDespesas, valorFrete, itens }
 }

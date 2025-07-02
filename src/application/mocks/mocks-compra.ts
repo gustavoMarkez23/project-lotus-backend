@@ -1,7 +1,8 @@
-import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
-import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
-import { type GetCompraRepository } from '../protocols/compra/get-compra-repository'
 import { mockCompraProps } from '@/domain/mocks'
+import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
+import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
+import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
+import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
 
 export const mockCreateCompraRepository = (): CreateCompraRepository => {
   class CreateCompraRepositoryStub implements CreateCompraRepository {
@@ -18,4 +19,12 @@ export const mockGetCompraRespository = (): GetCompraRepository => {
     }
   }
   return new GetCompraRepositoryStub()
+}
+export const mockUpdateCompraRepository = (): UpdateCompraRepository => {
+  class UpdateCompraRepositoryStub implements UpdateCompraRepository {
+    async update (data: CompraEntity): Promise<CompraEntity> {
+      return await Promise.resolve(data)
+    }
+  }
+  return new UpdateCompraRepositoryStub()
 }

@@ -1,0 +1,51 @@
+import { mockCreateLancamentoEstoqueRepository } from '@/application/mocks'
+import { type CreateLancamentoEstoqueRepository } from '@/application/protocols/lancamento-estoque/create-lancamento-estoque-repository'
+import { type CreateLancamentoEstoque } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque'
+import { CreateLancamentoEstoqueHandler } from '@/application/handlers/create-lancamento-estoque.handler'
+import { mockEntradaEstoqueEvent } from '@/domain/mocks'
+import { throwError } from '@/domain/errors/mock-shared'
+
+type SutType = {
+  sut: CreateLancamentoEstoque
+  createLancamentoEstoqueRepositoryStub: CreateLancamentoEstoqueRepository
+}
+const makeSut = (): SutType => {
+  const createLancamentoEstoqueRepositoryStub = mockCreateLancamentoEstoqueRepository()
+  const sut = new CreateLancamentoEstoqueHandler(createLancamentoEstoqueRepositoryStub)
+  return {
+    sut, createLancamentoEstoqueRepositoryStub
+  }
+}
+describe('CreateLancamentoEstoqueHandler', () => {
+  test('Should call CreateLancamentoEstoqueRepository with correct LancamentoEstoqueEntity', async () => {
+    const { sut, createLancamentoEstoqueRepositoryStub } = makeSut()
+    const event = mockEntradaEstoqueEvent({})
+    const createSpy = jest.spyOn(createLancamentoEstoqueRepositoryStub, 'create')
+
+    await sut.handle(event)
+    expect(createSpy).toHaveBeenCalled()
+    const entity = createSpy.mock.calls[0][0]
+    expect(entity.idProduto).toBe(event.idProduto)
+    expect(entity.idLocalEstoque).toBe(event.idLocalEstoque)
+    expect(entity.quantidade).toBe(event.quantidade)
+    expect(entity.tipo).toBe(event.tipo)
+    expect(entity.origem).toBe(event.origem)
+    expect(entity.idReferencia).toBe(event.idReferencia ?? null)
+    expect(entity.observacao).toBe(event.observacao ?? '')
+  })
+  test('Should throw if CreateLancamentoEstoqueRepository throws', async () => {
+    const { sut, createLancamentoEstoqueRepositoryStub } = makeSut()
+    jest.spyOn(createLancamentoEstoqueRepositoryStub, 'create').mockImplementationOnce(throwError)
+    const event = mockEntradaEstoqueEvent({})
+
+    const promise = sut.handle(event)
+
+    await expect(promise).rejects.toThrow()
+  })
+
+  test('Should execute without errors', async () => {
+    const { sut } = makeSut()
+    const event = mockEntradaEstoqueEvent({})
+    await expect(sut.handle(event)).resolves.not.toThrow()
+  })
+})

@@ -2,6 +2,9 @@ import { faker } from '@faker-js/faker'
 import { LancamentoEstoqueEntity, type LancamentoEstoqueProps } from '@/domain/entities/module-estoque/lancamento-estoque.entity'
 import { LancamentoEstoqueOrigem } from '@/domain/enums/lancamento-estoque-origem.enum'
 import { LancamentoEstoqueTipo } from '@/domain/enums/lancamento-estoque-tipo.enum'
+import { type CreateLancamentoEstoque } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque'
+import { type AbstractLancamentoEstoqueEvent } from '@/domain/events/abstract-lancamento-estoque.event'
+import { EntradaEstoqueEvent } from '@/domain/events/entrada-estoque.event'
 
 export const mockLancamentoEstoqueProps = (props: Partial<LancamentoEstoqueProps>): LancamentoEstoqueProps => ({
   id: props.id ?? null,
@@ -16,3 +19,18 @@ export const mockLancamentoEstoqueProps = (props: Partial<LancamentoEstoqueProps
 })
 
 export const mockLancamentoEstoqueEntity = (): LancamentoEstoqueEntity => new LancamentoEstoqueEntity(mockLancamentoEstoqueProps({}))
+
+export const mockEntradaEstoqueEvent = (props: { idProduto?: number, idLocalEstoque?: number, quantidade?: number }): EntradaEstoqueEvent => {
+  return new EntradaEstoqueEvent(
+    props.idProduto ?? faker.number.int(),
+    props.idLocalEstoque ?? faker.number.int(),
+    props.quantidade ?? faker.number.float({ min: 0, max: 100, fractionDigits: 2 })
+  )
+}
+
+export const mockCreateLancamentoEstoque = (): CreateLancamentoEstoque => {
+  class CreateLancamentoEstoqueStub implements CreateLancamentoEstoque {
+    async handle (input: AbstractLancamentoEstoqueEvent): Promise<void> {}
+  }
+  return new CreateLancamentoEstoqueStub()
+}
