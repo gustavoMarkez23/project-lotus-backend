@@ -1,5 +1,5 @@
 import { type Entity } from '@/domain/entities/module-common/entity'
-import { type OutputSearchParams } from '@/domain/protocols/module-common/shared-dtos'
+import { type OutputSearchParams } from '@/domain/dtos/module-common/shared-dtos'
 
 export abstract class SearchResult<E extends Entity> {
   readonly items: E[]
