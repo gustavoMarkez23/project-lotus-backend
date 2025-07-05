@@ -1,3 +1,4 @@
+import { type PaginationOutput } from '@/domain/dtos/module-common/pagination-dtos'
 import { type OutputSearchParams } from '@/domain/dtos/module-common/shared-dtos'
 import { type Entity } from '@/domain/entities/module-common/entity'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
@@ -26,7 +27,7 @@ export abstract class SearchResult<E extends Entity> {
     this._perPage = value
   }
 
-  private get perPage (): number {
+  get perPage (): number {
     return this._perPage
   }
 
@@ -40,5 +41,12 @@ export abstract class SearchResult<E extends Entity> {
       sort: this.sort,
       sortDir: this.sortDir
     }
+  }
+}
+
+export const PaginationOutputMapper = <Item = any>(items: Item[], result: SearchResult<Entity>): PaginationOutput<Item> => {
+  const { total, currentPage, lastPage, perPage } = result
+  return {
+    items, total, currentPage, lastPage, perPage
   }
 }
