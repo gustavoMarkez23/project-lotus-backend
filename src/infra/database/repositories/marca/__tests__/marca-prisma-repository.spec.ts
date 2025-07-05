@@ -9,6 +9,7 @@ import { mockMarcaEntity, mockMarcaProps } from '@/domain/mocks'
 import { faker } from '@faker-js/faker'
 import { type CreateMarcaRepositoryDto } from '@/domain/dtos/module-estoque/marca-dtos'
 import { MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
+import { MarcaSearchParams } from '@/application/shared/search/marca/marca-search-params'
 
 const createMarcaMock = (): CreateMarcaRepositoryDto => ({
   descricao: faker.person.firstName(),
@@ -81,6 +82,35 @@ describe('MarcaPrismaRepository', () => {
       const mockEntity = mockMarcaEntity()
       prismaMock.marca.update.mockResolvedValue({ ...mockEntity.toJSON(), id: fakeId })
       await sut.update(mockEntity, fakeId)
+    })
+  })
+  describe('search()', () => {
+    test('Should throw if prisma transaction throw', async () => {
+      prismaMock.$transaction.mockImplementationOnce(throwError)
+      const searchParams = new MarcaSearchParams({ page: 1 })
+      const promise = sut.search(searchParams)
+      await expect(promise).rejects.toThrow()
+    })
+    test('Should return a MarcaSearchResult on success', async () => {
+      const searchParams = new MarcaSearchParams({ page: 1, perPage: 10 })
+      const mockEntity = mockMarcaEntity()
+      const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
+
+      prismaMock.$transaction.mockResolvedValueOnce([1, [prismaModel]])
+
+      const result = await sut.search(searchParams)
+
+      expect(result).toBeTruthy()
+      expect(result.items).toHaveLength(1)
+      expect(result.total).toBe(1)
+      expect(result.currentPage).toBe(searchParams.page)
+      expect(result.perPage).toBe(searchParams.perPage)
+      expect(result.sort).toBe(searchParams.sort)
+      expect(result.sortDir).toBe(searchParams.sortDir)
+
+      const item = result.items[0]
+      expect(item).toBeInstanceOf(MarcaEntity)
+      expect(item.descricao).toBe(mockEntity.descricao)
     })
   })
 })

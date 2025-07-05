@@ -1,12 +1,11 @@
-import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
 import { type CreateMarcaRepositoryDto } from '@/domain/dtos/module-estoque/marca-dtos'
 import { type MarcaEntity } from '@/domain/entities/module-estoque/marca.entity'
+import { type CreateMarcaRepository, type GetMarcaRepository, type SearchMarcaRepository, type UpdateMarcaRepository } from '@/application/protocols/marca'
+import { type MarcaSearchParams } from '@/application/shared/search/marca/marca-search-params'
+import { MarcaSearchResult } from '@/application/shared/search/marca/marca-search-result'
 import { type PrismaService } from '@/infra/database/prisma/prisma.service'
-import { MarcaModelMapper } from './marca-model-mapper'
-import { type GetMarcaRepository } from '@/application/protocols/marca/get-marca-repository'
-import { type UpdateMarcaRepository } from '@/application/protocols/marca/update-marca-repository'
-
-export class MarcaPrismaRepository implements CreateMarcaRepository, GetMarcaRepository, UpdateMarcaRepository {
+import { MarcaModelMapper } from '@/infra/database/repositories/marca/marca-model-mapper'
+export class MarcaPrismaRepository implements CreateMarcaRepository, GetMarcaRepository, UpdateMarcaRepository, SearchMarcaRepository {
   constructor (private readonly prismaService: PrismaService) {}
   async create (data: CreateMarcaRepositoryDto): Promise<MarcaEntity> {
     const marcaModel = await this.prismaService.marca.create({ data })
@@ -17,6 +16,27 @@ export class MarcaPrismaRepository implements CreateMarcaRepository, GetMarcaRep
     const model = await this.prismaService.marca.findUnique({ where: { id } })
     if (model) { return MarcaModelMapper(model) }
     return null
+  }
+
+  async search (props: MarcaSearchParams): Promise<MarcaSearchResult> {
+    const { sort, sortDir, page, perPage, skip, filters } = props
+    const [count, models] = await this.prismaService.$transaction([
+      this.prismaService.marca.count({ where: filters }),
+      this.prismaService.marca.findMany({
+        where: filters,
+        orderBy: { [sort!]: sortDir! },
+        skip,
+        take: perPage
+      })
+    ])
+    return new MarcaSearchResult({
+      items: models.map(MarcaModelMapper),
+      total: count,
+      currentPage: page,
+      perPage,
+      sort,
+      sortDir
+    })
   }
 
   async update (data: MarcaEntity, id: number): Promise<void> {

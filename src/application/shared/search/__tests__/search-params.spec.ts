@@ -45,9 +45,7 @@ describe('SearchableUsecase', () => {
       { perPage: 23, expected: 23 }
     ]
     params.forEach((o) => {
-      expect(new StubSearchParams({ perPage: o.perPage as any }).perPage).toBe(
-        o.expected
-      )
+      expect(new StubSearchParams({ perPage: o.perPage as any }).perPage).toBe(o.expected)
     })
   })
   test('sort prop', () => {
@@ -112,8 +110,13 @@ describe('SearchableUsecase', () => {
     const params = [
       { filters: { unknown: 'test' }, expected: {} },
       { filters: { another: 123 }, expected: {} },
-      { filters: { unknown: 'test', field: 'valid' }, expected: { field: 'valid' } },
-      { filters: { field: 'only valid' }, expected: { field: 'only valid' } }
+      { filters: { unknown: 'test', field: 'valid' }, expected: { field: { contains: 'valid' } } },
+      { filters: { field: 'only valid' }, expected: { field: { contains: 'only valid' } } },
+      { filters: { field: '' }, expected: {} },
+      { filters: { field: null }, expected: {} },
+      { filters: { field: undefined }, expected: {} },
+      { filters: { field: true }, expected: { field: true } },
+      { filters: { field: false }, expected: { field: false } }
     ]
     params.forEach(({ filters, expected }) => {
       const result = new StubSearchParams({ filters }).filters
