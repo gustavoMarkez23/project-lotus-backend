@@ -5,8 +5,11 @@ import { type GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
 import { type CreateGrupoRepositoryDto } from '@/domain/dtos/module-estoque/grupo-dtos'
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
 import { type UpdateGrupoRepository } from '@/application/protocols/grupo/update-grupo-repository'
+import { type SearchGrupoRepository } from '@/application/protocols/grupo'
+import { type GrupoSearchParams } from '@/application/shared/search/grupo/grupo-search-params'
+import { GrupoSearchResult } from '@/application/shared/search/grupo/grupo-search-result'
 
-export class GrupoPrismaRepository implements CreateGrupoRepository, GetGrupoRepository, UpdateGrupoRepository {
+export class GrupoPrismaRepository implements CreateGrupoRepository, GetGrupoRepository, UpdateGrupoRepository, SearchGrupoRepository {
   constructor (private readonly prismaService: PrismaService) {}
   async create (data: CreateGrupoRepositoryDto): Promise<GrupoEntity> {
     const grupoModel = await this.prismaService.grupo.create({ data })
@@ -17,6 +20,27 @@ export class GrupoPrismaRepository implements CreateGrupoRepository, GetGrupoRep
     const grupoModel = await this.prismaService.grupo.findUnique({ where: { id } })
     if (grupoModel) { return GrupoModelMapper(grupoModel) }
     return null
+  }
+
+  async search (props: GrupoSearchParams): Promise<GrupoSearchResult> {
+    const { sort, sortDir, page, perPage, skip, filters } = props
+    const [count, models] = await this.prismaService.$transaction([
+      this.prismaService.grupo.count({ where: filters }),
+      this.prismaService.grupo.findMany({
+        where: filters,
+        orderBy: { [sort!]: sortDir! },
+        skip,
+        take: perPage
+      })
+    ])
+    return new GrupoSearchResult({
+      items: models.map(GrupoModelMapper),
+      total: count,
+      currentPage: page,
+      perPage,
+      sort,
+      sortDir
+    })
   }
 
   async update (data: GrupoEntity, id: number): Promise<void> {

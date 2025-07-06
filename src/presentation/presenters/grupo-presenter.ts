@@ -1,6 +1,8 @@
 import { type OutputGrupo } from '@/domain/dtos/module-estoque/grupo-dtos'
 import { ApiProperty } from '@nestjs/swagger'
 import { Transform } from 'class-transformer'
+import { CollectionPresenter } from '@/presentation/presenters/collection-presenter'
+import { type OutputPaginationGrupo } from '@/domain/protocols/module-estoque/grupo'
 
 export class GrupoPresenter {
   @ApiProperty({ description: 'Identificação do grupo' })
@@ -34,11 +36,11 @@ export class GrupoPresenter {
   }
 }
 
-// export class MarcaCollectionPresenter extends CollectionPresenter {
-//   data: MarcaPresenter[]
-//   constructor (output: OutputPaginationMarca) {
-//     const { items, ...paginationProps } = output
-//     super(paginationProps)
-//     this.data = items.map(item => new MarcaPresenter(item))
-//   }
-// }
+export class GrupoCollectionPresenter extends CollectionPresenter<GrupoPresenter> {
+  readonly data: GrupoPresenter[]
+  constructor (output: OutputPaginationGrupo) {
+    const { items, ...paginationProps } = output
+    super(paginationProps)
+    this.data = items.map(item => new GrupoPresenter(item))
+  }
+}

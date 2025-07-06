@@ -2,24 +2,22 @@ import * as request from 'supertest'
 import { type INestApplication } from '@nestjs/common'
 import { Test, type TestingModule } from '@nestjs/testing'
 import { applyGlobalConfig } from '@/global-config'
-import { mockActivateGrupoUsecase, mockCreateGrupoUsecase, mockDeactivateGrupoUsecase, mockgetGrupoUsecase, mockOutputGrupo, mockUpdateGrupoUsecase } from '@/domain/mocks'
-import { type CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
+import { mockActivateGrupoUsecase, mockCreateGrupoUsecase, mockDeactivateGrupoUsecase, mockgetGrupoUsecase, mockOutputGrupo, mockSearchGrupoUsecase, mockUpdateGrupoUsecase } from '@/domain/mocks'
 import { GrupoController } from '@/presentation/controllers/grupo.controller'
-import { type GetGrupo } from '@/domain/protocols/module-estoque/grupo/get-grupo'
-import { type ActivateGrupo } from '@/domain/protocols/module-estoque/grupo/activate-grupo'
-import { type UpdateGrupo } from '@/domain/protocols/module-estoque/grupo/update-grupo'
-import { type DeactivateGrupo } from '@/domain/protocols/module-estoque/grupo/deactivate-grupo'
 import { faker } from '@faker-js/faker'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { type UpdateGrupoRequestDto } from '@/presentation/dtos/grupo/update-grupo-request.dto'
+import { type ActivateGrupo, type CreateGrupo, type DeactivateGrupo, type GetGrupo, type SearchGrupo, type UpdateGrupo } from '@/domain/protocols/module-estoque/grupo'
 
 describe('GrupoController', () => {
+  const endpoint = '/grupos'
   let app: INestApplication
   let createGrupoUsecaseStub: CreateGrupo
   let getGrupoUsecaseStub: GetGrupo
   let updateGrupoUsecaseStub: UpdateGrupo
   let activateGrupoUsecaseStub: ActivateGrupo
   let deactivateGrupoUsecaseStub: DeactivateGrupo
+  let searchGrupoUsecaseStub: SearchGrupo
   let groupId: number
   let dtoFake: UpdateGrupoRequestDto
 
@@ -29,6 +27,7 @@ describe('GrupoController', () => {
     updateGrupoUsecaseStub = mockUpdateGrupoUsecase()
     activateGrupoUsecaseStub = mockActivateGrupoUsecase()
     deactivateGrupoUsecaseStub = mockDeactivateGrupoUsecase()
+    searchGrupoUsecaseStub = mockSearchGrupoUsecase()
     const module: TestingModule = await Test.createTestingModule({
       controllers: [GrupoController],
       providers: [
@@ -51,6 +50,10 @@ describe('GrupoController', () => {
         {
           provide: 'DeactivateGrupoUsecase',
           useValue: deactivateGrupoUsecaseStub
+        },
+        {
+          provide: 'SearchGrupoUsecase',
+          useValue: searchGrupoUsecaseStub
         }
       ]
     }).compile()
@@ -247,6 +250,48 @@ describe('GrupoController', () => {
 
       expect(response.body.data.id).toBe(mockGrupoOutput.id)
       expect(deactivateGrupoUsecaseStub.execute).toHaveBeenCalledWith(groupId)
+    })
+  })
+  describe('/GET grupos', () => {
+    test('Should return 422 when query parameters are invalid', async () => {
+      const invalidSearchQuery = { invalid_property: 'invalid_property' }
+
+      const response = await request(app.getHttpServer())
+        .get(endpoint)
+        .query(invalidSearchQuery)
+        .expect(422)
+
+      expect(response.body.message).toEqual([
+        'property invalid_property should not exist'
+      ])
+    })
+    test('Should return 500 when an unexpected error occurs during search', async () => {
+      const validSearchQuery = { filters: JSON.stringify({ descricao: 'Avis', ativo: 'true' }) }
+
+      jest.spyOn(searchGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .get(endpoint)
+        .query(validSearchQuery)
+        .expect(500)
+
+      expect(response.body.message).toContain('Internal server error')
+    })
+    test('Should return 500 when an unexpected error if invalid json is provided', async () => {
+      const response = await request(app.getHttpServer())
+        .get(endpoint)
+        .query({ filters: 'invalid_json' })
+        .expect(400)
+
+      expect(response.body.message).toContain('Invalid JSON format for filters')
+    })
+    test('Should search for marcas successfully', async () => {
+      const validSearchQuery = { filters: JSON.stringify({ descricao: 'Avis', ativo: 'true' }) }
+
+      await request(app.getHttpServer())
+        .get(endpoint)
+        .query(validSearchQuery)
+        .expect(200)
     })
   })
 })

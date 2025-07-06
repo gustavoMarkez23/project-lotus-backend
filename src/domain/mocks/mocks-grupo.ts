@@ -1,11 +1,8 @@
 import { faker } from '@faker-js/faker'
 import { GrupoEntity, type GrupoProps } from '@/domain/entities/module-estoque/grupo.entity'
 import { type InputCreateGrupoDto, type InputUpdateGrupoDto, type OutputGrupo } from '@/domain/dtos/module-estoque/grupo-dtos'
-import { type CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
-import { type GetGrupo } from '@/domain/protocols/module-estoque/grupo/get-grupo'
-import { type UpdateGrupo } from '@/domain//protocols/module-estoque/grupo/update-grupo'
-import { type DeactivateGrupo } from '@/domain//protocols/module-estoque/grupo/deactivate-grupo'
-import { type ActivateGrupo } from '@/domain//protocols/module-estoque/grupo/activate-grupo'
+import { type ActivateGrupo, type CreateGrupo, type DeactivateGrupo, type GetGrupo, type OutputPaginationGrupo, type SearchGrupo, type UpdateGrupo } from '@/domain/protocols/module-estoque/grupo'
+import { type InputSearch } from '@/domain/dtos/module-common/shared-dtos'
 
 export const mockGrupoProps = (props: Partial<GrupoProps>): GrupoProps => ({
   id: props.id ?? null,
@@ -25,6 +22,14 @@ export const mockOutputGrupo = (): OutputGrupo => ({
   createdAt: faker.date.anytime(),
   updatedAt: faker.date.anytime(),
   deletedAt: null
+})
+
+export const mockOutputPaginationGrupo = (): OutputPaginationGrupo => ({
+  currentPage: 1,
+  items: [mockOutputGrupo()],
+  lastPage: 1,
+  perPage: 1,
+  total: 1
 })
 
 export const mockCreateGrupoUsecase = (): CreateGrupo => {
@@ -66,4 +71,12 @@ export const mockActivateGrupoUsecase = (): ActivateGrupo => {
     }
   }
   return new ActivateGrupoUsecaseStub()
+}
+export const mockSearchGrupoUsecase = (): SearchGrupo => {
+  class SearchGrupoUsecaseStub implements SearchGrupo {
+    async execute (input: InputSearch): Promise<OutputPaginationGrupo> {
+      return await Promise.resolve(mockOutputPaginationGrupo())
+    }
+  }
+  return new SearchGrupoUsecaseStub()
 }

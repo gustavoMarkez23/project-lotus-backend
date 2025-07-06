@@ -1,0 +1,7 @@
+export * from './activate-grupo'
+export * from './create-grupo'
+export * from './deactivate-grupo'
+export * from './get-grupo'
+export * from './activate-grupo'
+export * from './search-grupo'
+export * from './update-grupo'

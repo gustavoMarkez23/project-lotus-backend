@@ -9,6 +9,7 @@ import { faker } from '@faker-js/faker'
 import { type CreateGrupoRepositoryDto } from '@/domain/dtos/module-estoque/grupo-dtos'
 import { GrupoPrismaRepository } from '@/infra/database/repositories/grupo/grupo-prisma-repository'
 import { GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
+import { GrupoSearchParams } from '@/application/shared/search/grupo/grupo-search-params'
 
 const createGrupoMock = (): CreateGrupoRepositoryDto => ({
   descricao: faker.person.firstName(),
@@ -81,6 +82,35 @@ describe('GrupoPrismaRepository', () => {
       const mockEntity = mockGrupoEntity()
       prismaMock.grupo.update.mockResolvedValue({ ...mockEntity.toJSON(), id: fakeId })
       await sut.update(mockEntity, fakeId)
+    })
+  })
+  describe('search()', () => {
+    test('Should throw if prisma transaction throw', async () => {
+      prismaMock.$transaction.mockImplementationOnce(throwError)
+      const searchParams = new GrupoSearchParams({ page: 1 })
+      const promise = sut.search(searchParams)
+      await expect(promise).rejects.toThrow()
+    })
+    test('Should return a GrupoSearchResult on success', async () => {
+      const searchParams = new GrupoSearchParams({ page: 1, perPage: 10 })
+      const mockEntity = mockGrupoEntity()
+      const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
+
+      prismaMock.$transaction.mockResolvedValueOnce([1, [prismaModel]])
+
+      const result = await sut.search(searchParams)
+
+      expect(result).toBeTruthy()
+      expect(result.items).toHaveLength(1)
+      expect(result.total).toBe(1)
+      expect(result.currentPage).toBe(searchParams.page)
+      expect(result.perPage).toBe(searchParams.perPage)
+      expect(result.sort).toBe(searchParams.sort)
+      expect(result.sortDir).toBe(searchParams.sortDir)
+
+      const item = result.items[0]
+      expect(item).toBeInstanceOf(GrupoEntity)
+      expect(item.descricao).toBe(mockEntity.descricao)
     })
   })
 })

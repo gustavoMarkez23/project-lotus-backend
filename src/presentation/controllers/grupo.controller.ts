@@ -1,6 +1,6 @@
-import { Body, Controller, Get, HttpCode, Inject, Param, ParseIntPipe, Patch, Post } from '@nestjs/common'
-import { ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger'
-import { GrupoPresenter } from '@/presentation/presenters/grupo-presenter'
+import { Body, Controller, Get, HttpCode, Inject, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common'
+import { ApiParam, ApiResponse, ApiTags, getSchemaPath } from '@nestjs/swagger'
+import { GrupoCollectionPresenter, GrupoPresenter } from '@/presentation/presenters/grupo-presenter'
 import { type OutputGrupo } from '@/domain/dtos/module-estoque/grupo-dtos'
 import { CreateGrupo } from '@/domain/protocols/module-estoque/grupo/create-grupo'
 import { GetGrupo } from '@/domain/protocols/module-estoque/grupo/get-grupo'
@@ -9,6 +9,8 @@ import { CreateGrupoRequestDto } from '@/presentation/dtos/grupo/create-grupo-re
 import { UpdateGrupoRequestDto } from '@/presentation/dtos/grupo/update-grupo-request.dto'
 import { ActivateGrupo } from '@/domain/protocols/module-estoque/grupo/activate-grupo'
 import { DeactivateGrupo } from '@/domain/protocols/module-estoque/grupo/deactivate-grupo'
+import { SearchRequestDto } from '@/presentation/dtos/search.dto'
+import { type OutputPaginationGrupo, SearchGrupo } from '@/domain/protocols/module-estoque/grupo'
 
 @ApiTags('grupos')
 @Controller('grupos')
@@ -28,8 +30,15 @@ export class GrupoController {
   @Inject('DeactivateGrupoUsecase')
   private readonly deactivateGrupo!: DeactivateGrupo
 
+  @Inject('SearchGrupoUsecase')
+  private readonly searchGrupo!: SearchGrupo
+
   static GrupoToResponse (output: OutputGrupo): GrupoPresenter {
     return new GrupoPresenter(output)
+  }
+
+  static SearchGrupoToResponse (output: OutputPaginationGrupo): GrupoCollectionPresenter {
+    return new GrupoCollectionPresenter(output)
   }
 
   @Post()
@@ -86,5 +95,35 @@ export class GrupoController {
   async deactivate (@Param('id') id: number): Promise<GrupoPresenter> {
     const output = await this.deactivateGrupo.execute(id)
     return GrupoController.GrupoToResponse(output)
+  }
+
+  @ApiResponse({
+    status: 200,
+    description: 'Lista paginada de grupos',
+    schema: {
+      type: 'object',
+      properties: {
+        meta: {
+          type: 'object',
+          properties: {
+            total: { type: 'number' },
+            currentPage: { type: 'number' },
+            lastPage: { type: 'number' },
+            perPage: { type: 'number' }
+          }
+        },
+        data: {
+          type: 'array',
+          items: { $ref: getSchemaPath(GrupoPresenter) }
+        }
+      }
+    }
+  })
+  @ApiResponse({ status: 422, description: 'Parâmetros de busca inválidos' })
+  @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
+  @Get()
+  async search (@Query() searchParams: SearchRequestDto): Promise<GrupoCollectionPresenter> {
+    const output = await this.searchGrupo.execute(searchParams)
+    return GrupoController.SearchGrupoToResponse(output)
   }
 }

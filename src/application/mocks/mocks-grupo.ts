@@ -1,10 +1,10 @@
 import { faker } from '@faker-js/faker'
 import { mockGrupoProps } from '@/domain/mocks'
 import { GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
+import { type CreateGrupoRepository, type GetGrupoRepository, type SearchGrupoRepository, type UpdateGrupoRepository } from '@/application/protocols/grupo'
+import { type GrupoSearchParams } from '@/application/shared/search/grupo/grupo-search-params'
+import { GrupoSearchResult } from '@/application/shared/search/grupo/grupo-search-result'
 import { type CreateGrupoRepositoryDto } from '@/domain/dtos/module-estoque/grupo-dtos'
-import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
-import { type CreateGrupoRepository } from '@/application/protocols/grupo/create-grupo-repository'
-import { type UpdateGrupoRepository } from '@/application/protocols/grupo/update-grupo-repository'
 
 export const mockCreateGrupoRepository = (): CreateGrupoRepository => {
   class CreateGrupoRepositoryStub implements CreateGrupoRepository {
@@ -27,4 +27,22 @@ export const mockUpdateGrupoRepository = (): UpdateGrupoRepository => {
     async update (data: GrupoEntity, id: number): Promise<void> {}
   }
   return new UpdateGrupoRepositoryStub()
+}
+export const mockSearchGrupoRepository = (items: GrupoEntity[] = []): SearchGrupoRepository => {
+  class SearchGrupoRepositoryStub implements SearchGrupoRepository {
+    sortableFields: string[] = ['descricao', 'createdAt']
+    filtableFields: string[] = ['descricao', 'ativo']
+    async search (props: GrupoSearchParams): Promise<GrupoSearchResult> {
+      const { page, perPage, sort, sortDir } = props
+      return await Promise.resolve(new GrupoSearchResult({
+        items,
+        total: items.length,
+        currentPage: page,
+        perPage,
+        sort,
+        sortDir
+      }))
+    }
+  }
+  return new SearchGrupoRepositoryStub()
 }
