@@ -145,8 +145,8 @@ describe('GrupoController', () => {
         .get(`/grupos/${mockGrupo.id}`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockGrupo.id)
-      expect(response.body.descricao).toBe(mockGrupo.descricao)
+      expect(response.body.data.id).toBe(mockGrupo.id)
+      expect(response.body.data.descricao).toBe(mockGrupo.descricao)
     })
   })
   describe('/PATCH grupos/:id', () => {
@@ -181,8 +181,8 @@ describe('GrupoController', () => {
         .expect(200)
 
       expect(updateGrupoUsecaseStub.execute).toHaveBeenCalledWith({ ...dtoFake, id: mockGrupo.id })
-      expect(response.body.id).toBe(mockGrupo.id)
-      expect(response.body.descricao).toBe(mockGrupo.descricao)
+      expect(response.body.data.id).toBe(mockGrupo.id)
+      expect(response.body.data.descricao).toBe(mockGrupo.descricao)
     })
   })
   describe('/PATCH grupos/:id/activate', () => {
@@ -214,7 +214,7 @@ describe('GrupoController', () => {
         .patch(`/grupos/${groupId}/activate`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockGrupoOutput.id)
+      expect(response.body.data.id).toBe(mockGrupoOutput.id)
       expect(activateGrupoUsecaseStub.execute).toHaveBeenCalledWith(groupId)
     })
   })
@@ -245,7 +245,7 @@ describe('GrupoController', () => {
         .patch(`/grupos/${groupId}/deactivate`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockGrupoOutput.id)
+      expect(response.body.data.id).toBe(mockGrupoOutput.id)
       expect(deactivateGrupoUsecaseStub.execute).toHaveBeenCalledWith(groupId)
     })
   })

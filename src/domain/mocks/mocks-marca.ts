@@ -1,7 +1,8 @@
 import { faker } from '@faker-js/faker'
 import { MarcaEntity, type MarcaProps } from '@/domain/entities/module-estoque/marca.entity'
 import { type InputCreateMarcaDto, type InputUpdateMarcaDto, type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
-import { type ActivateMarca, type CreateMarca, type DeactivateMarca, type GetMarca, type UpdateMarca } from '@/domain/protocols/module-estoque/marca'
+import { type OutputPaginationMarca, type SearchMarca, type ActivateMarca, type CreateMarca, type DeactivateMarca, type GetMarca, type UpdateMarca } from '@/domain/protocols/module-estoque/marca'
+import { type InputSearch } from '@/domain/dtos/module-common/shared-dtos'
 
 export const mockMarcaProps = (props: Partial<MarcaProps>): MarcaProps => ({
   id: props.id ?? null,
@@ -21,6 +22,14 @@ export const mockOutputMarca = (): OutputMarca => ({
   createdAt: faker.date.anytime(),
   updatedAt: faker.date.anytime(),
   deletedAt: null
+})
+
+export const mockOutputPaginationMarca = (): OutputPaginationMarca => ({
+  currentPage: 1,
+  items: [mockOutputMarca()],
+  lastPage: 1,
+  perPage: 1,
+  total: 1
 })
 
 export const mockCreateMarcaUsecase = (): CreateMarca => {
@@ -62,4 +71,12 @@ export const mockActivateMarcaUsecase = (): ActivateMarca => {
     }
   }
   return new ActivateMarcaUsecaseStub()
+}
+export const mockSearchMarcaUsecase = (): SearchMarca => {
+  class SearchMarcaUsecaseStub implements SearchMarca {
+    async execute (input: InputSearch): Promise<OutputPaginationMarca> {
+      return await Promise.resolve(mockOutputPaginationMarca())
+    }
+  }
+  return new SearchMarcaUsecaseStub()
 }

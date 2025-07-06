@@ -151,8 +151,8 @@ describe('NaturezaOperacaoController', () => {
         .get(`${endpoint}/${mockNaturezaOperacao.id}`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockNaturezaOperacao.id)
-      expect(response.body.descricao).toBe(mockNaturezaOperacao.descricao)
+      expect(response.body.data.id).toBe(mockNaturezaOperacao.id)
+      expect(response.body.data.descricao).toBe(mockNaturezaOperacao.descricao)
     })
   })
   describe('/PATCH naturezaoperacao/:id', () => {
@@ -212,8 +212,8 @@ describe('NaturezaOperacaoController', () => {
         .expect(200)
 
       expect(updateNaturezaOperacaoUsecaseStub.execute).toHaveBeenCalledWith({ ...mockDtoUpdate, id: mockNaturezaOperacao.id })
-      expect(response.body.id).toBe(mockNaturezaOperacao.id)
-      expect(response.body.descricao).toBe(mockNaturezaOperacao.descricao)
+      expect(response.body.data.id).toBe(mockNaturezaOperacao.id)
+      expect(response.body.data.descricao).toBe(mockNaturezaOperacao.descricao)
     })
   })
   describe('/PATCH naturezaoperacao/:id/activate', () => {
@@ -245,7 +245,7 @@ describe('NaturezaOperacaoController', () => {
         .patch(`${endpoint}/${naturezaOperacaoId}/activate`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockNaturezaOperacaoOutput.id)
+      expect(response.body.data.id).toBe(mockNaturezaOperacaoOutput.id)
       expect(activateNaturezaOperacaoUsecaseStub.execute).toHaveBeenCalledWith(naturezaOperacaoId)
     })
   })
@@ -276,7 +276,7 @@ describe('NaturezaOperacaoController', () => {
         .patch(`${endpoint}/${naturezaOperacaoId}/deactivate`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockNaturezaOperacao.id)
+      expect(response.body.data.id).toBe(mockNaturezaOperacao.id)
       expect(deactivateNaturezaOperacaoUsecaseStub.execute).toHaveBeenCalledWith(naturezaOperacaoId)
     })
   })

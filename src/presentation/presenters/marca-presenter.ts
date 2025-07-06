@@ -1,6 +1,8 @@
 import { type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
 import { ApiProperty } from '@nestjs/swagger'
 import { Transform } from 'class-transformer'
+import { CollectionPresenter } from '@/presentation/presenters/collection-presenter'
+import { type OutputPaginationMarca } from '@/domain/protocols/module-estoque/marca'
 
 export class MarcaPresenter {
   @ApiProperty({ description: 'Identificação da marca' })
@@ -34,11 +36,11 @@ export class MarcaPresenter {
   }
 }
 
-// export class MarcaCollectionPresenter extends CollectionPresenter {
-//   data: MarcaPresenter[]
-//   constructor (output: OutputPaginationMarca) {
-//     const { items, ...paginationProps } = output
-//     super(paginationProps)
-//     this.data = items.map(item => new MarcaPresenter(item))
-//   }
-// }
+export class MarcaCollectionPresenter extends CollectionPresenter<MarcaPresenter> {
+  readonly data: MarcaPresenter[]
+  constructor (output: OutputPaginationMarca) {
+    const { items, ...paginationProps } = output
+    super(paginationProps)
+    this.data = items.map(item => new MarcaPresenter(item))
+  }
+}

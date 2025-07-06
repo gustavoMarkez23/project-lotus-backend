@@ -4,8 +4,8 @@ import { Test, type TestingModule } from '@nestjs/testing'
 import { MarcaController } from '@/presentation/controllers/marca.controller'
 import { type CreateMarca } from '@/domain/protocols/module-estoque/marca/create-marca'
 import { applyGlobalConfig } from '@/global-config'
-import { mockActivateMarcaUsecase, mockCreateMarcaUsecase, mockDeactivateMarcaUsecase, mockgetMarcaUsecase, mockOutputMarca, mockUpdateMarcaUsecase } from '@/domain/mocks'
-import { type ActivateMarca, type DeactivateMarca, type GetMarca, type UpdateMarca } from '@/domain/protocols/module-estoque/marca'
+import { mockActivateMarcaUsecase, mockCreateMarcaUsecase, mockDeactivateMarcaUsecase, mockgetMarcaUsecase, mockOutputMarca, mockSearchMarcaUsecase, mockUpdateMarcaUsecase } from '@/domain/mocks'
+import { type SearchMarca, type ActivateMarca, type DeactivateMarca, type GetMarca, type UpdateMarca } from '@/domain/protocols/module-estoque/marca'
 import { type UpdateMarcaRequestDto } from '@/presentation/dtos/marca/update-marca-request.dto'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { faker } from '@faker-js/faker/'
@@ -17,6 +17,7 @@ describe('MarcaController', () => {
   let updateMarcaUsecaseStub: UpdateMarca
   let activateMarcaUsecaseStub: ActivateMarca
   let deactivateMarcaUsecaseStub: DeactivateMarca
+  let searchMarcaUsecaseStub: SearchMarca
   let marcaId: number
   let dtoFake: UpdateMarcaRequestDto
   const endpoint = '/marcas'
@@ -27,6 +28,7 @@ describe('MarcaController', () => {
     updateMarcaUsecaseStub = mockUpdateMarcaUsecase()
     activateMarcaUsecaseStub = mockActivateMarcaUsecase()
     deactivateMarcaUsecaseStub = mockDeactivateMarcaUsecase()
+    searchMarcaUsecaseStub = mockSearchMarcaUsecase()
     const module: TestingModule = await Test.createTestingModule({
       controllers: [MarcaController],
       providers: [
@@ -49,6 +51,10 @@ describe('MarcaController', () => {
         {
           provide: 'DeactivateMarcaUsecase',
           useValue: deactivateMarcaUsecaseStub
+        },
+        {
+          provide: 'SearchMarcaUsecase',
+          useValue: searchMarcaUsecaseStub
         }
       ]
     }).compile()
@@ -143,8 +149,8 @@ describe('MarcaController', () => {
         .get(`${endpoint}/${mockMarca.id}`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockMarca.id)
-      expect(response.body.descricao).toBe(mockMarca.descricao)
+      expect(response.body.data.id).toBe(mockMarca.id)
+      expect(response.body.data.descricao).toBe(mockMarca.descricao)
     })
   })
   describe('/PATCH marcas/:id', () => {
@@ -180,8 +186,8 @@ describe('MarcaController', () => {
         .expect(200)
 
       expect(updateMarcaUsecaseStub.execute).toHaveBeenCalledWith({ ...dtoFake, id: mockMarca.id })
-      expect(response.body.id).toBe(mockMarca.id)
-      expect(response.body.descricao).toBe(mockMarca.descricao)
+      expect(response.body.data.id).toBe(mockMarca.id)
+      expect(response.body.data.descricao).toBe(mockMarca.descricao)
     })
   })
   describe('/PATCH marcas/:id/activate', () => {
@@ -213,7 +219,7 @@ describe('MarcaController', () => {
         .patch(`${endpoint}/${marcaId}/activate`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockMarcaOutput.id)
+      expect(response.body.data.id).toBe(mockMarcaOutput.id)
       expect(activateMarcaUsecaseStub.execute).toHaveBeenCalledWith(marcaId)
     })
   })
@@ -244,7 +250,7 @@ describe('MarcaController', () => {
         .patch(`${endpoint}/${marcaId}/deactivate`)
         .expect(200)
 
-      expect(response.body.id).toBe(mockMarcaOutput.id)
+      expect(response.body.data.id).toBe(mockMarcaOutput.id)
       expect(deactivateMarcaUsecaseStub.execute).toHaveBeenCalledWith(marcaId)
     })
   })

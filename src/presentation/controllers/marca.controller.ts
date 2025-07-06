@@ -1,11 +1,12 @@
-import { Body, Controller, Get, HttpCode, Inject, Param, ParseIntPipe, Patch, Post } from '@nestjs/common'
-import { ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger'
+import { Body, Controller, Get, HttpCode, Inject, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common'
+import { ApiParam, ApiResponse, ApiTags, getSchemaPath } from '@nestjs/swagger'
 import { CreateMarcaRequestDto } from '@/presentation/dtos/marca/create-marca-request.dto'
-import { MarcaPresenter } from '@/presentation/presenters/marca-presenter'
+import { MarcaCollectionPresenter, MarcaPresenter } from '@/presentation/presenters/marca-presenter'
 import { CreateMarca } from '@/domain/protocols/module-estoque/marca/create-marca'
 import { type OutputMarca } from '@/domain/dtos/module-estoque/marca-dtos'
-import { ActivateMarca, DeactivateMarca, GetMarca, UpdateMarca } from '@/domain/protocols/module-estoque/marca'
+import { ActivateMarca, DeactivateMarca, GetMarca, type OutputPaginationMarca, SearchMarca, UpdateMarca } from '@/domain/protocols/module-estoque/marca'
 import { UpdateMarcaRequestDto } from '@/presentation/dtos/marca/update-marca-request.dto'
+import { SearchRequestDto } from '@/presentation/dtos/search.dto'
 
 @ApiTags('marcas')
 @Controller('marcas')
@@ -25,8 +26,15 @@ export class MarcaController {
   @Inject('DeactivateMarcaUsecase')
   private readonly deactivateMarca!: DeactivateMarca
 
+  @Inject('SearchMarcaUsecase')
+  private readonly searchMarca!: SearchMarca
+
   static MarcaToResponse (output: OutputMarca): MarcaPresenter {
     return new MarcaPresenter(output)
+  }
+
+  static SearchMarcaToResponse (output: OutputPaginationMarca): MarcaCollectionPresenter {
+    return new MarcaCollectionPresenter(output)
   }
 
   @Post()
@@ -83,5 +91,35 @@ export class MarcaController {
   async deactivate (@Param('id') id: number): Promise<MarcaPresenter> {
     const output = await this.deactivateMarca.execute(id)
     return MarcaController.MarcaToResponse(output)
+  }
+
+  @ApiResponse({
+    status: 200,
+    description: 'Lista paginada de marcas',
+    schema: {
+      type: 'object',
+      properties: {
+        meta: {
+          type: 'object',
+          properties: {
+            total: { type: 'number' },
+            currentPage: { type: 'number' },
+            lastPage: { type: 'number' },
+            perPage: { type: 'number' }
+          }
+        },
+        data: {
+          type: 'array',
+          items: { $ref: getSchemaPath(MarcaPresenter) }
+        }
+      }
+    }
+  })
+  @ApiResponse({ status: 422, description: 'Parâmetros de busca inválidos' })
+  @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
+  @Get()
+  async search (@Query() searchParams: SearchRequestDto): Promise<MarcaCollectionPresenter> {
+    const output = await this.searchMarca.execute(searchParams)
+    return MarcaController.SearchMarcaToResponse(output)
   }
 }
