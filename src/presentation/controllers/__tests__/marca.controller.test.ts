@@ -254,4 +254,46 @@ describe('MarcaController', () => {
       expect(deactivateMarcaUsecaseStub.execute).toHaveBeenCalledWith(marcaId)
     })
   })
+  describe('/GET marcas', () => {
+    test('Should return 422 when query parameters are invalid', async () => {
+      const invalidSearchQuery = { invalid_property: 'invalid_property' }
+
+      const response = await request(app.getHttpServer())
+        .get(endpoint)
+        .query(invalidSearchQuery)
+        .expect(422)
+
+      expect(response.body.message).toEqual([
+        'property invalid_property should not exist'
+      ])
+    })
+    test('Should return 500 when an unexpected error occurs during search', async () => {
+      const validSearchQuery = { filters: JSON.stringify({ descricao: 'Avis', ativo: 'true' }) }
+
+      jest.spyOn(searchMarcaUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .get(endpoint)
+        .query(validSearchQuery)
+        .expect(500)
+
+      expect(response.body.message).toContain('Internal server error')
+    })
+    test('Should return 500 when an unexpected error if invalid json is provided', async () => {
+      const response = await request(app.getHttpServer())
+        .get(endpoint)
+        .query({ filters: 'invalid_json' })
+        .expect(400)
+
+      expect(response.body.message).toContain('Invalid JSON format for filters')
+    })
+    test('Should search for marcas successfully', async () => {
+      const validSearchQuery = { filters: JSON.stringify({ descricao: 'Avis', ativo: 'true' }) }
+
+      await request(app.getHttpServer())
+        .get(endpoint)
+        .query(validSearchQuery)
+        .expect(200)
+    })
+  })
 })
