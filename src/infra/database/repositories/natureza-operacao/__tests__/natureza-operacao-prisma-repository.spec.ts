@@ -9,6 +9,7 @@ import { NaturezaOperacaoPrismaRepository } from '@/infra/database/repositories/
 import { type CreateNaturezaOperacaoRepositoryDto } from '@/domain/dtos/module-common/natureza-operacao-dtos'
 import { mockNaturezaOperacaoEntity, mockNaturezaOperacaoProps } from '@/domain/mocks'
 import { NaturezaOperacaoEntity } from '@/domain/entities/module-common/natureza-operacao.entity'
+import { NaturezaOperacaoSearchParams } from '@/application/shared/search/natureza-operacao/natureza-operacao-search-params'
 
 const createNaturezaOperacaoMock = (): CreateNaturezaOperacaoRepositoryDto => ({
   descricao: faker.person.firstName(),
@@ -83,6 +84,35 @@ describe('NaturezaOperacaoPrismaRepository', () => {
       const mockEntity = mockNaturezaOperacaoEntity()
       prismaMock.naturezaOperacao.update.mockResolvedValue({ ...mockEntity.toJSON(), id: fakeId })
       await sut.update(mockEntity, fakeId)
+    })
+  })
+  describe('search()', () => {
+    test('Should throw if prisma transaction throw', async () => {
+      prismaMock.$transaction.mockImplementationOnce(throwError)
+      const searchParams = new NaturezaOperacaoSearchParams({ page: 1 })
+      const promise = sut.search(searchParams)
+      await expect(promise).rejects.toThrow()
+    })
+    test('Should return a MarcaSearchResult on success', async () => {
+      const searchParams = new NaturezaOperacaoSearchParams({ page: 1, perPage: 10 })
+      const mockEntity = mockNaturezaOperacaoEntity()
+      const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
+
+      prismaMock.$transaction.mockResolvedValueOnce([1, [prismaModel]])
+
+      const result = await sut.search(searchParams)
+
+      expect(result).toBeTruthy()
+      expect(result.items).toHaveLength(1)
+      expect(result.total).toBe(1)
+      expect(result.currentPage).toBe(searchParams.page)
+      expect(result.perPage).toBe(searchParams.perPage)
+      expect(result.sort).toBe(searchParams.sort)
+      expect(result.sortDir).toBe(searchParams.sortDir)
+
+      const item = result.items[0]
+      expect(item).toBeInstanceOf(NaturezaOperacaoEntity)
+      expect(item.descricao).toBe(mockEntity.descricao)
     })
   })
 })

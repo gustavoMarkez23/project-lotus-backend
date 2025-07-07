@@ -1,3 +1,4 @@
+import { type SearchNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao'
 import { type CreateNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/create-natureza-operacao-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/get-natureza-operacao-repository'
 import { type UpdateNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/update-natureza-operacao-repository'
@@ -5,6 +6,7 @@ import { ActivateNaturezaOperacaoUsecase } from '@/application/usecases/module-c
 import { CreateNaturezaOperacaoUsecase } from '@/application/usecases/module-common/natureza-operacao/create-natureza-operacao-usecase'
 import { DeactivateNaturezaOperacaoUsecase } from '@/application/usecases/module-common/natureza-operacao/deactivate-natureza-operacao-usecase'
 import { GetNaturezaOperacaoUsecase } from '@/application/usecases/module-common/natureza-operacao/get-natureza-operacao-usecase'
+import { SearchNaturezaOperacaoUsecase } from '@/application/usecases/module-common/natureza-operacao/search-natureza-operacao-usecase'
 import { UpdateNaturezaOperacaoUsecase } from '@/application/usecases/module-common/natureza-operacao/update-natureza-operacao-usecase'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { NaturezaOperacaoPrismaRepository } from '@/infra/database/repositories/natureza-operacao/natureza-operacao-prisma-repository'
@@ -34,6 +36,11 @@ import { Module } from '@nestjs/common'
       inject: ['PrismaService']
     },
     {
+      provide: 'SearchNaturezaOperacaoRepository',
+      useFactory: (prismaService: PrismaService) => new NaturezaOperacaoPrismaRepository(prismaService),
+      inject: ['PrismaService']
+    },
+    {
       provide: 'CreateNaturezaOperacaoUsecase',
       useFactory: (repository: CreateNaturezaOperacaoRepository) => new CreateNaturezaOperacaoUsecase(repository),
       inject: ['CreateNaturezaOperacaoRepository']
@@ -57,6 +64,11 @@ import { Module } from '@nestjs/common'
       provide: 'DeactivateNaturezaOperacaoUsecase',
       useFactory: (getNaturezaOperacaoRepository: GetNaturezaOperacaoRepository, updateNaturezaOperacaoRepository: UpdateNaturezaOperacaoRepository) => new DeactivateNaturezaOperacaoUsecase(getNaturezaOperacaoRepository, updateNaturezaOperacaoRepository),
       inject: ['GetNaturezaOperacaoRepository', 'UpdateNaturezaOperacaoRepository']
+    },
+    {
+      provide: 'SearchNaturezaOperacaoUsecase',
+      useFactory: (searchNaturezaOperacaoRepository: SearchNaturezaOperacaoRepository) => new SearchNaturezaOperacaoUsecase(searchNaturezaOperacaoRepository),
+      inject: ['SearchNaturezaOperacaoRepository']
     }
   ]
 })

@@ -23,7 +23,7 @@
 - [x] Implementar funcionalidade `inserir`
 - [X] Implementar funcionalidade `atualizar`
 - [x] Implementar funcionalidade `listar por id`
-- [ ] Implementar funcionalidade `pesquisar`
+- [X] Implementar funcionalidade `pesquisar`
 - [x] Implementar funcionalidade `ativar`
 - [x] Implementar funcionalidade `inativar`
 

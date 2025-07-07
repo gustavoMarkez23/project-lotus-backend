@@ -2,6 +2,8 @@ import { faker } from '@faker-js/faker'
 import { NaturezaOperacaoEntity, type NaturezaOperacaoProps } from '@/domain/entities/module-common/natureza-operacao.entity'
 import { type InputCreateNaturezaOperacaoDto, type InputUpdateNaturezaOperacaoDto, type OutputNaturezaOperacao } from '@/domain/dtos/module-common/natureza-operacao-dtos'
 import { type ActivateNaturezaOperacao, type CreateNaturezaOperacao, type DeactivateNaturezaOperacao, type GetNaturezaOperacao, type UpdateNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao'
+import { type OutputPaginationNaturezaOperacao, type SearchNaturezaOperacao } from '../protocols/module-common/natureza-operacao/search-natureza-operacao'
+import { type InputSearch } from '../dtos/module-common/shared-dtos'
 
 export const mockNaturezaOperacaoProps = (props: Partial<NaturezaOperacaoProps>): NaturezaOperacaoProps => ({
   id: props.id ?? null,
@@ -23,6 +25,14 @@ export const mockOutputNaturezaOperacao = (): OutputNaturezaOperacao => ({
   createdAt: faker.date.anytime(),
   updatedAt: faker.date.anytime(),
   deletedAt: null
+})
+
+export const mockOutputPaginationNaturezaOperacao = (): OutputPaginationNaturezaOperacao => ({
+  currentPage: 1,
+  items: [mockOutputNaturezaOperacao()],
+  lastPage: 1,
+  perPage: 1,
+  total: 1
 })
 
 export const mockCreateNaturezaOperacaoUsecase = (): CreateNaturezaOperacao => {
@@ -64,4 +74,12 @@ export const mockActivateNaturezaOperacaoUsecase = (): ActivateNaturezaOperacao 
     }
   }
   return new ActivateNaturezaOperacaoUsecaseStub()
+}
+export const mockSearchNaturezaOperacaoUsecase = (): SearchNaturezaOperacao => {
+  class SearchNaturezaOperacaoUsecaseStub implements SearchNaturezaOperacao {
+    async execute (input: InputSearch): Promise<OutputPaginationNaturezaOperacao> {
+      return await Promise.resolve(mockOutputPaginationNaturezaOperacao())
+    }
+  }
+  return new SearchNaturezaOperacaoUsecaseStub()
 }

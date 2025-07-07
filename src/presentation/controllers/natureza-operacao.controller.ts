@@ -1,14 +1,16 @@
-import { Body, Controller, Get, HttpCode, Inject, Param, ParseIntPipe, Patch, Post } from '@nestjs/common'
-import { ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger'
+import { Body, Controller, Get, HttpCode, Inject, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common'
+import { ApiParam, ApiResponse, ApiTags, getSchemaPath } from '@nestjs/swagger'
 import { CreateNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/create-natureza-operacao'
 import { type OutputNaturezaOperacao } from '@/domain/dtos/module-common/natureza-operacao-dtos'
 import { CreateNaturezaOperacaoRequestDto } from '@/presentation/dtos/natureza-operacao/create-natureza-operacao-request.dto'
-import { NaturezaOperacaoPresenter } from '@/presentation/presenters/natureza-operacao-presenter'
+import { NaturezaOperacaoCollectionPresenter, NaturezaOperacaoPresenter } from '@/presentation/presenters/natureza-operacao-presenter'
 import { GetNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/get-natureza-operacao'
 import { UpdateNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/update-natureza-operacao'
 import { ActivateNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/activate-natureza-operacao'
 import { DeactivateNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/deactivate-natureza-operacao'
-import { UpdateNaturezaOperacaoRequestDto } from '../dtos/natureza-operacao/update-natureza-operacao-request.dto'
+import { UpdateNaturezaOperacaoRequestDto } from '@/presentation/dtos/natureza-operacao/update-natureza-operacao-request.dto'
+import { type OutputPaginationNaturezaOperacao, SearchNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/search-natureza-operacao'
+import { SearchRequestDto } from '@/presentation/dtos/search.dto'
 
 @ApiTags('naturezaoperacao')
 @Controller('naturezaoperacao')
@@ -28,8 +30,15 @@ export class NaturezaOperacaoController {
   @Inject('DeactivateNaturezaOperacaoUsecase')
   private readonly deactivateNaturezaOperacao!: DeactivateNaturezaOperacao
 
+  @Inject('SearchNaturezaOperacaoUsecase')
+  private readonly searchNaturezaOperacao!: SearchNaturezaOperacao
+
   static NaturezaOperacaoToResponse (output: OutputNaturezaOperacao): NaturezaOperacaoPresenter {
     return new NaturezaOperacaoPresenter(output)
+  }
+
+  static SearchNaturezaOperacaoToResponse (output: OutputPaginationNaturezaOperacao): NaturezaOperacaoCollectionPresenter {
+    return new NaturezaOperacaoCollectionPresenter(output)
   }
 
   @Post()
@@ -86,5 +95,35 @@ export class NaturezaOperacaoController {
   async deactivate (@Param('id', ParseIntPipe) id: number): Promise<NaturezaOperacaoPresenter> {
     const output = await this.deactivateNaturezaOperacao.execute(id)
     return NaturezaOperacaoController.NaturezaOperacaoToResponse(output)
+  }
+
+  @ApiResponse({
+    status: 200,
+    description: 'Lista paginada de natureza de operação',
+    schema: {
+      type: 'object',
+      properties: {
+        meta: {
+          type: 'object',
+          properties: {
+            total: { type: 'number' },
+            currentPage: { type: 'number' },
+            lastPage: { type: 'number' },
+            perPage: { type: 'number' }
+          }
+        },
+        data: {
+          type: 'array',
+          items: { $ref: getSchemaPath(NaturezaOperacaoPresenter) }
+        }
+      }
+    }
+  })
+  @ApiResponse({ status: 422, description: 'Parâmetros de busca inválidos' })
+  @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
+  @Get()
+  async search (@Query() searchParams: SearchRequestDto): Promise<NaturezaOperacaoCollectionPresenter> {
+    const output = await this.searchNaturezaOperacao.execute(searchParams)
+    return NaturezaOperacaoController.SearchNaturezaOperacaoToResponse(output)
   }
 }

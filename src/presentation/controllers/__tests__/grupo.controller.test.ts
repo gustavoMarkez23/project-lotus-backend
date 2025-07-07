@@ -73,7 +73,7 @@ describe('GrupoController', () => {
     test('Should return 422 when invalid data is provided', async () => {
       const mockInvalidRequest = { descricao: '' }
       await request(app.getHttpServer())
-        .post('/grupos')
+        .post(endpoint)
         .send(mockInvalidRequest)
         .expect(422)
     })
@@ -81,7 +81,7 @@ describe('GrupoController', () => {
       const createDto = { descricao: 'Grupo Teste', invalidField: 'not allowed' }
 
       const response = await request(app.getHttpServer())
-        .post('/grupos')
+        .post(endpoint)
         .send(createDto)
         .expect(422)
 
@@ -93,7 +93,7 @@ describe('GrupoController', () => {
       jest.spyOn(createGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
 
       const response = await request(app.getHttpServer())
-        .post('/grupos')
+        .post(endpoint)
         .send(createDto)
         .expect(500)
 
@@ -104,7 +104,7 @@ describe('GrupoController', () => {
       const createGrupoDto = { descricao: mockGrupoOutput.descricao }
 
       await request(app.getHttpServer())
-        .post('/grupos')
+        .post(endpoint)
         .send(createGrupoDto)
         .expect(201)
 
@@ -116,7 +116,7 @@ describe('GrupoController', () => {
       jest.spyOn(getGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
 
       const response = await request(app.getHttpServer())
-        .get(`/grupos/${groupId}`)
+        .get(`${endpoint}/${groupId}`)
         .expect(404)
 
       expect(response.body.message).toBe(`Grupo not found using ID ${groupId}`)
@@ -125,7 +125,7 @@ describe('GrupoController', () => {
       const invalidGroupId = 'abc'
 
       const response = await request(app.getHttpServer())
-        .get(`/grupos/${invalidGroupId}`)
+        .get(`${endpoint}/${invalidGroupId}`)
         .expect(400)
 
       expect(response.body.message).toContain('Validation failed')
@@ -134,7 +134,7 @@ describe('GrupoController', () => {
       jest.spyOn(getGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
 
       const response = await request(app.getHttpServer())
-        .get(`/grupos/${groupId}`)
+        .get(`${endpoint}/${groupId}`)
         .expect(500)
 
       expect(response.body.message).toBe('Internal server error')
@@ -145,11 +145,43 @@ describe('GrupoController', () => {
       jest.spyOn(getGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupo)
 
       const response = await request(app.getHttpServer())
-        .get(`/grupos/${mockGrupo.id}`)
+        .get(`${endpoint}/${mockGrupo.id}`)
         .expect(200)
 
       expect(response.body.data.id).toBe(mockGrupo.id)
       expect(response.body.data.descricao).toBe(mockGrupo.descricao)
+    })
+
+    test('Should return 200 and the grupo when found with updatedAt and deletedAt as null', async () => {
+      const mockGrupo = mockOutputGrupo()
+      mockGrupo.updatedAt = null
+      mockGrupo.deletedAt = null
+
+      jest.spyOn(getGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupo)
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${mockGrupo.id}`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockGrupo.id)
+      expect(response.body.data.updatedAt).toBeNull()
+      expect(response.body.data.deletedAt).toBeNull()
+    })
+    test('Should return 200 and the grupo when found with updatedAt and deletedAt as Date', async () => {
+      const mockGrupo = mockOutputGrupo()
+      const now = new Date()
+      mockGrupo.updatedAt = now
+      mockGrupo.deletedAt = now
+
+      jest.spyOn(getGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupo)
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${mockGrupo.id}`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockGrupo.id)
+      expect(response.body.data.updatedAt).toBe(now.toISOString())
+      expect(response.body.data.deletedAt).toBe(now.toISOString())
     })
   })
   describe('/PATCH grupos/:id', () => {
@@ -157,7 +189,7 @@ describe('GrupoController', () => {
       jest.spyOn(updateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${groupId}`)
+        .patch(`${endpoint}/${groupId}`)
         .send(dtoFake)
         .expect(404)
 
@@ -167,7 +199,7 @@ describe('GrupoController', () => {
       const invalidGroupId = 'abc'
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${invalidGroupId}`)
+        .patch(`${endpoint}/${invalidGroupId}`)
         .send(dtoFake)
         .expect(400)
 
@@ -179,7 +211,7 @@ describe('GrupoController', () => {
       jest.spyOn(updateGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupo)
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${mockGrupo.id}`)
+        .patch(`${endpoint}/${mockGrupo.id}`)
         .send(dtoFake)
         .expect(200)
 
@@ -193,7 +225,7 @@ describe('GrupoController', () => {
       jest.spyOn(activateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${groupId}/activate`)
+        .patch(`${endpoint}/${groupId}/activate`)
         .expect(404)
 
       expect(response.body.message).toBe(`Grupo not found using ID ${groupId}`)
@@ -203,7 +235,7 @@ describe('GrupoController', () => {
       jest.spyOn(activateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected'))
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${groupId}/activate`)
+        .patch(`${endpoint}/${groupId}/activate`)
         .expect(500)
 
       expect(response.body.message).toBe('Internal server error')
@@ -214,7 +246,7 @@ describe('GrupoController', () => {
       jest.spyOn(activateGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupoOutput)
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${groupId}/activate`)
+        .patch(`${endpoint}/${groupId}/activate`)
         .expect(200)
 
       expect(response.body.data.id).toBe(mockGrupoOutput.id)
@@ -226,7 +258,7 @@ describe('GrupoController', () => {
       jest.spyOn(deactivateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Grupo not found using ID ${groupId}`))
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${groupId}/deactivate`)
+        .patch(`${endpoint}/${groupId}/deactivate`)
         .expect(404)
 
       expect(response.body.message).toBe(`Grupo not found using ID ${groupId}`)
@@ -235,7 +267,7 @@ describe('GrupoController', () => {
       jest.spyOn(deactivateGrupoUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected'))
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${groupId}/deactivate`)
+        .patch(`${endpoint}/${groupId}/deactivate`)
         .expect(500)
 
       expect(response.body.message).toBe('Internal server error')
@@ -245,7 +277,7 @@ describe('GrupoController', () => {
       jest.spyOn(deactivateGrupoUsecaseStub, 'execute').mockResolvedValueOnce(mockGrupoOutput)
 
       const response = await request(app.getHttpServer())
-        .patch(`/grupos/${groupId}/deactivate`)
+        .patch(`${endpoint}/${groupId}/deactivate`)
         .expect(200)
 
       expect(response.body.data.id).toBe(mockGrupoOutput.id)

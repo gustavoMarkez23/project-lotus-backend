@@ -152,6 +152,38 @@ describe('MarcaController', () => {
       expect(response.body.data.id).toBe(mockMarca.id)
       expect(response.body.data.descricao).toBe(mockMarca.descricao)
     })
+
+    test('Should return 200 and the marca when found with updatedAt and deletedAt as null', async () => {
+      const mockMarca = mockOutputMarca()
+      mockMarca.updatedAt = null
+      mockMarca.deletedAt = null
+
+      jest.spyOn(getMarcaUsecaseStub, 'execute').mockResolvedValueOnce(mockMarca)
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${mockMarca.id}`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockMarca.id)
+      expect(response.body.data.updatedAt).toBeNull()
+      expect(response.body.data.deletedAt).toBeNull()
+    })
+    test('Should return 200 and the marca when found with updatedAt and deletedAt as Date', async () => {
+      const mockMarca = mockOutputMarca()
+      const now = new Date()
+      mockMarca.updatedAt = now
+      mockMarca.deletedAt = now
+
+      jest.spyOn(getMarcaUsecaseStub, 'execute').mockResolvedValueOnce(mockMarca)
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${mockMarca.id}`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockMarca.id)
+      expect(response.body.data.updatedAt).toBe(now.toISOString())
+      expect(response.body.data.deletedAt).toBe(now.toISOString())
+    })
   })
   describe('/PATCH marcas/:id', () => {
     test('Should return 404 when marca is not found', async () => {

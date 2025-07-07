@@ -8,7 +8,8 @@ module.exports = {
   setupFiles: ['<rootDir>/jest.setup.ts'],
   setupFilesAfterEnv: ['<rootDir>/src/infra/helpers/prisma-helper-mock.ts'],
   coveragePathIgnorePatterns: [
-    'src/.+/index.ts'
+    'src/.+/index.ts',
+    'src/.+\\.module\\.ts'
   ],
   transform: {
     '.+\\.ts$': 'ts-jest'

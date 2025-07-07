@@ -1,6 +1,8 @@
 import { type OutputNaturezaOperacao } from '@/domain/dtos/module-common/natureza-operacao-dtos'
 import { ApiProperty } from '@nestjs/swagger'
 import { Transform } from 'class-transformer'
+import { CollectionPresenter } from '@/presentation/presenters/collection-presenter'
+import { type OutputPaginationNaturezaOperacao } from '@/domain/protocols/module-common/natureza-operacao/search-natureza-operacao'
 
 export class NaturezaOperacaoPresenter {
   @ApiProperty({ description: 'Identificação da natureza de operação' })
@@ -35,5 +37,14 @@ export class NaturezaOperacaoPresenter {
     this.updatedAt = output.updatedAt
     this.deletedAt = output.deletedAt
     this.active = output.active
+  }
+}
+
+export class NaturezaOperacaoCollectionPresenter extends CollectionPresenter<NaturezaOperacaoPresenter> {
+  readonly data: NaturezaOperacaoPresenter[]
+  constructor (output: OutputPaginationNaturezaOperacao) {
+    const { items, ...paginationProps } = output
+    super(paginationProps)
+    this.data = items.map(item => new NaturezaOperacaoPresenter(item))
   }
 }
