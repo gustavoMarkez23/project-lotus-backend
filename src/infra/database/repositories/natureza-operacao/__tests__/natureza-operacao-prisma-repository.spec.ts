@@ -93,7 +93,7 @@ describe('NaturezaOperacaoPrismaRepository', () => {
       const promise = sut.search(searchParams)
       await expect(promise).rejects.toThrow()
     })
-    test('Should return a MarcaSearchResult on success', async () => {
+    test('Should return a NaturezaOperacaoSearchResult on success', async () => {
       const searchParams = new NaturezaOperacaoSearchParams({ page: 1, perPage: 10 })
       const mockEntity = mockNaturezaOperacaoEntity()
       const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
