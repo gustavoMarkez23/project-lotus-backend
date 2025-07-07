@@ -97,7 +97,7 @@ describe('UnidadeMedidaEntity', () => {
   })
 
   test('Should inactivate the UnidadeMedidaEntity', () => {
-    sut.inactive()
+    sut.inactivate()
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)

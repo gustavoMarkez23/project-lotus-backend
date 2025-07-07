@@ -1,13 +1,12 @@
 import * as request from 'supertest'
-import { mockCreateUnidadeMedidaUsecase } from '@/application/mocks'
+import { faker } from '@faker-js/faker'
+import { applyGlobalConfig } from '@/global-config'
 import { type CreateUnidadeMedida } from '@/domain/protocols/module-estoque/unidade-medida/create-unidade-medida'
 import { type INestApplication } from '@nestjs/common'
 import { Test, type TestingModule } from '@nestjs/testing'
 import { UnidadeMedidaController } from '@/presentation/controllers/unidade-medida.controller'
-import { applyGlobalConfig } from '@/global-config'
-import { faker } from '@faker-js/faker'
 import { type CreateUnidadeMedidaRequestDto } from '@/presentation/dtos/unidade-medida/create-unidade-medida-request.dto'
-import { mockOutputUnidadeMedida } from '@/domain/mocks'
+import { mockCreateUnidadeMedidaUsecase, mockOutputUnidadeMedida } from '@/domain/mocks'
 
 describe('UnidadeMedidaController', () => {
   let app: INestApplication

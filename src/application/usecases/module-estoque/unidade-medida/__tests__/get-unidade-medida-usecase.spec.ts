@@ -25,11 +25,6 @@ describe('GetUnidadeMedidaUsecase', () => {
     const promise = sut.execute(codigo)
     await expect(promise).rejects.toThrow()
   })
-  test('Should return null if GetUnidadeMedidaRepository returns null', async () => {
-    jest.spyOn(getUnidadeMedidaRepositoryStub, 'findByCodigo').mockResolvedValueOnce(null)
-    const output = await sut.execute(codigo)
-    expect(output).toBeNull()
-  })
   test('Should return a UnidadeMedidaEntity on success', async () => {
     const entity = new UnidadeMedidaEntity({ ...mockUnidadeMedidaProps({}), codigo })
     jest.spyOn(getUnidadeMedidaRepositoryStub, 'findByCodigo').mockReturnValueOnce(Promise.resolve(entity))

@@ -34,7 +34,7 @@ export class UnidadeMedidaEntity extends Entity<UnidadeMedidaProps> {
     this.deletedAt = null
   }
 
-  inactive (): void {
+  inactivate (): void {
     UnidadeMedidaEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false
     this.deletedAt = new Date()
