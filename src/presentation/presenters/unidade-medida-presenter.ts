@@ -1,6 +1,8 @@
 import { type OutputUnidadeMedida } from '@/domain/dtos/module-estoque/unidade-medida-dtos'
 import { ApiProperty } from '@nestjs/swagger'
 import { Transform } from 'class-transformer'
+import { CollectionPresenter } from '@/presentation/presenters/collection-presenter'
+import { type OutputPaginationUnidadeMedida } from '@/domain/protocols/module-estoque/unidade-medida'
 
 export class UnidadeMedidaPresenter {
   @ApiProperty({ description: 'Unidade de Medida (ex: KG, LT)' })
@@ -34,11 +36,11 @@ export class UnidadeMedidaPresenter {
   }
 }
 
-// export class MarcaCollectionPresenter extends CollectionPresenter {
-//   data: MarcaPresenter[]
-//   constructor (output: OutputPaginationMarca) {
-//     const { items, ...paginationProps } = output
-//     super(paginationProps)
-//     this.data = items.map(item => new MarcaPresenter(item))
-//   }
-// }
+export class UnidadeMedidaCollectionPresenter extends CollectionPresenter<UnidadeMedidaPresenter> {
+  readonly data: UnidadeMedidaPresenter[]
+  constructor (output: OutputPaginationUnidadeMedida) {
+    const { items, ...paginationProps } = output
+    super(paginationProps)
+    this.data = items.map(item => new UnidadeMedidaPresenter(item))
+  }
+}

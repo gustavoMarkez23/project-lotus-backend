@@ -1,12 +1,9 @@
 import { mockUnidadeMedidaProps } from '@/domain/mocks'
 import { UnidadeMedidaEntity } from '@/domain/entities/module-estoque/unidade-medida.entity'
-import { type CreateUnidadeMedidaRepositoryDto } from '@/domain/dtos/module-estoque/unidade-medida-dtos'
-import { type CreateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/create-unidade-medida-repository'
-import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/get-unidade-medida-repository'
-import { type UpdateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/update-unidade-medida-repository'
-import { type SearchUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/search-unidade-medida-repository'
-import { type UnidadeMedidaSearchParams } from '@/application/shared/search/unidade-medida/unidade-medida-search-params'
 import { UnidadeMedidaSearchResult } from '@/application/shared/search/unidade-medida/unidade-medida-search-result'
+import { type CreateUnidadeMedidaRepository, type GetUnidadeMedidaRepository, type SearchUnidadeMedidaRepository, type UpdateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida'
+import { type UnidadeMedidaSearchParams } from '@/application/shared/search/unidade-medida/unidade-medida-search-params'
+import { type CreateUnidadeMedidaRepositoryDto } from '@/domain/dtos/module-estoque/unidade-medida-dtos'
 
 export const mockCreateUnidadeMedidaRepository = (): CreateUnidadeMedidaRepository => {
   class CreateUnidadeMedidaRepositoryStub implements CreateUnidadeMedidaRepository {
@@ -16,9 +13,10 @@ export const mockCreateUnidadeMedidaRepository = (): CreateUnidadeMedidaReposito
   }
   return new CreateUnidadeMedidaRepositoryStub()
 }
-export const mockGetUnidadeMedidaRepository = (): GetUnidadeMedidaRepository => {
+export const mockGetUnidadeMedidaRepository = (needNullReturn: boolean = false): GetUnidadeMedidaRepository => {
   class GetUnidadeMedidaRepositoryStub implements GetUnidadeMedidaRepository {
     async findByCodigo (codigo: string): Promise<UnidadeMedidaEntity | null> {
+      if (needNullReturn) { return await Promise.resolve(null) }
       return await Promise.resolve(new UnidadeMedidaEntity(mockUnidadeMedidaProps({ codigo })))
     }
   }

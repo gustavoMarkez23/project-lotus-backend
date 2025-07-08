@@ -78,14 +78,9 @@ describe('UnidadeMedidaEntity', () => {
   })
   test('Should update the descricao and updatedAt values', () => {
     const initialUpdatedAt = sut.updatedAt
-    const codigo = 'NU'
     const descricao = 'New UnidadeMedida'
-    sut.update({
-      descricao,
-      codigo
-    })
+    sut.update(descricao)
 
-    expect(sut.codigo).toBe(codigo)
     expect(sut.descricao).toBe(descricao)
     expect(sut.updatedAt).not.toBe(initialUpdatedAt)
   })

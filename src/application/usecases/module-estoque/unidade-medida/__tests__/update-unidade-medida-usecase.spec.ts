@@ -79,7 +79,7 @@ describe('UpdateUnidadeMedidaUsecase', () => {
   test('Should update a UnidadeMedidaEntity on success', async () => {
     const { sut, getUnidadeMedidaRepositoryStub } = makeSut()
     const mockEntity = new UnidadeMedidaEntity(mockUnidadeMedidaProps({ codigo: params.codigo }))
-    mockEntity.update(params)
+    mockEntity.update(params.descricao)
     jest.spyOn(getUnidadeMedidaRepositoryStub, 'findByCodigo').mockReturnValueOnce(Promise.resolve(mockEntity))
 
     const entity = await sut.execute(params)

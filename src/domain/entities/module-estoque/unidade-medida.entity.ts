@@ -10,7 +10,6 @@ export type UnidadeMedidaProps = {
   deletedAt?: Date | null
   active?: boolean
 }
-export type UnidadeMedidaUpdateProps = Partial<Omit<UnidadeMedidaProps, 'createdAt' | 'updatedAt' | 'deletedAt' | 'active'>>
 
 export class UnidadeMedidaEntity extends Entity<UnidadeMedidaProps> {
   constructor (protected readonly props: UnidadeMedidaProps) {
@@ -21,11 +20,9 @@ export class UnidadeMedidaEntity extends Entity<UnidadeMedidaProps> {
     this.props.active = this.props.active ?? true
   }
 
-  update (fields: UnidadeMedidaUpdateProps): void {
-    const updatedProps = { ...this.props, ...this.prepareFieldsToUpdate(fields) }
-    UnidadeMedidaEntity.validate(updatedProps)
-    Object.assign(this.props, updatedProps)
-    this.setUpdateAt()
+  update (value: string): void {
+    UnidadeMedidaEntity.validate({ ...this.props, descricao: value })
+    this.descricao = value
   }
 
   activate (): void {
@@ -46,6 +43,11 @@ export class UnidadeMedidaEntity extends Entity<UnidadeMedidaProps> {
 
   get codigo (): string {
     return this.props.codigo
+  }
+
+  private set descricao (value: string) {
+    this.props.descricao = value
+    this.setUpdateAt()
   }
 
   get descricao (): string {

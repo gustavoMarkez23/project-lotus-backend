@@ -1,13 +1,10 @@
 import { type PrismaService } from '@/infra/database/prisma/prisma.service'
 import { UnidadeMedidaModelMapper } from '@/infra/database/repositories/unidade-medida/unidade-medida-model-mapper'
-import { type CreateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/create-unidade-medida-repository'
 import { type CreateUnidadeMedidaRepositoryDto } from '@/domain/dtos/module-estoque/unidade-medida-dtos'
 import { type UnidadeMedidaEntity } from '@/domain/entities/module-estoque/unidade-medida.entity'
-import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/get-unidade-medida-repository'
-import { type UpdateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/update-unidade-medida-repository'
-import { type SearchUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/search-unidade-medida-repository'
 import { type UnidadeMedidaSearchParams } from '@/application/shared/search/unidade-medida/unidade-medida-search-params'
 import { UnidadeMedidaSearchResult } from '@/application/shared/search/unidade-medida/unidade-medida-search-result'
+import { type CreateUnidadeMedidaRepository, type GetUnidadeMedidaRepository, type SearchUnidadeMedidaRepository, type UpdateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida'
 
 export class UnidadeMedidaPrismaRepository implements CreateUnidadeMedidaRepository, GetUnidadeMedidaRepository, UpdateUnidadeMedidaRepository, SearchUnidadeMedidaRepository {
   constructor (private readonly prismaService: PrismaService) {}

@@ -14,7 +14,7 @@ export class UpdateUnidadeMedidaUsecase extends BaseUnidadeMedidaUsecase impleme
 
   async execute (input: InputUpdateUnidadeMedidaDto): Promise<OutputUnidadeMedida> {
     const entity = await this.getEntity(input.codigo)
-    entity.update(input)
+    entity.update(input.descricao)
     await this.updateUnidadeMedidaRepository.update(entity, input.codigo)
     return UnidadeMedidaOutputMapper(entity)
   }
