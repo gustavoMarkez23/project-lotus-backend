@@ -1,8 +1,7 @@
 import { ClassSerializerInterceptor, type INestApplication, ValidationPipe } from '@nestjs/common'
-import { EntityValidationErrorFilter } from '@/presentation/exceptions/entity-validation.filter'
-import { NotFoundErrorFilter } from '@/presentation/exceptions/not-found-error.filter'
 import { WrapperDataInterceptor } from '@/presentation/interceptors/wrapper-data.interceptor'
 import { Reflector } from '@nestjs/core'
+import { DomainExceptionFilter } from '@/presentation/exceptions/domain-exception.filter'
 
 export const applyGlobalConfig = (app: INestApplication): void => {
   app.enableCors()
@@ -20,8 +19,5 @@ export const applyGlobalConfig = (app: INestApplication): void => {
     new ClassSerializerInterceptor(app.get(Reflector))
   )
 
-  app.useGlobalFilters(
-    new NotFoundErrorFilter(),
-    new EntityValidationErrorFilter()
-  )
+  app.useGlobalFilters(new DomainExceptionFilter())
 }
