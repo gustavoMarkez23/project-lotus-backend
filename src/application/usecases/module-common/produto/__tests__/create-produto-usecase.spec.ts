@@ -1,4 +1,4 @@
-import { mockCreateProdutoRepository, mockGetGrupoRepository, mockGetMarcaRepository, mockGetUnidadeMedidaRepository } from '@/application/mocks'
+import { mockCreateProdutoRepository, mockGetGrupoRepository, mockGetMarcaRepository, mockGetProdutoRepository, mockGetUnidadeMedidaRepository } from '@/application/mocks'
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
 import { type GetMarcaRepository } from '@/application/protocols/marca/get-marca-repository'
 import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/get-unidade-medida-repository'
@@ -22,8 +22,9 @@ const makeSut = (): SutType => {
   const getGrupoRepositoryStub = mockGetGrupoRepository()
   const getMarcaRepositoryStub = mockGetMarcaRepository()
   const getUnidadeMedidaRepositoryStub = mockGetUnidadeMedidaRepository()
+  const getProdutoRepositoryStub = mockGetProdutoRepository()
   const createProdutoRepositoryStub = mockCreateProdutoRepository()
-  const sut = new CreateProdutoUsecase(getGrupoRepositoryStub, getMarcaRepositoryStub, getUnidadeMedidaRepositoryStub, createProdutoRepositoryStub)
+  const sut = new CreateProdutoUsecase(getGrupoRepositoryStub, getMarcaRepositoryStub, getUnidadeMedidaRepositoryStub, getProdutoRepositoryStub, createProdutoRepositoryStub)
   return { sut, getGrupoRepositoryStub, getMarcaRepositoryStub, getUnidadeMedidaRepositoryStub, createProdutoRepositoryStub }
 }
 describe('CreateProdutoUsecase', () => {

@@ -2,11 +2,10 @@ import * as request from 'supertest'
 import { type INestApplication } from '@nestjs/common'
 import { Test, type TestingModule } from '@nestjs/testing'
 import { applyGlobalConfig } from '@/global-config'
-import { mockOutputProduto, mockProdutoProps } from '@/domain/mocks'
+import { mockCreateProdutoUsecase, mockOutputProduto, mockProdutoProps } from '@/domain/mocks'
 import { type CreateProduto } from '@/domain/protocols/module-common/produto/create-produto'
 import { type CreateProdutoRequestDto } from '@/presentation/dtos/produto/create-produto-request.dto'
 import { ProdutoController } from '@/presentation/controllers/produto-controller'
-import { mockCreateProdutoUsecase } from '@/application/mocks'
 
 const mockRequestDto = (): CreateProdutoRequestDto => {
   const props = mockProdutoProps({})

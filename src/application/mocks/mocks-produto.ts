@@ -2,7 +2,7 @@ import { faker } from '@faker-js/faker'
 import { mockProdutoProps } from '@/domain/mocks'
 import { type CreateProdutoRepositoryDto } from '@/domain/dtos/module-common/produto-dtos'
 import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
-import { type CreateProdutoRepository, type GetManyProdutoRepository, type GetProdutoRepository } from '@/application/protocols/produto'
+import { type UpdateProdutoRepository, type CreateProdutoRepository, type GetManyProdutoRepository, type GetProdutoRepository } from '@/application/protocols/produto'
 
 export const mockCreateProdutoRepository = (): CreateProdutoRepository => {
   class CreateProdutoRepositoryStub implements CreateProdutoRepository {
@@ -29,4 +29,11 @@ export const mockGetProdutoRepository = (): GetProdutoRepository => {
     }
   }
   return new GetProdutoRepositoryStub()
+}
+
+export const mockUpdateProdutoRepository = (): UpdateProdutoRepository => {
+  class UpdateProdutoRepositoryStub implements UpdateProdutoRepository {
+    async update (data: ProdutoEntity, id: number): Promise<void> {}
+  }
+  return new UpdateProdutoRepositoryStub()
 }
