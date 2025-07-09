@@ -1,10 +1,8 @@
 import { faker } from '@faker-js/faker'
-import { mockOutputProduto, mockProdutoProps } from '@/domain/mocks'
-import { type InputCreateProdutoDto, type OutputProduto, type CreateProdutoRepositoryDto } from '@/domain/dtos/module-common/produto-dtos'
+import { mockProdutoProps } from '@/domain/mocks'
+import { type CreateProdutoRepositoryDto } from '@/domain/dtos/module-common/produto-dtos'
 import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
-import { type CreateProduto } from '@/domain/protocols/module-common/produto/create-produto'
-import { type CreateProdutoRepository } from '@/application/protocols/produto/create-produto-repository'
-import { type GetManyProdutoRepository } from '@/application/protocols/produto/get-many-produto-repository'
+import { type CreateProdutoRepository, type GetManyProdutoRepository, type GetProdutoRepository } from '@/application/protocols/produto'
 
 export const mockCreateProdutoRepository = (): CreateProdutoRepository => {
   class CreateProdutoRepositoryStub implements CreateProdutoRepository {
@@ -24,11 +22,11 @@ export const mockGetManyProdutoRepository = (): GetManyProdutoRepository => {
   return new GetManyProdutoRepositoryStub()
 }
 
-export const mockCreateProdutoUsecase = (): CreateProduto => {
-  class CreateProdutoUsecaseStub implements CreateProduto {
-    async execute (input: InputCreateProdutoDto): Promise<OutputProduto> {
-      return mockOutputProduto()
+export const mockGetProdutoRepository = (): GetProdutoRepository => {
+  class GetProdutoRepositoryStub implements GetProdutoRepository {
+    async findById (id: number): Promise<ProdutoEntity | null> {
+      return await Promise.resolve(new ProdutoEntity(mockProdutoProps({ id })))
     }
   }
-  return new CreateProdutoUsecaseStub()
+  return new GetProdutoRepositoryStub()
 }
