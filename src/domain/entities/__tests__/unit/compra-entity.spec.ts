@@ -283,8 +283,8 @@ describe('CompraEntity', () => {
     expect(sut.deletedAt).toBeNull()
   })
 
-  test('Should inactivate the GrupoEntity', () => {
-    sut.inactive()
+  test('Should inactive the GrupoEntity', () => {
+    sut.inactivate()
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)

@@ -32,7 +32,7 @@ export class LocalEstoqueEntity extends Entity<LocalEstoqueProps> {
     this.deletedAt = null
   }
 
-  inactive (): void {
+  inactivate (): void {
     this.setUpdateAt()
     LocalEstoqueEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false

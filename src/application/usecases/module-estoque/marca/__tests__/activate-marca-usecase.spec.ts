@@ -66,7 +66,7 @@ describe('DeactivateMarcaUsecase', () => {
     const promise = sut.execute(params)
     await expect(promise).rejects.toThrow()
   })
-  test('Should inactive a MarcaEntity on success', async () => {
+  test('Should active a MarcaEntity on success', async () => {
     const { sut } = makeSut()
     const entity = await sut.execute(params)
     expect(entity.id).toBeDefined()

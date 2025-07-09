@@ -66,7 +66,7 @@ describe('DeactivateGrupoUsecase', () => {
     const promise = sut.execute(params)
     await expect(promise).rejects.toThrow()
   })
-  test('Should inactive a GrupoEntity on success', async () => {
+  test('Should active a GrupoEntity on success', async () => {
     const { sut } = makeSut()
     const grupoEntity = await sut.execute(params)
     expect(grupoEntity.id).toBeDefined()

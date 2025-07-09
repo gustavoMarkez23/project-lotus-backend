@@ -110,7 +110,7 @@ export class ProdutoEntity extends Entity<ProdutoProps> {
     this.setUpdateAt()
   }
 
-  inactive (): void {
+  inactivate (): void {
     ProdutoEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false
     this.deletedAt = new Date()

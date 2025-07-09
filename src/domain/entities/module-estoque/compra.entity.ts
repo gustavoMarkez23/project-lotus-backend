@@ -93,7 +93,7 @@ export class CompraEntity extends Entity<CompraProps> {
     this.deletedAt = null
   }
 
-  inactive (): void {
+  inactivate (): void {
     this.setUpdateAt()
     CompraEntity.validate({ ...this.props, active: false, deletedAt: new Date() })
     this.active = false

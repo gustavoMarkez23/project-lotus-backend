@@ -94,8 +94,8 @@ describe('LocalEstoqueEntity', () => {
     expect(sut.deletedAt).toBeNull()
   })
 
-  test('Should inactivate the LocalEstoqueEntity', () => {
-    sut.inactive()
+  test('Should inactive the LocalEstoqueEntity', () => {
+    sut.inactivate()
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)

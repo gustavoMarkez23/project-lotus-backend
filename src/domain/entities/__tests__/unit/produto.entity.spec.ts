@@ -167,8 +167,8 @@ describe('ProdutoEntity', () => {
     expect(sut.deletedAt).toBeNull()
   })
 
-  test('Should inactivate the ProdutoEntity', () => {
-    sut.inactive()
+  test('Should inactive the ProdutoEntity', () => {
+    sut.inactivate()
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)

@@ -69,12 +69,10 @@ export class ProdutoRules {
 
   @IsOptional()
   @IsObject()
-  @IsNotEmpty()
     grupo?: GrupoEntity
 
   @IsOptional()
   @IsObject()
-  @IsNotEmpty()
     marca?: MarcaEntity
 
   constructor (props: ProdutoProps) {

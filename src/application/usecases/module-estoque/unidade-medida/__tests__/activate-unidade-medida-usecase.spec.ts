@@ -66,7 +66,7 @@ describe('DeactivateUnidadeMedidaUsecase', () => {
     const promise = sut.execute(params)
     await expect(promise).rejects.toThrow()
   })
-  test('Should inactive a UnidadeMedidaEntity on success', async () => {
+  test('Should active a UnidadeMedidaEntity on success', async () => {
     const { sut } = makeSut()
     const entity = await sut.execute(params)
     expect(entity.codigo).toBeDefined()

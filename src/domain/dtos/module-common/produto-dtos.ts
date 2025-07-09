@@ -12,6 +12,19 @@ export type InputCreateProdutoDto = {
   idUnidadeMedida: string
 }
 
+export type InputUpdateProdutoDto = {
+  id: number
+  descricao?: string
+  valorVendaVista?: number
+  valorVendaPrazo?: number
+  codigoBarra?: string
+  valorCusto?: number
+  margemLucro?: number
+  idGrupo?: number
+  idMarca?: number
+  idUnidadeMedida?: string
+}
+
 export type CreateProdutoRepositoryDto = InputCreateProdutoDto & {
   createdAt: Date
   updatedAt: Date
