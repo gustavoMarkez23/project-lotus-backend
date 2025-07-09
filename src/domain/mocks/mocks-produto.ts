@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker'
 import { ProdutoEntity, type ProdutoProps } from '@/domain/entities/module-common/produto.entity'
-import { type OutputProduto } from '@/domain/dtos/module-common/produto-dtos'
+import { type InputCreateProdutoDto, type OutputProduto } from '@/domain/dtos/module-common/produto-dtos'
+import { type CreateProduto } from '@/domain/protocols/module-common/produto'
 
 export const mockProdutoProps = (props: Partial<ProdutoProps>): ProdutoProps => ({
   id: props.id ?? null,
@@ -29,3 +30,12 @@ export const mockOutputProduto = (): OutputProduto => ({
   deletedAt: null,
   active: true
 })
+
+export const mockCreateProdutoUsecase = (): CreateProduto => {
+  class CreateProdutoUsecaseStub implements CreateProduto {
+    async execute (input: InputCreateProdutoDto): Promise<OutputProduto> {
+      return mockOutputProduto()
+    }
+  }
+  return new CreateProdutoUsecaseStub()
+}
