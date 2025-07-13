@@ -2,7 +2,9 @@ import { faker } from '@faker-js/faker'
 import { mockProdutoProps } from '@/domain/mocks'
 import { type CreateProdutoRepositoryDto } from '@/domain/dtos/module-common/produto-dtos'
 import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
-import { type UpdateProdutoRepository, type CreateProdutoRepository, type GetManyProdutoRepository, type GetProdutoRepository } from '@/application/protocols/produto'
+import { type UpdateProdutoRepository, type CreateProdutoRepository, type GetManyProdutoRepository, type GetProdutoRepository, type SearchProdutoRepository } from '@/application/protocols/produto'
+import { ProdutoSearchResult } from '@/application/shared/search/produto/produto-search-result'
+import { type ProdutoSearchParams } from '@/application/shared/search/produto/produto-search-params'
 
 export const mockCreateProdutoRepository = (): CreateProdutoRepository => {
   class CreateProdutoRepositoryStub implements CreateProdutoRepository {
@@ -36,4 +38,24 @@ export const mockUpdateProdutoRepository = (): UpdateProdutoRepository => {
     async update (data: ProdutoEntity, id: number): Promise<void> {}
   }
   return new UpdateProdutoRepositoryStub()
+}
+
+export const mockSearchProdutoRepository = (items: ProdutoEntity[] = []): SearchProdutoRepository => {
+  class SearchProdutoRepositoryStub implements SearchProdutoRepository {
+    sortableFields: string[] = ['descricao', 'createdAt']
+    filterableFields: string[] = ['descricao', 'ativo', 'codigoBarra', 'marca', 'grupo']
+    joinableFields: string[] = ['grupo', 'marca']
+    async search (props: ProdutoSearchParams): Promise<ProdutoSearchResult> {
+      const { page, perPage, sort, sortDir } = props
+      return await Promise.resolve(new ProdutoSearchResult({
+        items,
+        total: items.length,
+        currentPage: page,
+        perPage,
+        sort,
+        sortDir
+      }))
+    }
+  }
+  return new SearchProdutoRepositoryStub()
 }
