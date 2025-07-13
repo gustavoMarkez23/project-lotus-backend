@@ -1,6 +1,8 @@
 import { type OutputProduto } from '@/domain/dtos/module-common/produto-dtos'
 import { ApiProperty } from '@nestjs/swagger'
 import { Transform } from 'class-transformer'
+import { CollectionPresenter } from '@/presentation/presenters/collection-presenter'
+import { type OutputPaginationProduto } from '@/domain/protocols/module-common/produto'
 
 export class ProdutoPresenter {
   @ApiProperty({ description: 'Identificação do produto' })
@@ -63,5 +65,14 @@ export class ProdutoPresenter {
     this.updatedAt = output.updatedAt
     this.deletedAt = output.deletedAt
     this.active = output.active
+  }
+}
+
+export class ProdutoCollectionPresenter extends CollectionPresenter<ProdutoPresenter> {
+  readonly data: ProdutoPresenter[]
+  constructor (output: OutputPaginationProduto) {
+    const { items, ...paginationProps } = output
+    super(paginationProps)
+    this.data = items.map(item => new ProdutoPresenter(item))
   }
 }

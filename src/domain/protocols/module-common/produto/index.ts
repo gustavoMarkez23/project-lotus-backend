@@ -1,2 +1,6 @@
 export * from './create-produto'
 export * from './get-produto'
+export * from './activate-produto'
+export * from './deactivate-produto'
+export * from './search-produto'
+export * from './update-produto'

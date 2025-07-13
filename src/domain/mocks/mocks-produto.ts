@@ -1,7 +1,8 @@
 import { faker } from '@faker-js/faker'
 import { ProdutoEntity, type ProdutoProps } from '@/domain/entities/module-common/produto.entity'
-import { type InputCreateProdutoDto, type OutputProduto } from '@/domain/dtos/module-common/produto-dtos'
-import { type CreateProduto } from '@/domain/protocols/module-common/produto'
+import { type InputUpdateProdutoDto, type InputCreateProdutoDto, type OutputProduto } from '@/domain/dtos/module-common/produto-dtos'
+import { type ActivateProduto, type DeactivateProduto, type GetProduto, type OutputPaginationProduto, type SearchProduto, type UpdateProduto, type CreateProduto } from '@/domain/protocols/module-common/produto'
+import { type InputSearch } from '@/domain/dtos/module-common/shared-dtos'
 
 export const mockProdutoProps = (props: Partial<ProdutoProps>): ProdutoProps => ({
   id: props.id ?? null,
@@ -31,6 +32,14 @@ export const mockOutputProduto = (): OutputProduto => ({
   active: true
 })
 
+export const mockOutputPaginationProduto = (): OutputPaginationProduto => ({
+  currentPage: 1,
+  items: [mockOutputProduto()],
+  lastPage: 1,
+  perPage: 1,
+  total: 1
+})
+
 export const mockCreateProdutoUsecase = (): CreateProduto => {
   class CreateProdutoUsecaseStub implements CreateProduto {
     async execute (input: InputCreateProdutoDto): Promise<OutputProduto> {
@@ -38,4 +47,45 @@ export const mockCreateProdutoUsecase = (): CreateProduto => {
     }
   }
   return new CreateProdutoUsecaseStub()
+}
+
+export const mockgetProdutoUsecase = (): GetProduto => {
+  class GetProdutoUsecaseStub implements GetProduto {
+    async execute (input: number): Promise<OutputProduto> {
+      return await Promise.resolve(mockOutputProduto())
+    }
+  }
+  return new GetProdutoUsecaseStub()
+}
+export const mockUpdateProdutoUsecase = (): UpdateProduto => {
+  class UpdateProdutoUsecaseStub implements UpdateProduto {
+    async execute (input: InputUpdateProdutoDto): Promise<OutputProduto> {
+      return await Promise.resolve(mockOutputProduto())
+    }
+  }
+  return new UpdateProdutoUsecaseStub()
+}
+export const mockDeactivateProdutoUsecase = (): DeactivateProduto => {
+  class DeactivateProdutoUsecaseStub implements DeactivateProduto {
+    async execute (input: number): Promise<OutputProduto> {
+      return await Promise.resolve(mockOutputProduto())
+    }
+  }
+  return new DeactivateProdutoUsecaseStub()
+}
+export const mockActivateProdutoUsecase = (): ActivateProduto => {
+  class ActivateProdutoUsecaseStub implements ActivateProduto {
+    async execute (input: number): Promise<OutputProduto> {
+      return await Promise.resolve(mockOutputProduto())
+    }
+  }
+  return new ActivateProdutoUsecaseStub()
+}
+export const mockSearchProdutoUsecase = (): SearchProduto => {
+  class SearchProdutoUsecaseStub implements SearchProduto {
+    async execute (input: InputSearch): Promise<OutputPaginationProduto> {
+      return await Promise.resolve(mockOutputPaginationProduto())
+    }
+  }
+  return new SearchProdutoUsecaseStub()
 }

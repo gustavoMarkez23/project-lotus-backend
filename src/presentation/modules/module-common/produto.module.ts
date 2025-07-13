@@ -1,8 +1,14 @@
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
 import { type GetMarcaRepository } from '@/application/protocols/marca/get-marca-repository'
+import { type GetProdutoRepository, type SearchProdutoRepository, type UpdateProdutoRepository } from '@/application/protocols/produto'
 import { type CreateProdutoRepository } from '@/application/protocols/produto/create-produto-repository'
 import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade-medida/get-unidade-medida-repository'
+import { ActivateProdutoUsecase } from '@/application/usecases/module-common/produto/activate-produto-usecase'
 import { CreateProdutoUsecase } from '@/application/usecases/module-common/produto/create-produto-usecase'
+import { DeactivateProdutoUsecase } from '@/application/usecases/module-common/produto/deactivate-produto-usecase'
+import { GetProdutoUsecase } from '@/application/usecases/module-common/produto/get-produto-usecase'
+import { SearchProdutoUsecase } from '@/application/usecases/module-common/produto/search-produto-usecase'
+import { UpdateProdutoUsecase } from '@/application/usecases/module-common/produto/update-produto-usecase'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { GrupoPrismaRepository } from '@/infra/database/repositories/grupo/grupo-prisma-repository'
 import { MarcaPrismaRepository } from '@/infra/database/repositories/marca/marca-prisma-repository'
@@ -24,6 +30,21 @@ import { Module } from '@nestjs/common'
       inject: ['PrismaService']
     },
     {
+      provide: 'GetProdutoRepository',
+      useFactory: (prismaService: PrismaService) => new ProdutoPrismaRepository(prismaService),
+      inject: ['PrismaService']
+    },
+    {
+      provide: 'UpdateProdutoRepository',
+      useFactory: (prismaService: PrismaService) => new ProdutoPrismaRepository(prismaService),
+      inject: ['PrismaService']
+    },
+    {
+      provide: 'SearchProdutoRepository',
+      useFactory: (prismaService: PrismaService) => new ProdutoPrismaRepository(prismaService),
+      inject: ['PrismaService']
+    },
+    {
       provide: 'GetGrupoRepository',
       useFactory: (prismaService: PrismaService) => new GrupoPrismaRepository(prismaService),
       inject: ['PrismaService']
@@ -41,17 +62,58 @@ import { Module } from '@nestjs/common'
     {
       provide: 'CreateProdutoUsecase',
       useFactory: (
+        getProdutoRepository: GetProdutoRepository,
         getGrupoRepository: GetGrupoRepository,
         getMarcaRepository: GetMarcaRepository,
         getUnidadeMedidaRepository: GetUnidadeMedidaRepository,
         createProdutorepository: CreateProdutoRepository
       ) => new CreateProdutoUsecase(
+        getProdutoRepository,
         getGrupoRepository,
         getMarcaRepository,
         getUnidadeMedidaRepository,
         createProdutorepository
       ),
-      inject: ['GetGrupoRepository', 'GetMarcaRepository', 'GetUnidadeMedidaRepository', 'CreateProdutoRepository']
+      inject: ['GetProdutoRepository', 'GetGrupoRepository', 'GetMarcaRepository', 'GetUnidadeMedidaRepository', 'CreateProdutoRepository']
+    },
+    {
+      provide: 'GetProdutoUsecase',
+      useFactory: (getProdutoRepository: GetProdutoRepository) => new GetProdutoUsecase(getProdutoRepository),
+      inject: ['GetProdutoRepository']
+    },
+    {
+      provide: 'UpdateProdutoUsecase',
+      useFactory: (
+        getProdutoRepository: GetProdutoRepository,
+        getGrupoRepository: GetGrupoRepository,
+        getMarcaRepository: GetMarcaRepository,
+        getUnidadeMedidaRepository: GetUnidadeMedidaRepository,
+        updateProdutoRepository: UpdateProdutoRepository
+      ) => new UpdateProdutoUsecase(
+        getProdutoRepository, getGrupoRepository, getMarcaRepository, getUnidadeMedidaRepository, updateProdutoRepository
+      ),
+      inject: ['GetProdutoRepository', 'GetGrupoRepository', 'GetMarcaRepository', 'GetUnidadeMedidaRepository', 'UpdateProdutoRepository']
+    },
+    {
+      provide: 'ActivateProdutoUsecase',
+      useFactory: (
+        getProdutoRepository: GetProdutoRepository,
+        updateProdutoRepository: UpdateProdutoRepository
+      ) => new ActivateProdutoUsecase(getProdutoRepository, updateProdutoRepository),
+      inject: ['GetProdutoRepository', 'UpdateProdutoRepository']
+    },
+    {
+      provide: 'DeactivateProdutoUsecase',
+      useFactory: (
+        getProdutoRepository: GetProdutoRepository,
+        updateProdutoRepository: UpdateProdutoRepository
+      ) => new DeactivateProdutoUsecase(getProdutoRepository, updateProdutoRepository),
+      inject: ['GetProdutoRepository', 'UpdateProdutoRepository']
+    },
+    {
+      provide: 'SearchProdutoUsecase',
+      useFactory: (searchProdutoRepository: SearchProdutoRepository) => new SearchProdutoUsecase(searchProdutoRepository),
+      inject: ['SearchProdutoRepository']
     }
   ]
 })
