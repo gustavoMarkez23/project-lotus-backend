@@ -7,9 +7,6 @@ import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade
 
 export abstract class BaseProdutoUsecase {
   constructor (
-    private readonly getGrupoRepository: GetGrupoRepository,
-    private readonly getMarcaRepository: GetMarcaRepository,
-    private readonly getUnidadeMedidaRepository: GetUnidadeMedidaRepository,
     private readonly getProdutoRepository: GetProdutoRepository
   ) {}
 
@@ -17,6 +14,17 @@ export abstract class BaseProdutoUsecase {
     const entity = await this.getProdutoRepository.findById(id)
     if (!entity) throw new NotFoundError(`Produto not found using ID ${id}`)
     return entity
+  }
+}
+
+export abstract class BaseProdutoCreateUpdateUsecase extends BaseProdutoUsecase {
+  constructor (
+    getProdutoRepository: GetProdutoRepository,
+    private readonly getGrupoRepository: GetGrupoRepository,
+    private readonly getMarcaRepository: GetMarcaRepository,
+    private readonly getUnidadeMedidaRepository: GetUnidadeMedidaRepository
+  ) {
+    super(getProdutoRepository)
   }
 
   protected async validateGrupo (idGrupo: number): Promise<void> {

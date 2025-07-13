@@ -5,7 +5,7 @@ import { type GetProdutoRepository } from '@/application/protocols/produto/get-p
 import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
 import { throwError } from '@/domain/errors/mock-shared'
 import { GetProdutoUsecase } from '@/application/usecases/module-common/produto/get-produto-usecase'
-import { mockGetGrupoRepository, mockGetMarcaRepository, mockGetProdutoRepository, mockGetUnidadeMedidaRepository } from '@/application/mocks'
+import { mockGetProdutoRepository } from '@/application/mocks'
 
 type SutTypes = {
   sut: GetProduto
@@ -13,11 +13,8 @@ type SutTypes = {
 }
 
 const makeSut = (): SutTypes => {
-  const getGrupoRepositoryStub = mockGetGrupoRepository()
-  const getMarcaRepositoryStub = mockGetMarcaRepository()
-  const getUnidadeMedidaRepositoryStub = mockGetUnidadeMedidaRepository()
   const getProdutoRepositoryStub = mockGetProdutoRepository()
-  const sut = new GetProdutoUsecase(getGrupoRepositoryStub, getMarcaRepositoryStub, getUnidadeMedidaRepositoryStub, getProdutoRepositoryStub)
+  const sut = new GetProdutoUsecase(getProdutoRepositoryStub)
   return {
     sut, getProdutoRepositoryStub
   }

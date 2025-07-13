@@ -6,17 +6,17 @@ import { type GetUnidadeMedidaRepository } from '@/application/protocols/unidade
 import { type InputCreateProdutoDto, type OutputProduto, ProdutoOutputMapper } from '@/domain/dtos/module-common/produto-dtos'
 import { ProdutoEntity } from '@/domain/entities/module-common/produto.entity'
 import { type CreateProduto } from '@/domain/protocols/module-common/produto/create-produto'
-import { BaseProdutoUsecase } from '@/application/usecases/module-common/produto/base-produto-usecase'
+import { BaseProdutoCreateUpdateUsecase } from '@/application/usecases/module-common/produto/base-produto-usecase'
 
-export class CreateProdutoUsecase extends BaseProdutoUsecase implements CreateProduto {
+export class CreateProdutoUsecase extends BaseProdutoCreateUpdateUsecase implements CreateProduto {
   constructor (
+    getProdutoRepository: GetProdutoRepository,
     getGrupoRepository: GetGrupoRepository,
     getMarcaRepository: GetMarcaRepository,
     getUnidadeMedidaRepository: GetUnidadeMedidaRepository,
-    getProdutoRepository: GetProdutoRepository,
     private readonly createProdutoRepository: CreateProdutoRepository
   ) {
-    super(getGrupoRepository, getMarcaRepository, getUnidadeMedidaRepository, getProdutoRepository)
+    super(getProdutoRepository, getGrupoRepository, getMarcaRepository, getUnidadeMedidaRepository)
   }
 
   async execute (input: InputCreateProdutoDto): Promise<OutputProduto> {

@@ -22,7 +22,7 @@ const makeSut = (): SutType => {
     sut, getNaturezaOperacaoRepositoryStub, updateNaturezaOperacaoRepositoryStub
   }
 }
-describe('DeactivateNaturezaOperacaoUsecase', () => {
+describe('ActivateNaturezaOperacaoUsecase', () => {
   let params: number
   beforeEach(() => {
     params = faker.number.int()

@@ -22,16 +22,16 @@ type SutType = {
   updateProdutoRepositoryStub: UpdateProdutoRepository
 }
 const makeSut = (): SutType => {
+  const getProdutoRepositoryStub = mockGetProdutoRepository()
   const getGrupoRepositoryStub = mockGetGrupoRepository()
   const getMarcaRepositoryStub = mockGetMarcaRepository()
   const getUnidadeMedidaRepositoryStub = mockGetUnidadeMedidaRepository()
-  const getProdutoRepositoryStub = mockGetProdutoRepository()
   const updateProdutoRepositoryStub = mockUpdateProdutoRepository()
   const sut = new UpdateProdutoUsecase(
+    getProdutoRepositoryStub,
     getGrupoRepositoryStub,
     getMarcaRepositoryStub,
     getUnidadeMedidaRepositoryStub,
-    getProdutoRepositoryStub,
     updateProdutoRepositoryStub
   )
   return {
