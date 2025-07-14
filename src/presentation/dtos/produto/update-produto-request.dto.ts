@@ -69,6 +69,7 @@ export class UpdateProdutoRequestDto implements Omit<InputUpdateProdutoDto, 'id'
   })
   @IsString()
   @IsOptional()
+  @MaxLength(20)
     codigoBarra?: string
 
   @ApiProperty({

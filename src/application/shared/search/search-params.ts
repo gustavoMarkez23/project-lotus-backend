@@ -91,7 +91,7 @@ export abstract class SearchParams {
       .filter(key => this.filterableFields?.includes(key))
       .reduce<Record<string, any>>((obj, key) => {
       const value = this._filters[key]
-      if (value !== null && value !== undefined && value !== '') { obj[key] = typeof value === 'boolean' ? value : { contains: value } }
+      if (value !== null && value !== undefined && value !== '') obj[key] = value
 
       return obj
     }, {})

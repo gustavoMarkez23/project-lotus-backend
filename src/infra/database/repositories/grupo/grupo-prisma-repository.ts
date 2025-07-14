@@ -8,9 +8,13 @@ import { type UpdateGrupoRepository } from '@/application/protocols/grupo/update
 import { type SearchGrupoRepository } from '@/application/protocols/grupo'
 import { type GrupoSearchParams } from '@/application/shared/search/grupo/grupo-search-params'
 import { GrupoSearchResult } from '@/application/shared/search/grupo/grupo-search-result'
+import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
 
-export class GrupoPrismaRepository implements CreateGrupoRepository, GetGrupoRepository, UpdateGrupoRepository, SearchGrupoRepository {
-  constructor (private readonly prismaService: PrismaService) {}
+export class GrupoPrismaRepository extends PrismaBaseRepository implements CreateGrupoRepository, GetGrupoRepository, UpdateGrupoRepository, SearchGrupoRepository {
+  constructor (private readonly prismaService: PrismaService) {
+    super()
+  }
+
   async create (data: CreateGrupoRepositoryDto): Promise<GrupoEntity> {
     const grupoModel = await this.prismaService.grupo.create({ data })
     return GrupoModelMapper(grupoModel)
@@ -24,10 +28,13 @@ export class GrupoPrismaRepository implements CreateGrupoRepository, GetGrupoRep
 
   async search (props: GrupoSearchParams): Promise<GrupoSearchResult> {
     const { sort, sortDir, page, perPage, skip, filters } = props
+
+    const where = this.buildPrismaWhere(filters)
+
     const [count, models] = await this.prismaService.$transaction([
       this.prismaService.grupo.count({ where: filters }),
       this.prismaService.grupo.findMany({
-        where: filters,
+        where,
         orderBy: { [sort!]: sortDir! },
         skip,
         take: perPage

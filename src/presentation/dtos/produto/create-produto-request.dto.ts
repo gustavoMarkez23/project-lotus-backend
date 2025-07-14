@@ -68,6 +68,7 @@ export class CreateProdutoRequestDto implements InputCreateProdutoDto {
     maxLength: 20
   })
   @IsString()
+  @MaxLength(20)
   @IsNotEmpty()
     codigoBarra!: string
 

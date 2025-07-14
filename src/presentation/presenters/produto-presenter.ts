@@ -1,8 +1,10 @@
 import { type OutputProduto } from '@/domain/dtos/module-common/produto-dtos'
 import { ApiProperty } from '@nestjs/swagger'
-import { Transform } from 'class-transformer'
+import { Transform, Type } from 'class-transformer'
 import { CollectionPresenter } from '@/presentation/presenters/collection-presenter'
 import { type OutputPaginationProduto } from '@/domain/protocols/module-common/produto'
+import { MarcaPresenter } from '@/presentation/presenters/marca-presenter'
+import { GrupoPresenter } from '@/presentation/presenters/grupo-presenter'
 
 export class ProdutoPresenter {
   @ApiProperty({ description: 'Identificação do produto' })
@@ -50,6 +52,14 @@ export class ProdutoPresenter {
   @ApiProperty({ description: 'Status do produto' })
     active: boolean
 
+  @ApiProperty({ description: 'Dados da marca do produto', type: MarcaPresenter })
+  @Type(() => MarcaPresenter)
+    marca?: MarcaPresenter
+
+  @ApiProperty({ description: 'Dados do grupo do produto', type: GrupoPresenter })
+  @Type(() => GrupoPresenter)
+    grupo?: GrupoPresenter
+
   constructor (output: OutputProduto) {
     this.id = output.id
     this.descricao = output.descricao
@@ -65,6 +75,8 @@ export class ProdutoPresenter {
     this.updatedAt = output.updatedAt
     this.deletedAt = output.deletedAt
     this.active = output.active
+    if (output.grupo) this.grupo = new GrupoPresenter(output.grupo)
+    if (output.marca) this.marca = new MarcaPresenter(output.marca)
   }
 }
 

@@ -6,9 +6,13 @@ import { ProdutoModelMapper } from '@/infra/database/repositories/produtos/produ
 import { type GetProdutoRepository, type SearchProdutoRepository, type UpdateProdutoRepository } from '@/application/protocols/produto'
 import { type ProdutoSearchParams } from '@/application/shared/search/produto/produto-search-params'
 import { ProdutoSearchResult } from '@/application/shared/search/produto/produto-search-result'
+import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
 
-export class ProdutoPrismaRepository implements CreateProdutoRepository, GetProdutoRepository, UpdateProdutoRepository, SearchProdutoRepository {
-  constructor (private readonly prismaService: PrismaService) {}
+export class ProdutoPrismaRepository extends PrismaBaseRepository implements CreateProdutoRepository, GetProdutoRepository, UpdateProdutoRepository, SearchProdutoRepository {
+  constructor (private readonly prismaService: PrismaService) {
+    super()
+  }
+
   async create (data: CreateProdutoRepositoryDto): Promise<ProdutoEntity> {
     const model = await this.prismaService.produto.create({ data })
     return ProdutoModelMapper(model)
@@ -27,10 +31,15 @@ export class ProdutoPrismaRepository implements CreateProdutoRepository, GetProd
     if (joins.includes('grupo')) include.grupo = true
     if (joins.includes('marca')) include.marca = true
 
+    const where = this.buildPrismaWhere(filters, {
+      grupo: 'idGrupo',
+      marca: 'idMarca'
+    })
+
     const [count, models] = await this.prismaService.$transaction([
-      this.prismaService.produto.count({ where: filters }),
+      this.prismaService.produto.count({ where }),
       this.prismaService.produto.findMany({
-        where: filters,
+        where,
         orderBy: { [sort!]: sortDir! },
         skip,
         take: perPage,

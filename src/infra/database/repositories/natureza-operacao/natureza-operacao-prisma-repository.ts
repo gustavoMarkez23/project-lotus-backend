@@ -8,9 +8,13 @@ import { type UpdateNaturezaOperacaoRepository } from '@/application/protocols/n
 import { type SearchNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao'
 import { type NaturezaOperacaoSearchParams } from '@/application/shared/search/natureza-operacao/natureza-operacao-search-params'
 import { NaturezaOperacaoSearchResult } from '@/application/shared/search/natureza-operacao/natureza-operacao-search-result'
+import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
 
-export class NaturezaOperacaoPrismaRepository implements CreateNaturezaOperacaoRepository, GetNaturezaOperacaoRepository, UpdateNaturezaOperacaoRepository, SearchNaturezaOperacaoRepository {
-  constructor (private readonly prismaService: PrismaService) {}
+export class NaturezaOperacaoPrismaRepository extends PrismaBaseRepository implements CreateNaturezaOperacaoRepository, GetNaturezaOperacaoRepository, UpdateNaturezaOperacaoRepository, SearchNaturezaOperacaoRepository {
+  constructor (private readonly prismaService: PrismaService) {
+    super()
+  }
+
   async create (data: CreateNaturezaOperacaoRepositoryDto): Promise<NaturezaOperacaoEntity> {
     const naturezaOperacaoModel = await this.prismaService.naturezaOperacao.create({ data })
     return NaturezaOperacaoModelMapper(naturezaOperacaoModel)
@@ -24,10 +28,13 @@ export class NaturezaOperacaoPrismaRepository implements CreateNaturezaOperacaoR
 
   async search (props: NaturezaOperacaoSearchParams): Promise<NaturezaOperacaoSearchResult> {
     const { sort, sortDir, page, perPage, skip, filters } = props
+
+    const where = this.buildPrismaWhere(filters)
+
     const [count, models] = await this.prismaService.$transaction([
       this.prismaService.naturezaOperacao.count({ where: filters }),
       this.prismaService.naturezaOperacao.findMany({
-        where: filters,
+        where,
         orderBy: { [sort!]: sortDir! },
         skip,
         take: perPage

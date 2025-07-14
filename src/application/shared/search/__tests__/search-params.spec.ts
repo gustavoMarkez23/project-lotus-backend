@@ -110,8 +110,8 @@ describe('SearchableUsecase', () => {
     const params = [
       { filters: { unknown: 'test' }, expected: {} },
       { filters: { another: 123 }, expected: {} },
-      { filters: { unknown: 'test', field: 'valid' }, expected: { field: { contains: 'valid' } } },
-      { filters: { field: 'only valid' }, expected: { field: { contains: 'only valid' } } },
+      { filters: { unknown: 'test', field: 'valid' }, expected: { field: 'valid' } },
+      { filters: { field: 'only valid' }, expected: { field: 'only valid' } },
       { filters: { field: '' }, expected: {} },
       { filters: { field: null }, expected: {} },
       { filters: { field: undefined }, expected: {} },

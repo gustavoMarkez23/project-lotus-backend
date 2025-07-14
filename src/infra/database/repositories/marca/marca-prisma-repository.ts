@@ -5,8 +5,13 @@ import { type MarcaSearchParams } from '@/application/shared/search/marca/marca-
 import { MarcaSearchResult } from '@/application/shared/search/marca/marca-search-result'
 import { type PrismaService } from '@/infra/database/prisma/prisma.service'
 import { MarcaModelMapper } from '@/infra/database/repositories/marca/marca-model-mapper'
-export class MarcaPrismaRepository implements CreateMarcaRepository, GetMarcaRepository, UpdateMarcaRepository, SearchMarcaRepository {
-  constructor (private readonly prismaService: PrismaService) {}
+import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
+
+export class MarcaPrismaRepository extends PrismaBaseRepository implements CreateMarcaRepository, GetMarcaRepository, UpdateMarcaRepository, SearchMarcaRepository {
+  constructor (private readonly prismaService: PrismaService) {
+    super()
+  }
+
   async create (data: CreateMarcaRepositoryDto): Promise<MarcaEntity> {
     const marcaModel = await this.prismaService.marca.create({ data })
     return MarcaModelMapper(marcaModel)
@@ -20,10 +25,13 @@ export class MarcaPrismaRepository implements CreateMarcaRepository, GetMarcaRep
 
   async search (props: MarcaSearchParams): Promise<MarcaSearchResult> {
     const { sort, sortDir, page, perPage, skip, filters } = props
+
+    const where = this.buildPrismaWhere(filters)
+
     const [count, models] = await this.prismaService.$transaction([
       this.prismaService.marca.count({ where: filters }),
       this.prismaService.marca.findMany({
-        where: filters,
+        where,
         orderBy: { [sort!]: sortDir! },
         skip,
         take: perPage
