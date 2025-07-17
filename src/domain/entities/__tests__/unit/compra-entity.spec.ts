@@ -51,6 +51,10 @@ describe('CompraEntity', () => {
       expect(sut.itens).toHaveLength(2)
       expect(sut.itens[0].quantidade).toBe(4)
     })
+    test('Should throw error if SituacaoCompra is not equal ORCAMENTO', () => {
+      const sut = new CompraEntity({ ...mockCompraProps({ situacao: SituacaoCompra.CANCELADA }) })
+      expect(() => sut.addItem(faker.number.int(), faker.number.int(), faker.number.int())).toThrow(new InvalidOperationError('Somente compras em orçamento podem ser modificadas'))
+    })
   })
 
   describe('removeItem()', () => {

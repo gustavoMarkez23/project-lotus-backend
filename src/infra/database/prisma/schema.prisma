@@ -125,11 +125,13 @@ model Compra {
 }
 
 model CompraItem {
-  id            Int     @id @default(autoincrement())
+  id            Int      @id @default(autoincrement())
   idCompra      Int
   idProduto     Int
   quantidade    Decimal
   valorUnitario Decimal
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   compra Compra @relation(fields: [idCompra], references: [id])
 

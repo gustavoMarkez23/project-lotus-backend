@@ -8,17 +8,22 @@ export interface CompraItemProps {
   idProduto: number
   quantidade: number
   valorUnitario: number
+  createdAt?: Date
+  updatedAt?: Date
 }
 
 export class CompraItemEntity extends Entity<CompraItemProps> {
   constructor (protected readonly props: CompraItemProps) {
     super(props)
+    this.props.createdAt = this.props.createdAt ?? new Date()
+    this.props.updatedAt = this.props.updatedAt ?? new Date()
     CompraItemEntity.validate(props)
   }
 
   update (quantidade: number, valorUnitario: number): void {
     this.quantidade = quantidade
     this.valorUnitario = valorUnitario
+    this.props.updatedAt = new Date()
   }
 
   get id (): number | null {

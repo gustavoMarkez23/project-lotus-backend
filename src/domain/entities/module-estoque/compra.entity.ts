@@ -44,6 +44,7 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   addItem (idProduto: number, quantidade: number, valorUnitario: number): this {
+    this.#ensureIsOrcamento()
     const existinsItens = this.itens.find(item => item.idProduto === idProduto)
     if (!existinsItens) {
       const item = new CompraItemEntity({ idProduto, quantidade, valorUnitario })
@@ -84,6 +85,12 @@ export class CompraEntity extends Entity<CompraProps> {
   #changeSituacao (situacao: SituacaoCompra): void {
     this.props.situacao = situacao
     this.setUpdateAt()
+  }
+
+  #ensureIsOrcamento (): void {
+    if (this.props.situacao !== SituacaoCompra.ORCAMENTO) {
+      throw new InvalidOperationError('Somente compras em orçamento podem ser modificadas')
+    }
   }
 
   activate (): void {
