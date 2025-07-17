@@ -1,33 +1,13 @@
 import { mockGetCompraRespository, mockUpdateCompraRepository } from '@/application/mocks'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
-import { CompraOutputMapper, type InputAddItemCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
+import { type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
 import { throwError } from '@/domain/errors/mock-shared'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { mockCompraItem, mockCompraItemProps, mockCompraProps } from '@/domain/mocks'
-import { type AddItemCompra } from '@/domain/protocols/module-estoque/compra'
 import { faker } from '@faker-js/faker'
-import { BaseCompraUsecase } from '@/application/usecases/module-estoque/compra/base-compra-usecase'
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
-
-export class AddItemCompraUsecase extends BaseCompraUsecase implements AddItemCompra {
-  constructor (
-    getCompraRepository: GetCompraRepository,
-    private readonly updateCompraRepository: UpdateCompraRepository
-  ) {
-    super(getCompraRepository)
-  }
-
-  async execute (input: InputAddItemCompraDto): Promise<OutputCompra> {
-    const { idCompra, itens } = input
-    const compra = await this.getEntity(idCompra)
-
-    for (const item of itens) { compra.addItem(item.idProduto, item.quantidade, item.valorUnitario) }
-
-    await this.updateCompraRepository.update(compra, idCompra)
-    return CompraOutputMapper(compra)
-  }
-}
+import { AddItemCompraUsecase } from '@/application/usecases/module-estoque/compra/add-item-compra-usecase'
 
 type SutType = {
   sut: AddItemCompraUsecase
