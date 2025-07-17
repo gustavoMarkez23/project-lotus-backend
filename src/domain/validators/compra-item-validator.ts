@@ -1,5 +1,5 @@
 import { type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
-import { IsNotEmpty, IsNumber, IsOptional, IsPositive } from 'class-validator'
+import { IsDate, IsNotEmpty, IsNumber, IsOptional, IsPositive } from 'class-validator'
 import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
 
 export class CompraItemRules {
@@ -18,6 +18,14 @@ export class CompraItemRules {
   @IsNumber()
   @IsPositive({ message: 'valorUnitario não pode ser negativo' })
     valorUnitario!: number
+
+  @IsDate()
+  @IsOptional()
+    createdAt?: Date
+
+  @IsDate()
+  @IsOptional()
+    updatedAt?: Date
 
   constructor (props: CompraItemProps) {
     Object.assign(this, props)

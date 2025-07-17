@@ -64,7 +64,7 @@ describe('CancelCompraUsecase', () => {
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
     const updateSpy = jest.spyOn(updateCompraRepositoryStub, 'update')
     await sut.execute(params)
-    expect(updateSpy).toHaveBeenCalledWith(compraMock)
+    expect(updateSpy).toHaveBeenCalledWith(compraMock, params)
   })
   test('Should throw if UpdateCompraRepository throws', async () => {
     const { sut, updateCompraRepositoryStub } = makeSut()

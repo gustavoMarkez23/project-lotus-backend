@@ -189,6 +189,6 @@ describe('CreateCompraUsecase', () => {
 
     await sut.execute(params)
 
-    expect(updateSpy).toHaveBeenCalledWith(compraMock)
+    expect(updateSpy).toHaveBeenCalledWith(compraMock, compraMock.id)
   })
 })

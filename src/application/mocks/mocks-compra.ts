@@ -22,7 +22,7 @@ export const mockGetCompraRespository = (): GetCompraRepository => {
 }
 export const mockUpdateCompraRepository = (): UpdateCompraRepository => {
   class UpdateCompraRepositoryStub implements UpdateCompraRepository {
-    async update (data: CompraEntity): Promise<CompraEntity> {
+    async update (data: CompraEntity, id: number): Promise<CompraEntity> {
       return await Promise.resolve(data)
     }
   }
