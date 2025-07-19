@@ -56,6 +56,14 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
     return this.props.quantidade * this.props.valorUnitario
   }
 
+  get createdAt (): Date {
+    return this.props.createdAt!
+  }
+
+  get updatedAt (): Date {
+    return this.props.updatedAt!
+  }
+
   static validate (props: CompraItemProps): void {
     const validator = CompraItemValidatorFactory()
     const isValid = validator.validate(props)
