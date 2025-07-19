@@ -1,3 +1,4 @@
+import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
 import { type GetMarcaRepository } from '@/application/protocols/marca/get-marca-repository'
 import { type GetProdutoRepository, type SearchProdutoRepository, type UpdateProdutoRepository } from '@/application/protocols/produto'
@@ -9,6 +10,7 @@ import { DeactivateProdutoUsecase } from '@/application/usecases/module-common/p
 import { GetProdutoUsecase } from '@/application/usecases/module-common/produto/get-produto-usecase'
 import { SearchProdutoUsecase } from '@/application/usecases/module-common/produto/search-produto-usecase'
 import { UpdateProdutoUsecase } from '@/application/usecases/module-common/produto/update-produto-usecase'
+import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { GrupoPrismaRepository } from '@/infra/database/repositories/grupo/grupo-prisma-repository'
 import { MarcaPrismaRepository } from '@/infra/database/repositories/marca/marca-prisma-repository'
@@ -25,39 +27,44 @@ import { Module } from '@nestjs/common'
       useClass: PrismaService
     },
     {
-      provide: 'CreateProdutoRepository',
-      useFactory: (prismaService: PrismaService) => new ProdutoPrismaRepository(prismaService),
+      provide: 'UnitOfWork',
+      useFactory: (prismaService: PrismaService) => new PrismaUnitOfWork(prismaService),
       inject: ['PrismaService']
+    },
+    {
+      provide: 'CreateProdutoRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'GetProdutoRepository',
-      useFactory: (prismaService: PrismaService) => new ProdutoPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'UpdateProdutoRepository',
-      useFactory: (prismaService: PrismaService) => new ProdutoPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'SearchProdutoRepository',
-      useFactory: (prismaService: PrismaService) => new ProdutoPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'GetGrupoRepository',
-      useFactory: (prismaService: PrismaService) => new GrupoPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new GrupoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'GetMarcaRepository',
-      useFactory: (prismaService: PrismaService) => new MarcaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new MarcaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'GetUnidadeMedidaRepository',
-      useFactory: (prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'CreateProdutoUsecase',

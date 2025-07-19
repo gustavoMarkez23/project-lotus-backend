@@ -1,11 +1,11 @@
-import { throwError } from '@/domain/errors/mock-shared'
-import { prismaMock } from '@/infra/helpers/prisma-helper-mock'
-import prismaHelper from '@/infra/helpers/prisma-helper'
+import { faker } from '@faker-js/faker'
 import { Test } from '@nestjs/testing'
+import { throwError } from '@/domain/errors/mock-shared'
+import { prismaMock, unitOfWorkMock } from '@/infra/helpers/prisma-helper-mock'
+import prismaHelper from '@/infra/helpers/prisma-helper'
 import { DatabaseModule } from '@/presentation/modules/module-common/database.module'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { mockGrupoEntity, mockGrupoProps } from '@/domain/mocks'
-import { faker } from '@faker-js/faker'
 import { type CreateGrupoRepositoryDto } from '@/domain/dtos/module-estoque/grupo-dtos'
 import { GrupoPrismaRepository } from '@/infra/database/repositories/grupo/grupo-prisma-repository'
 import { GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
@@ -32,7 +32,7 @@ describe('GrupoPrismaRepository', () => {
   })
   beforeEach(() => {
     fakeId = faker.number.int()
-    sut = new GrupoPrismaRepository(prismaService as any)
+    sut = new GrupoPrismaRepository(unitOfWorkMock, prismaService as any)
   })
   describe('create()', () => {
     test('Should throws if prisma throw', async () => {
@@ -96,7 +96,8 @@ describe('GrupoPrismaRepository', () => {
       const mockEntity = mockGrupoEntity()
       const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
 
-      prismaMock.$transaction.mockResolvedValueOnce([1, [prismaModel]])
+      prismaMock.grupo.count.mockResolvedValueOnce(1)
+      prismaMock.grupo.findMany.mockResolvedValueOnce([{ ...prismaModel, id: Number(prismaModel.id) }])
 
       const result = await sut.search(searchParams)
 

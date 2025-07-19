@@ -1,5 +1,5 @@
 import { throwError } from '@/domain/errors/mock-shared'
-import { prismaMock } from '@/infra/helpers/prisma-helper-mock'
+import { prismaMock, unitOfWorkMock } from '@/infra/helpers/prisma-helper-mock'
 import { MarcaPrismaRepository } from '@/infra/database/repositories/marca/marca-prisma-repository'
 import prismaHelper from '@/infra/helpers/prisma-helper'
 import { Test } from '@nestjs/testing'
@@ -32,7 +32,7 @@ describe('MarcaPrismaRepository', () => {
   })
   beforeEach(() => {
     fakeId = faker.number.int()
-    sut = new MarcaPrismaRepository(prismaService as any)
+    sut = new MarcaPrismaRepository(unitOfWorkMock, prismaService as any)
   })
   describe('create()', () => {
     test('Should throws if prisma throw', async () => {
@@ -96,7 +96,8 @@ describe('MarcaPrismaRepository', () => {
       const mockEntity = mockMarcaEntity()
       const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
 
-      prismaMock.$transaction.mockResolvedValueOnce([1, [prismaModel]])
+      prismaMock.marca.count.mockResolvedValueOnce(1)
+      prismaMock.marca.findMany.mockResolvedValueOnce([{ ...prismaModel, id: Number(prismaModel.id) }])
 
       const result = await sut.search(searchParams)
 

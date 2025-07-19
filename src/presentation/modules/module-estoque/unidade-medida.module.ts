@@ -1,3 +1,4 @@
+import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { type CreateUnidadeMedidaRepository, type GetUnidadeMedidaRepository, type SearchUnidadeMedidaRepository, type UpdateUnidadeMedidaRepository } from '@/application/protocols/unidade-medida'
 import { ActivateUnidadeMedidaUsecase } from '@/application/usecases/module-estoque/unidade-medida/activate-unidade-medida-usecase'
 import { CreateUnidadeMedidaUsecase } from '@/application/usecases/module-estoque/unidade-medida/create-unidade-medida-usecase'
@@ -5,6 +6,7 @@ import { DeactivateUnidadeMedidaUsecase } from '@/application/usecases/module-es
 import { GetUnidadeMedidaUsecase } from '@/application/usecases/module-estoque/unidade-medida/get-unidade-medida-usecase'
 import { SearchUnidadeMedidaUsecase } from '@/application/usecases/module-estoque/unidade-medida/search-unidade-medida-usecase'
 import { UpdateUnidadeMedidaUsecase } from '@/application/usecases/module-estoque/unidade-medida/update-unidade-medida-usecase'
+import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { UnidadeMedidaPrismaRepository } from '@/infra/database/repositories/unidade-medida/unidade-medida-prisma-repository'
 import { UnidadeMedidaController } from '@/presentation/controllers/unidade-medida.controller'
@@ -18,24 +20,29 @@ import { Module } from '@nestjs/common'
       useClass: PrismaService
     },
     {
-      provide: 'CreateUnidadeMedidaRepository',
-      useFactory: (prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(prismaService),
+      provide: 'UnitOfWork',
+      useFactory: (prismaService: PrismaService) => new PrismaUnitOfWork(prismaService),
       inject: ['PrismaService']
+    },
+    {
+      provide: 'CreateUnidadeMedidaRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'GetUnidadeMedidaRepository',
-      useFactory: (prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'UpdateUnidadeMedidaRepository',
-      useFactory: (prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'SearchUnidadeMedidaRepository',
-      useFactory: (prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'CreateUnidadeMedidaUsecase',

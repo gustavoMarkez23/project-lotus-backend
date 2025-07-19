@@ -1,4 +1,3 @@
-import { type PrismaService } from '@/infra/database/prisma/prisma.service'
 import { GrupoModelMapper } from '@/infra/database/repositories/grupo/grupo-model-mapper'
 import { type CreateGrupoRepository } from '@/application/protocols/grupo/create-grupo-repository'
 import { type GrupoEntity } from '@/domain/entities/module-estoque/grupo.entity'
@@ -11,19 +10,28 @@ import { GrupoSearchResult } from '@/application/shared/search/grupo/grupo-searc
 import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
 
 export class GrupoPrismaRepository extends PrismaBaseRepository implements CreateGrupoRepository, GetGrupoRepository, UpdateGrupoRepository, SearchGrupoRepository {
-  constructor (private readonly prismaService: PrismaService) {
-    super()
-  }
-
   async create (data: CreateGrupoRepositoryDto): Promise<GrupoEntity> {
-    const grupoModel = await this.prismaService.grupo.create({ data })
+    const grupoModel = await this.context.grupo.create({ data })
     return GrupoModelMapper(grupoModel)
   }
 
   async findById (id: number): Promise<GrupoEntity | null> {
-    const grupoModel = await this.prismaService.grupo.findUnique({ where: { id } })
+    const grupoModel = await this.context.grupo.findUnique({ where: { id } })
     if (grupoModel) { return GrupoModelMapper(grupoModel) }
     return null
+  }
+
+  async update (data: GrupoEntity, id: number): Promise<void> {
+    await this.context.grupo.update({
+      where: { id },
+      data: {
+        descricao: data.descricao,
+        active: data.active,
+        createdAt: data.createdAt,
+        deletedAt: data.deletedAt,
+        updatedAt: data.updatedAt
+      }
+    })
   }
 
   async search (props: GrupoSearchParams): Promise<GrupoSearchResult> {
@@ -31,9 +39,9 @@ export class GrupoPrismaRepository extends PrismaBaseRepository implements Creat
 
     const where = this.buildPrismaWhere(filters)
 
-    const [count, models] = await this.prismaService.$transaction([
-      this.prismaService.grupo.count({ where: filters }),
-      this.prismaService.grupo.findMany({
+    const [count, models] = await Promise.all([
+      this.context.grupo.count({ where: filters }),
+      this.context.grupo.findMany({
         where,
         orderBy: { [sort!]: sortDir! },
         skip,
@@ -47,19 +55,6 @@ export class GrupoPrismaRepository extends PrismaBaseRepository implements Creat
       perPage,
       sort,
       sortDir
-    })
-  }
-
-  async update (data: GrupoEntity, id: number): Promise<void> {
-    await this.prismaService.grupo.update({
-      where: { id },
-      data: {
-        descricao: data.descricao,
-        active: data.active,
-        createdAt: data.createdAt,
-        deletedAt: data.deletedAt,
-        updatedAt: data.updatedAt
-      }
     })
   }
 }

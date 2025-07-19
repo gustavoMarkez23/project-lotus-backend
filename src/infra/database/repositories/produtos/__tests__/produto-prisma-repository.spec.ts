@@ -1,5 +1,5 @@
 import { throwError } from '@/domain/errors/mock-shared'
-import { prismaMock } from '@/infra/helpers/prisma-helper-mock'
+import { prismaMock, unitOfWorkMock } from '@/infra/helpers/prisma-helper-mock'
 import prismaHelper from '@/infra/helpers/prisma-helper'
 import { Test } from '@nestjs/testing'
 import { DatabaseModule } from '@/presentation/modules/module-common/database.module'
@@ -46,7 +46,7 @@ describe('ProdutoPrismaRepository', () => {
   })
   beforeEach(() => {
     fakeId = faker.number.int()
-    sut = new ProdutoPrismaRepository(prismaService as any)
+    sut = new ProdutoPrismaRepository(unitOfWorkMock, prismaService as any)
   })
   describe('create()', () => {
     test('Should throws if prisma throw', async () => {
@@ -155,7 +155,8 @@ describe('ProdutoPrismaRepository', () => {
       const mockEntity = mockProdutoEntity()
       const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
 
-      prismaMock.$transaction.mockResolvedValueOnce([1, [prismaModel]])
+      prismaMock.produto.count.mockResolvedValueOnce(1)
+      prismaMock.produto.findMany.mockResolvedValueOnce([mapperModelProduto(new ProdutoEntity(prismaModel), Number(mockEntity.id))])
 
       const result = await sut.search(searchParams)
 

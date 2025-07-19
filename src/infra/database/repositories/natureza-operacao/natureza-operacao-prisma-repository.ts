@@ -1,4 +1,3 @@
-import { type PrismaService } from '@/infra/database/prisma/prisma.service'
 import { type CreateNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/create-natureza-operacao-repository'
 import { type CreateNaturezaOperacaoRepositoryDto } from '@/domain/dtos/module-common/natureza-operacao-dtos'
 import { type NaturezaOperacaoEntity } from '@/domain/entities/module-common/natureza-operacao.entity'
@@ -11,19 +10,29 @@ import { NaturezaOperacaoSearchResult } from '@/application/shared/search/nature
 import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
 
 export class NaturezaOperacaoPrismaRepository extends PrismaBaseRepository implements CreateNaturezaOperacaoRepository, GetNaturezaOperacaoRepository, UpdateNaturezaOperacaoRepository, SearchNaturezaOperacaoRepository {
-  constructor (private readonly prismaService: PrismaService) {
-    super()
-  }
-
   async create (data: CreateNaturezaOperacaoRepositoryDto): Promise<NaturezaOperacaoEntity> {
-    const naturezaOperacaoModel = await this.prismaService.naturezaOperacao.create({ data })
+    const naturezaOperacaoModel = await this.context.naturezaOperacao.create({ data })
     return NaturezaOperacaoModelMapper(naturezaOperacaoModel)
   }
 
   async findById (id: number): Promise<NaturezaOperacaoEntity | null> {
-    const model = await this.prismaService.naturezaOperacao.findUnique({ where: { id } })
+    const model = await this.context.naturezaOperacao.findUnique({ where: { id } })
     if (model) { return NaturezaOperacaoModelMapper(model) }
     return null
+  }
+
+  async update (data: NaturezaOperacaoEntity, id: number): Promise<void> {
+    await this.context.naturezaOperacao.update({
+      where: { id },
+      data: {
+        descricao: data.descricao,
+        cfop: data.cfop,
+        active: data.active,
+        createdAt: data.createdAt,
+        deletedAt: data.deletedAt,
+        updatedAt: data.updatedAt
+      }
+    })
   }
 
   async search (props: NaturezaOperacaoSearchParams): Promise<NaturezaOperacaoSearchResult> {
@@ -31,9 +40,9 @@ export class NaturezaOperacaoPrismaRepository extends PrismaBaseRepository imple
 
     const where = this.buildPrismaWhere(filters)
 
-    const [count, models] = await this.prismaService.$transaction([
-      this.prismaService.naturezaOperacao.count({ where: filters }),
-      this.prismaService.naturezaOperacao.findMany({
+    const [count, models] = await Promise.all([
+      this.context.naturezaOperacao.count({ where: filters }),
+      this.context.naturezaOperacao.findMany({
         where,
         orderBy: { [sort!]: sortDir! },
         skip,
@@ -47,20 +56,6 @@ export class NaturezaOperacaoPrismaRepository extends PrismaBaseRepository imple
       perPage,
       sort,
       sortDir
-    })
-  }
-
-  async update (data: NaturezaOperacaoEntity, id: number): Promise<void> {
-    await this.prismaService.naturezaOperacao.update({
-      where: { id },
-      data: {
-        descricao: data.descricao,
-        cfop: data.cfop,
-        active: data.active,
-        createdAt: data.createdAt,
-        deletedAt: data.deletedAt,
-        updatedAt: data.updatedAt
-      }
     })
   }
 }

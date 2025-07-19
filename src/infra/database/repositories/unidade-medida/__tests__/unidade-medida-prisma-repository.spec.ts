@@ -1,5 +1,5 @@
 import { throwError } from '@/domain/errors/mock-shared'
-import { prismaMock } from '@/infra/helpers/prisma-helper-mock'
+import { prismaMock, unitOfWorkMock } from '@/infra/helpers/prisma-helper-mock'
 import { UnidadeMedidaPrismaRepository } from '@/infra/database/repositories/unidade-medida/unidade-medida-prisma-repository'
 import prismaHelper from '@/infra/helpers/prisma-helper'
 import { Test } from '@nestjs/testing'
@@ -32,7 +32,7 @@ describe('UnidadeMedidaPrismaRepository', () => {
       .compile()
   })
   beforeEach(() => {
-    sut = new UnidadeMedidaPrismaRepository(prismaService as any)
+    sut = new UnidadeMedidaPrismaRepository(unitOfWorkMock, prismaService as any)
     fakeCodigo = faker.string.alpha({ length: { min: 2, max: 2 } })
   })
   describe('create()', () => {
@@ -98,7 +98,8 @@ describe('UnidadeMedidaPrismaRepository', () => {
       const mockEntity = mockUnidadeMedidaEntity()
       const prismaModel = { ...mockEntity.toJSON(), deletedAt: null }
 
-      prismaMock.$transaction.mockResolvedValueOnce([1, [prismaModel]])
+      prismaMock.unidadeMedida.count.mockResolvedValueOnce(1)
+      prismaMock.unidadeMedida.findMany.mockResolvedValueOnce([prismaModel])
 
       const result = await sut.search(searchParams)
 

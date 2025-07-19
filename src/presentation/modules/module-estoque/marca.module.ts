@@ -1,3 +1,4 @@
+import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { type SearchMarcaRepository } from '@/application/protocols/marca'
 import { type CreateMarcaRepository } from '@/application/protocols/marca/create-marca-repository'
 import { type GetMarcaRepository } from '@/application/protocols/marca/get-marca-repository'
@@ -8,6 +9,7 @@ import { DeactivateMarcaUsecase } from '@/application/usecases/module-estoque/ma
 import { GetMarcaUsecase } from '@/application/usecases/module-estoque/marca/get-marca-usecase'
 import { SearchMarcaUsecase } from '@/application/usecases/module-estoque/marca/search-marca-usecase'
 import { UpdateMarcaUsecase } from '@/application/usecases/module-estoque/marca/update-marca-usecase'
+import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { MarcaPrismaRepository } from '@/infra/database/repositories/marca/marca-prisma-repository'
 import { MarcaController } from '@/presentation/controllers/marca.controller'
@@ -21,24 +23,29 @@ import { Module } from '@nestjs/common'
       useClass: PrismaService
     },
     {
-      provide: 'CreateMarcaRepository',
-      useFactory: (prismaService: PrismaService) => new MarcaPrismaRepository(prismaService),
+      provide: 'UnitOfWork',
+      useFactory: (prismaService: PrismaService) => new PrismaUnitOfWork(prismaService),
       inject: ['PrismaService']
+    },
+    {
+      provide: 'CreateMarcaRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new MarcaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'GetMarcaRepository',
-      useFactory: (prismaService: PrismaService) => new MarcaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new MarcaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'UpdateMarcaRepository',
-      useFactory: (prismaService: PrismaService) => new MarcaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new MarcaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'SearchMarcaRepository',
-      useFactory: (prismaService: PrismaService) => new MarcaPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new MarcaPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'CreateMarcaUsecase',

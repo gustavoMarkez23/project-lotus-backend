@@ -1,3 +1,4 @@
+import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { type SearchGrupoRepository } from '@/application/protocols/grupo'
 import { type CreateGrupoRepository } from '@/application/protocols/grupo/create-grupo-repository'
 import { type GetGrupoRepository } from '@/application/protocols/grupo/get-grupo-repository'
@@ -8,6 +9,7 @@ import { DeactivateGrupoUsecase } from '@/application/usecases/module-estoque/gr
 import { GetGrupoUsecase } from '@/application/usecases/module-estoque/grupo/get-grupo-usecase'
 import { SearchGrupoUsecase } from '@/application/usecases/module-estoque/grupo/search-grupo-usecase'
 import { UpdateGrupoUsecase } from '@/application/usecases/module-estoque/grupo/update-grupo-usecase'
+import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { GrupoPrismaRepository } from '@/infra/database/repositories/grupo/grupo-prisma-repository'
 import { GrupoController } from '@/presentation/controllers/grupo.controller'
@@ -21,24 +23,29 @@ import { Module } from '@nestjs/common'
       useClass: PrismaService
     },
     {
-      provide: 'CreateGrupoRepository',
-      useFactory: (prismaService: PrismaService) => new GrupoPrismaRepository(prismaService),
+      provide: 'UnitOfWork',
+      useFactory: (prismaService: PrismaService) => new PrismaUnitOfWork(prismaService),
       inject: ['PrismaService']
+    },
+    {
+      provide: 'CreateGrupoRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new GrupoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'GetGrupoRepository',
-      useFactory: (prismaService: PrismaService) => new GrupoPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new GrupoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'UpdateGrupoRepository',
-      useFactory: (prismaService: PrismaService) => new GrupoPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new GrupoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'SearchGrupoRepository',
-      useFactory: (prismaService: PrismaService) => new GrupoPrismaRepository(prismaService),
-      inject: ['PrismaService']
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new GrupoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
     },
     {
       provide: 'CreateGrupoUsecase',
