@@ -83,6 +83,30 @@ describe('ProdutoPrismaRepository', () => {
       expect(output?.toJSON()).toStrictEqual(entity.toJSON())
     })
   })
+  describe('findManyById()', () => {
+    test('Should throws if prisma throw', async () => {
+      prismaMock.produto.findMany.mockImplementationOnce(throwError)
+      const entities = [
+        mockProdutoEntity(),
+        mockProdutoEntity(),
+        mockProdutoEntity()
+      ]
+      const promise = sut.findManyById(entities.map(entity => Number(entity.id)))
+      await expect(promise).rejects.toThrow()
+    })
+    test('Should returns empty if entity not found', async () => {
+      prismaMock.produto.findMany.mockResolvedValue([])
+      const output = await sut.findManyById([fakeId])
+      expect(output).toHaveLength(0)
+    })
+    test('Should finds a entities by list id', async () => {
+      const entity = new ProdutoEntity(mockProdutoProps({ id: fakeId }))
+      prismaMock.produto.findMany.mockResolvedValue([mapperModelProduto(entity, fakeId)])
+      const output = await sut.findManyById([fakeId])
+      expect(output).toBeTruthy()
+      expect(output[0]?.toJSON()).toStrictEqual(entity.toJSON())
+    })
+  })
   describe('update()', () => {
     test('Should throws if prisma throw', async () => {
       prismaMock.produto.update.mockImplementationOnce(throwError)

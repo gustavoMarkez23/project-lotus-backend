@@ -1,7 +1,7 @@
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao/get-natureza-operacao-repository'
 import { type GetManyProdutoRepository } from '@/application/protocols/produto/get-many-produto-repository'
-import { type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
+import { CompraOutputMapper, type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
 import { type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { CompraBuilder } from '@/domain/factories/compra-builder'
@@ -18,7 +18,8 @@ export class CreateCompraUsecase implements CreateCompra {
     await this.validateNaturezaOperacao(input.idNaturezaOperacao)
     await this.validateProduto(input.itens ?? [])
     const entity = CompraBuilder.build(input)
-    return await this.createCompraRepository.create(entity)
+    const output = await this.createCompraRepository.create(entity)
+    return CompraOutputMapper(output)
   }
 
   private async validateNaturezaOperacao (idNaturezaOperacao: number): Promise<void> {

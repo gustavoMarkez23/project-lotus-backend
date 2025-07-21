@@ -3,11 +3,12 @@ import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
+import { faker } from '@faker-js/faker'
 
 export const mockCreateCompraRepository = (): CreateCompraRepository => {
   class CreateCompraRepositoryStub implements CreateCompraRepository {
     async create (data: CompraEntity): Promise<CompraEntity> {
-      return await Promise.resolve(data)
+      return await Promise.resolve(new CompraEntity({ ...data.toJSON(), id: faker.number.int() }))
     }
   }
   return new CreateCompraRepositoryStub()

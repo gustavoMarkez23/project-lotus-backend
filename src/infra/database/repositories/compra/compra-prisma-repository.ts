@@ -1,12 +1,12 @@
-import { type PrismaService } from '@/infra/database/prisma/prisma.service'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
-import { CompraModelMapper } from './compra-model-mapper'
+import { CompraModelMapper } from '@/infra/database/repositories/compra/compra-model-mapper'
+import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
+import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
 
-export class CompraPrismaRepository implements CreateCompraRepository {
-  constructor (private readonly prismaService: PrismaService) {}
+export class CompraPrismaRepository extends PrismaBaseRepository implements CreateCompraRepository, UpdateCompraRepository {
   async create (data: CompraEntity): Promise<CompraEntity> {
-    const created = await this.prismaService.compra.create({
+    const created = await this.context.compra.create({
       data: {
         idNaturezaOperacao: data.idNaturezaOperacao,
         dataCompra: data.dataCompra,
@@ -22,7 +22,9 @@ export class CompraPrismaRepository implements CreateCompraRepository {
           create: data.itens.map(item => ({
             idProduto: item.idProduto,
             quantidade: item.quantidade,
-            valorUnitario: item.valorUnitario
+            valorUnitario: item.valorUnitario,
+            createdAt: item.createdAt,
+            updatedAt: item.updatedAt
           }))
         }
       },
@@ -31,5 +33,34 @@ export class CompraPrismaRepository implements CreateCompraRepository {
       }
     })
     return CompraModelMapper(created)
+  }
+
+  async update (data: CompraEntity, id: number): Promise<void> {
+    await this.context.compra.update({
+      where: { id },
+      data: {
+        idNaturezaOperacao: data.idNaturezaOperacao,
+        dataCompra: data.dataCompra,
+        situacao: data.situacao,
+        metodoPagamento: data.metodoPagamento,
+        valorDesconto: data.valorDesconto,
+        valorFrete: data.valorFrete,
+        valorOutrasDespesas: data.valorOutrasDespesas,
+        active: data.active,
+        createdAt: data.createdAt,
+        updatedAt: data.updatedAt,
+        deletedAt: data.deletedAt,
+        itens: {
+          deleteMany: {},
+          create: data.itens.map(item => ({
+            idProduto: item.idProduto,
+            quantidade: item.quantidade,
+            valorUnitario: item.valorUnitario,
+            createdAt: item.createdAt,
+            updatedAt: item.updatedAt
+          }))
+        }
+      }
+    })
   }
 }
