@@ -1,12 +1,43 @@
+import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao'
 import { type GetManyProdutoRepository } from '@/application/protocols/produto'
 import { CreateCompraUsecase } from '@/application/usecases/module-estoque/compra/create-compra-usecase'
+import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
+import { PrismaService } from '@/infra/database/prisma/prisma.service'
+import { CompraPrismaRepository } from '@/infra/database/repositories/compra/compra-prisma-repository'
+import { NaturezaOperacaoPrismaRepository } from '@/infra/database/repositories/natureza-operacao/natureza-operacao-prisma-repository'
+import { ProdutoPrismaRepository } from '@/infra/database/repositories/produtos/produto-prisma-repository'
+import { CompraController } from '@/presentation/controllers/compra.controller'
 import { Module } from '@nestjs/common'
 
 @Module({
-  controllers: [],
+  controllers: [CompraController],
   providers: [
+    {
+      provide: 'PrismaService',
+      useClass: PrismaService
+    },
+    {
+      provide: 'UnitOfWork',
+      useFactory: (prismaService: PrismaService) => new PrismaUnitOfWork(prismaService),
+      inject: ['PrismaService']
+    },
+    {
+      provide: 'GetNaturezaOperacaoRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new NaturezaOperacaoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
+    },
+    {
+      provide: 'GetManyProdutoRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
+    },
+    {
+      provide: 'CreateCompraRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
+    },
     {
       provide: 'CreateCompraUsecase',
       useFactory: (
