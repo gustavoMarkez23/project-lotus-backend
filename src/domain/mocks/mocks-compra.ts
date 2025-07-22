@@ -4,7 +4,7 @@ import { mockCompraItem, mockCompraItemProps, mockOutputCompraItem } from '@/dom
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 import { type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
-import { type CreateCompra } from '@/domain/protocols/module-estoque/compra'
+import { type GetCompra, type CreateCompra } from '@/domain/protocols/module-estoque/compra'
 
 export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   id: props.id ?? null,
@@ -75,6 +75,15 @@ export const mockCreateCompraUsecase = (): CreateCompra => {
     }
   }
   return new CreateCompraUsecaseStub()
+}
+
+export const mockgetCompraUsecase = (): GetCompra => {
+  class GetCompraUsecaseStub implements GetCompra {
+    async execute (input: number): Promise<OutputCompra> {
+      return await Promise.resolve(mockOutputCompra())
+    }
+  }
+  return new GetCompraUsecaseStub()
 }
 
 // export const mockMarcaEntity = (): MarcaEntity => new MarcaEntity(mockMarcaProps({}))

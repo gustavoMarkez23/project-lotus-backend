@@ -1,11 +1,13 @@
+import { faker } from '@faker-js/faker'
 import * as request from 'supertest'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { type CreateCompra } from '@/domain/protocols/module-estoque/compra'
+import { type GetCompra, type CreateCompra } from '@/domain/protocols/module-estoque/compra'
 import { type INestApplication } from '@nestjs/common'
 import { CompraController } from '@/presentation/controllers/compra.controller'
 import { applyGlobalConfig } from '@/global-config'
-import { mockCompraProps, mockCreateCompraUsecase } from '@/domain/mocks'
+import { mockCompraProps, mockCreateCompraUsecase, mockgetCompraUsecase, mockOutputCompra } from '@/domain/mocks'
 import { type CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
+import { NotFoundError } from '@/domain/errors/not-found-error'
 
 const mockRequestCreateDto = (): CreateCompraRequestDto => {
   const props = mockCompraProps({})
@@ -31,18 +33,25 @@ const mockRequestCreateDto = (): CreateCompraRequestDto => {
 }
 describe('CompraController', () => {
   const endpoint = '/compras'
+  let compraId: number
   let app: INestApplication
   let createCompraUsecaseStub: CreateCompra
+  let getCompraUsecaseStub: GetCompra
   let mockCreateRequest: CreateCompraRequestDto
 
   beforeAll(async () => {
     createCompraUsecaseStub = mockCreateCompraUsecase()
+    getCompraUsecaseStub = mockgetCompraUsecase()
     const module: TestingModule = await Test.createTestingModule({
       controllers: [CompraController],
       providers: [
         {
           provide: 'CreateCompraUsecase',
           useValue: createCompraUsecaseStub
+        },
+        {
+          provide: 'GetCompraUsecase',
+          useValue: getCompraUsecaseStub
         }
       ]
     }).compile()
@@ -53,9 +62,10 @@ describe('CompraController', () => {
     await app.init()
   })
   beforeEach(() => {
+    compraId = faker.number.int()
     mockCreateRequest = mockRequestCreateDto()
   })
-  describe('/POST grupos', () => {
+  describe('/POST compras', () => {
     test('Should return 422 when invalid data is provided', async () => {
       const mockInvalidRequest = { ...mockCreateRequest, dataCompra: '' }
       await request(app.getHttpServer())
@@ -90,6 +100,82 @@ describe('CompraController', () => {
         .expect(201)
 
       expect(createCompraUsecaseStub.execute).toHaveBeenCalledWith(mockCreateRequest)
+    })
+  })
+  describe('/GET/:id compras', () => {
+    test('Should return 404 if compra does not exist', async () => {
+      jest.spyOn(getCompraUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Compra not found using ID ${compraId}`))
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${compraId}`)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Compra not found using ID ${compraId}`)
+    })
+    test('Should return bad request (400) when id is not a number', async () => {
+      const compraId = 'abc'
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${compraId}`)
+        .expect(400)
+
+      expect(response.body.message).toContain('Validation failed')
+    })
+    test('should return internal server error (500) if an unexpected exception occurs', async () => {
+      jest.spyOn(getCompraUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${compraId}`)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
+    })
+
+    test('Should return 200 and the compra when found', async () => {
+      const mockCompra = mockOutputCompra()
+      jest.spyOn(getCompraUsecaseStub, 'execute').mockResolvedValueOnce(mockCompra)
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${mockCompra.id}`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockCompra.id)
+      expect(response.body.data.dataCompra).toBe(mockCompra.dataCompra.toISOString())
+      expect(response.body.data.idNaturezaOperacao).toBe(mockCompra.idNaturezaOperacao)
+      expect(response.body.data.metodoPagamento).toBe(mockCompra.metodoPagamento)
+      expect(response.body.data.situacao).toBe(mockCompra.situacao)
+    })
+
+    test('Should return 200 and the compra when found with updatedAt and deletedAt as null', async () => {
+      const mockCompra = mockOutputCompra()
+      mockCompra.updatedAt = null
+      mockCompra.deletedAt = null
+
+      jest.spyOn(getCompraUsecaseStub, 'execute').mockResolvedValueOnce(mockCompra)
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${mockCompra.id}`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockCompra.id)
+      expect(response.body.data.updatedAt).toBeNull()
+      expect(response.body.data.deletedAt).toBeNull()
+    })
+    test('Should return 200 and the compra when found with updatedAt and deletedAt as Date', async () => {
+      const mockCompra = mockOutputCompra()
+      const now = new Date()
+      mockCompra.updatedAt = now
+      mockCompra.deletedAt = now
+
+      jest.spyOn(getCompraUsecaseStub, 'execute').mockResolvedValueOnce(mockCompra)
+
+      const response = await request(app.getHttpServer())
+        .get(`${endpoint}/${mockCompra.id}`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockCompra.id)
+      expect(response.body.data.updatedAt).toBe(now.toISOString())
+      expect(response.body.data.deletedAt).toBe(now.toISOString())
     })
   })
 })

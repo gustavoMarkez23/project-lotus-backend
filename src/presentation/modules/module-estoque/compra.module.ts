@@ -1,8 +1,10 @@
 import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
+import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao'
 import { type GetManyProdutoRepository } from '@/application/protocols/produto'
 import { CreateCompraUsecase } from '@/application/usecases/module-estoque/compra/create-compra-usecase'
+import { GetCompraUsecase } from '@/application/usecases/module-estoque/compra/get-compra-usecase'
 import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { CompraPrismaRepository } from '@/infra/database/repositories/compra/compra-prisma-repository'
@@ -34,6 +36,11 @@ import { Module } from '@nestjs/common'
       inject: ['UnitOfWork', 'PrismaService']
     },
     {
+      provide: 'GetCompraRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
+    },
+    {
       provide: 'CreateCompraRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
@@ -46,6 +53,11 @@ import { Module } from '@nestjs/common'
         createCompraRepository: CreateCompraRepository
       ) => new CreateCompraUsecase(getNaturezaOperacaoRepository, getManyProdutoRepository, createCompraRepository),
       inject: ['GetNaturezaOperacaoRepository', 'GetManyProdutoRepository', 'CreateCompraRepository']
+    },
+    {
+      provide: 'GetCompraUsecase',
+      useFactory: (getCompraRepository: GetCompraRepository) => new GetCompraUsecase(getCompraRepository),
+      inject: ['GetCompraRepository']
     }
   ]
 })
