@@ -3,8 +3,9 @@ import { type CompraEntity } from '@/domain/entities/module-estoque/compra.entit
 import { CompraModelMapper } from '@/infra/database/repositories/compra/compra-model-mapper'
 import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
+import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 
-export class CompraPrismaRepository extends PrismaBaseRepository implements CreateCompraRepository, UpdateCompraRepository {
+export class CompraPrismaRepository extends PrismaBaseRepository implements CreateCompraRepository, UpdateCompraRepository, GetCompraRepository {
   async create (data: CompraEntity): Promise<CompraEntity> {
     const created = await this.context.compra.create({
       data: {
@@ -62,5 +63,14 @@ export class CompraPrismaRepository extends PrismaBaseRepository implements Crea
         }
       }
     })
+  }
+
+  async findById (id: number): Promise<CompraEntity | null> {
+    const compraModel = await this.context.compra.findUnique({
+      where: { id },
+      include: { itens: true }
+    })
+    if (compraModel) return CompraModelMapper(compraModel)
+    return null
   }
 }
