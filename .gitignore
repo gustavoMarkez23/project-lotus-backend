@@ -64,3 +64,4 @@ src/infra/config/database/dev.db-journal
 .husky
 mysql_data
 lotus_tabelas.sql
+src/infra/database/prisma/migrations/base-script-insert-data.sql

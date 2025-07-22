@@ -9,7 +9,7 @@
 - [X] Implementar funcionalidade `ativar`
 - [X] Implementar funcionalidade `inativar`
 
-## Grupo - Versão 0.2.0
+## Grupo - Versão 0.1.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
 - [x] Implementar funcionalidade `atualizar`
@@ -18,7 +18,7 @@
 - [X] Implementar funcionalidade `ativar`
 - [X] Implementar funcionalidade `inativa`
 
-## Natureza Operacao - Versão 0.4.0
+## Natureza Operacao - Versão 0.1.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
 - [X] Implementar funcionalidade `atualizar`
@@ -27,7 +27,7 @@
 - [x] Implementar funcionalidade `ativar`
 - [x] Implementar funcionalidade `inativar`
 
-## Unidade de Medida - Versão 0.3.0
+## Unidade de Medida - Versão 0.1.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
 - [X] Implementar funcionalidade `atualizar`
@@ -36,7 +36,7 @@
 - [X] Implementar funcionalidade `ativar`
 - [X] Implementar funcionalidade `inativar`
 
-## Produto - Versão 0.3.0
+## Produto - Versão 0.1.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
 - [x] Implementar funcionalidade `atualizar`
@@ -45,15 +45,13 @@
 - [x] Implementar funcionalidade `ativar`
 - [x] Implementar funcionalidade `inativar`
 
+## Compra - Versão 0.1.0
+### Funcionalidades Principais
+- [x] Implementar funcionalidade `inserir`
+- [x] Implementar funcionalidade `listar por id`
+- [x] Implementar funcionalidade `cancelar`
 
-
-
-
-
-
-
-
-## Local estoque - Versão 0.4.0
+## Local estoque - Versão 0.1.0
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
 - [ ] Implementar funcionalidade `atualizar`
@@ -61,6 +59,10 @@
 - [ ] Implementar funcionalidade `pesquisar`
 - [ ] Implementar funcionalidade `ativar`
 - [ ] Implementar funcionalidade `inativar`
+
+
+
+
 
 
 

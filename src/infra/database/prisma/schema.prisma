@@ -107,31 +107,32 @@ model NaturezaOperacao {
 
 model Compra {
   id                  Int             @id @default(autoincrement()) @map("ID_COMPRA")
-  idNaturezaOperacao  Int
-  dataCompra          DateTime
-  situacao            SituacaoCompra
-  metodoPagamento     MetodoPagamento
-  valorDesconto       Decimal         @default(0.00)
-  valorFrete          Decimal         @default(0.00)
-  valorOutrasDespesas Decimal         @default(0.00)
+  idNaturezaOperacao  Int             @map("ID_NATUREZAOPERACAO")
+  dataCompra          DateTime        @map("DATACOMPRA")
+  situacao            SituacaoCompra  @map("SITUACAO")
+  metodoPagamento     MetodoPagamento @map("METODOPAGAMENTO")
+  valorDesconto       Decimal         @default(0.00) @map("VALORDESCONTO")
+  valorFrete          Decimal         @default(0.00) @map("VALORFRETE")
+  valorOutrasDespesas Decimal         @default(0.00) @map("VALOROUTRASDESPESAS")
+  motivoCancelamento  String?         @map("MOTIVOCANCELAMENTO")
 
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
-  deletedAt DateTime?
-  active    Boolean      @default(true)
+  createdAt DateTime     @default(now()) @map("CREATED_AT")
+  updatedAt DateTime     @updatedAt @map("UPDATED_AT")
+  deletedAt DateTime?    @map("DELETED_AT")
+  active    Boolean      @default(true) @map("ACTIVE")
   itens     CompraItem[]
 
   @@map("COMPRA")
 }
 
 model CompraItem {
-  id            Int      @id @default(autoincrement())
-  idCompra      Int
-  idProduto     Int
-  quantidade    Decimal
-  valorUnitario Decimal
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id            Int      @id @default(autoincrement()) @map("ID_COMPRAPRODUTO")
+  idCompra      Int      @map("ID_COMPRA")
+  idProduto     Int      @map("ID_PRODUTO")
+  quantidade    Decimal  @map("QUANTIDADE")
+  valorUnitario Decimal  @map("VALORUNITARIO")
+  createdAt     DateTime @default(now()) @map("CREATED_AT")
+  updatedAt     DateTime @updatedAt @map("UPDATED_AT")
 
   compra Compra @relation(fields: [idCompra], references: [id])
 
