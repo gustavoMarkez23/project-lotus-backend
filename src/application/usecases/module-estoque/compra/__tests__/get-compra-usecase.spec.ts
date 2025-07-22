@@ -1,20 +1,12 @@
-import { CompraOutputMapper, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
 import { mockCompraProps } from '@/domain/mocks'
 import { type GetCompra } from '@/domain/protocols/module-estoque/compra'
-import { BaseCompraUsecase } from '@/application/usecases/module-estoque/compra/base-compra-usecase'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { mockGetCompraRespository } from '@/application/mocks'
 import { faker } from '@faker-js/faker'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { throwError } from '@/domain/errors/mock-shared'
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
-
-export class GetCompraUsecase extends BaseCompraUsecase implements GetCompra {
-  async execute (input: number): Promise<OutputCompra> {
-    const compraEntity = await this.getEntity(input)
-    return CompraOutputMapper(compraEntity)
-  }
-}
+import { GetCompraUsecase } from '@/application/usecases/module-estoque/compra/get-compra-usecase'
 
 type SutType = {
   sut: GetCompra
