@@ -3,8 +3,8 @@ import { CompraEntity, type CompraProps } from '@/domain/entities/module-estoque
 import { mockCompraItem, mockCompraItemProps, mockOutputCompraItem } from '@/domain/mocks'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
-import { type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
-import { type GetCompra, type CreateCompra } from '@/domain/protocols/module-estoque/compra'
+import { type InputCancelCompraDto, type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
+import { type GetCompra, type CreateCompra, type CancelCompra } from '@/domain/protocols/module-estoque/compra'
 
 export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   id: props.id ?? null,
@@ -17,6 +17,7 @@ export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   valorDesconto: props.valorDesconto ?? faker.number.float({ min: 0, max: 100, fractionDigits: 2 }),
   valorFrete: props.valorFrete ?? faker.number.float({ min: 0, max: 200, fractionDigits: 2 }),
   valorOutrasDespesas: props.valorOutrasDespesas ?? faker.number.float({ min: 0, max: 100, fractionDigits: 2 }),
+  motivoCancelamento: props.motivoCancelamento ?? null,
 
   createdAt: props.createdAt ?? faker.date.anytime(),
   updatedAt: props.updatedAt ?? faker.date.anytime(),
@@ -77,7 +78,7 @@ export const mockCreateCompraUsecase = (): CreateCompra => {
   return new CreateCompraUsecaseStub()
 }
 
-export const mockgetCompraUsecase = (): GetCompra => {
+export const mockGetCompraUsecase = (): GetCompra => {
   class GetCompraUsecaseStub implements GetCompra {
     async execute (input: number): Promise<OutputCompra> {
       return await Promise.resolve(mockOutputCompra())
@@ -85,13 +86,13 @@ export const mockgetCompraUsecase = (): GetCompra => {
   }
   return new GetCompraUsecaseStub()
 }
-
-// export const mockMarcaEntity = (): MarcaEntity => new MarcaEntity(mockMarcaProps({}))
-
-// export const mockOutputMarca = (): OutputMarca => ({
-//   id: faker.number.int(),
-//   descricao: faker.person.firstName(),
-//   active: true,
-//   createdAt: faker.date.anytime(),
-//   updatedAt: faker.date.anytime(),
-//   deletedAt: null
+export const mockCancelCompraUsecase = (): CancelCompra => {
+  class CancelCompraUsecaseStub implements CancelCompra {
+    async execute (input: InputCancelCompraDto): Promise<OutputCompra> {
+      const compra = new CompraEntity(mockCompraProps({ id: input.idCompra, situacao: SituacaoCompra.ORCAMENTO }))
+      compra.cancelar(input.motivoCancelamento)
+      return await Promise.resolve(compra)
+    }
+  }
+  return new CancelCompraUsecaseStub()
+}

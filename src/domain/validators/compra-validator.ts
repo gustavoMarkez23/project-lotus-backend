@@ -1,4 +1,4 @@
-import { IsBoolean, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, Min } from 'class-validator'
+import { IsBoolean, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator'
 import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
 import { type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { type CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
@@ -59,6 +59,10 @@ export class CompraRules {
   @IsDate()
   @IsOptional()
     deletedAt?: Date | null
+
+  @IsString()
+  @IsOptional()
+    motivoCancelamento?: string | null
 
   constructor (props: CompraProps) {
     Object.assign(this, { ...props })

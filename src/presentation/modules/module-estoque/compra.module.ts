@@ -1,8 +1,10 @@
 import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
+import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao'
 import { type GetManyProdutoRepository } from '@/application/protocols/produto'
+import { CancelCompraUsecase } from '@/application/usecases/module-estoque/compra/cancel-compra-usecase'
 import { CreateCompraUsecase } from '@/application/usecases/module-estoque/compra/create-compra-usecase'
 import { GetCompraUsecase } from '@/application/usecases/module-estoque/compra/get-compra-usecase'
 import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
@@ -41,6 +43,11 @@ import { Module } from '@nestjs/common'
       inject: ['UnitOfWork', 'PrismaService']
     },
     {
+      provide: 'UpdateCompraRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
+    },
+    {
       provide: 'CreateCompraRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
@@ -58,6 +65,14 @@ import { Module } from '@nestjs/common'
       provide: 'GetCompraUsecase',
       useFactory: (getCompraRepository: GetCompraRepository) => new GetCompraUsecase(getCompraRepository),
       inject: ['GetCompraRepository']
+    },
+    {
+      provide: 'CancelCompraUsecase',
+      useFactory: (
+        getCompraRepository: GetCompraRepository,
+        updateCompraRepositoryStub: UpdateCompraRepository
+      ) => new CancelCompraUsecase(getCompraRepository, updateCompraRepositoryStub),
+      inject: ['GetCompraRepository', 'UpdateCompraRepository']
     }
   ]
 })

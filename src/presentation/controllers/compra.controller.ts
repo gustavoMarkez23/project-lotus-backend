@@ -1,9 +1,9 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, ParseIntPipe, Post } from '@nestjs/common'
 import { ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
-import { CreateCompra, GetCompra } from '@/domain/protocols/module-estoque/compra'
+import { CancelCompra, CreateCompra, GetCompra } from '@/domain/protocols/module-estoque/compra'
 import { CompraPresenter } from '@/presentation/presenters/compra.presenter'
-import { CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
+import { CancelCompraRequestDto, CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
 
 @ApiTags('compras')
 @Controller('compras')
@@ -13,6 +13,9 @@ export class CompraController {
 
   @Inject('GetCompraUsecase')
   private readonly getCompra!: GetCompra
+
+  @Inject('CancelCompraUsecase')
+  private readonly cancelCompra!: CancelCompra
 
   static CompraToResponse (output: OutputCompra): CompraPresenter {
     return new CompraPresenter(output)
@@ -40,6 +43,24 @@ export class CompraController {
   @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
   async findById (@Param('id', ParseIntPipe) id: number): Promise<CompraPresenter> {
     const output = await this.getCompra.execute(id)
+    return CompraController.CompraToResponse(output)
+  }
+
+  @Post(':id/cancel')
+  @HttpCode(200)
+  @ApiParam({ name: 'id', type: Number, required: true, description: 'ID da compra a ser cancelada' })
+  @ApiResponse({ status: 200, description: 'Compra cancelada com sucesso', type: CompraPresenter })
+  @ApiResponse({ status: 404, description: 'Compra não encontrada' })
+  @ApiResponse({ status: 400, description: 'Compra não pode ser cancelada no estado atual' })
+  @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
+  async cancel (
+    @Param('id', ParseIntPipe) id: number,
+      @Body() dto: CancelCompraRequestDto
+  ): Promise<CompraPresenter> {
+    const output = await this.cancelCompra.execute({
+      idCompra: id,
+      motivoCancelamento: dto.motivoCancelamento
+    })
     return CompraController.CompraToResponse(output)
   }
 }

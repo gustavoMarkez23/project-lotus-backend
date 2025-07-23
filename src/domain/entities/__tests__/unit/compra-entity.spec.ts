@@ -32,6 +32,7 @@ describe('CompraEntity', () => {
     expect(sut.updatedAt).toEqual(props.updatedAt)
     expect(sut.updatedAt).toBeInstanceOf(Date)
     expect(sut.active).toEqual(props.active)
+    expect(sut.motivoCancelamento).toEqual(props.motivoCancelamento)
   })
 
   describe('addItem()', () => {
@@ -292,5 +293,18 @@ describe('CompraEntity', () => {
 
     expect(sut.active).toBe(false)
     expect(sut.deletedAt).toBeInstanceOf(Date)
+  })
+
+  test('Getter of motivoCancelamento field should return null if not provided', () => {
+    const sut = new CompraEntity({ ...mockCompraProps({}), motivoCancelamento: null })
+    expect(sut.motivoCancelamento).toEqual(null)
+  })
+
+  test('Getter of motivoCancelamento field', () => {
+    const props = { ...mockCompraProps({}), motivoCancelamento: faker.word.words() }
+    const sut = new CompraEntity(props)
+    expect(sut.motivoCancelamento).toBeDefined()
+    expect(sut.motivoCancelamento).toEqual(props.motivoCancelamento)
+    expect(typeof sut.motivoCancelamento).toEqual('string')
   })
 })

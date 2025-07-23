@@ -7,7 +7,8 @@ export const mockCompraItemProps = (props: Partial<CompraItemProps>): CompraItem
   id: props.id ?? null,
   idProduto: props.idProduto ?? faker.number.int(),
   quantidade: props.quantidade ?? faker.number.float({ min: 1, max: 100, fractionDigits: 2 }),
-  valorUnitario: props.valorUnitario ?? faker.number.float({ min: 1, max: 1000, fractionDigits: 2 })
+  valorUnitario: props.valorUnitario ?? faker.number.float({ min: 1, max: 1000, fractionDigits: 2 }),
+  createdAt: props.createdAt ?? faker.date.anytime()
 })
 
 export const mockOutputCompraItem = (): OutputCompraItem => {

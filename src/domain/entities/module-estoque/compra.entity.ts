@@ -20,6 +20,7 @@ export type CompraProps = {
   valorDesconto?: number | null
   valorFrete?: number | null
   valorOutrasDespesas?: number | null
+  motivoCancelamento?: string | null
   // valorTotal: number
 
   itens?: CompraItemEntity[]
@@ -40,6 +41,7 @@ export class CompraEntity extends Entity<CompraProps> {
     this.props.createdAt = this.props.createdAt ?? new Date()
     this.props.updatedAt = this.props.updatedAt ?? new Date()
     this.props.active = this.props.active ?? true
+    this.props.motivoCancelamento = this.props.motivoCancelamento ?? null
     CompraEntity.validate(props)
   }
 
@@ -77,14 +79,16 @@ export class CompraEntity extends Entity<CompraProps> {
     this.#changeSituacao(SituacaoCompra.FINALIZADA)
   }
 
-  cancelar (): void {
+  cancelar (motivoCancelamento?: string): void {
     if (this.props.situacao !== SituacaoCompra.ORCAMENTO) { throw new InvalidOperationError('Somente compras em orçamento podem ser canceladas') }
     this.#changeSituacao(SituacaoCompra.CANCELADA)
+    this.props.motivoCancelamento = motivoCancelamento
   }
 
   #changeSituacao (situacao: SituacaoCompra): void {
     this.props.situacao = situacao
     this.setUpdateAt()
+    this.props.deletedAt = new Date()
   }
 
   #ensureIsOrcamento (): void {
@@ -180,6 +184,10 @@ export class CompraEntity extends Entity<CompraProps> {
 
   get active (): boolean {
     return this.props.active!
+  }
+
+  get motivoCancelamento (): string | null {
+    return this.props.motivoCancelamento ?? null
   }
 
   static validate (props: CompraProps): void {

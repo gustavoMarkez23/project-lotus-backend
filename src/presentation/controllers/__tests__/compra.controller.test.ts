@@ -1,13 +1,15 @@
 import { faker } from '@faker-js/faker'
 import * as request from 'supertest'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { type GetCompra, type CreateCompra } from '@/domain/protocols/module-estoque/compra'
+import { type GetCompra, type CreateCompra, type CancelCompra } from '@/domain/protocols/module-estoque/compra'
 import { type INestApplication } from '@nestjs/common'
 import { CompraController } from '@/presentation/controllers/compra.controller'
 import { applyGlobalConfig } from '@/global-config'
-import { mockCompraProps, mockCreateCompraUsecase, mockgetCompraUsecase, mockOutputCompra } from '@/domain/mocks'
-import { type CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
+import { mockCancelCompraUsecase, mockCompraProps, mockCreateCompraUsecase, mockGetCompraUsecase, mockOutputCompra } from '@/domain/mocks'
+import { type CancelCompraRequestDto, type CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
 import { NotFoundError } from '@/domain/errors/not-found-error'
+import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
+import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 
 const mockRequestCreateDto = (): CreateCompraRequestDto => {
   const props = mockCompraProps({})
@@ -17,6 +19,7 @@ const mockRequestCreateDto = (): CreateCompraRequestDto => {
   delete props.updatedAt
   delete props.deletedAt
   delete props.active
+  delete props.motivoCancelamento
   return {
     ...props,
     valorDesconto: 0,
@@ -34,14 +37,17 @@ const mockRequestCreateDto = (): CreateCompraRequestDto => {
 describe('CompraController', () => {
   const endpoint = '/compras'
   let compraId: number
+  let params: CancelCompraRequestDto
   let app: INestApplication
   let createCompraUsecaseStub: CreateCompra
   let getCompraUsecaseStub: GetCompra
+  let cancelCompraUsecaseStub: CancelCompra
   let mockCreateRequest: CreateCompraRequestDto
 
   beforeAll(async () => {
     createCompraUsecaseStub = mockCreateCompraUsecase()
-    getCompraUsecaseStub = mockgetCompraUsecase()
+    getCompraUsecaseStub = mockGetCompraUsecase()
+    cancelCompraUsecaseStub = mockCancelCompraUsecase()
     const module: TestingModule = await Test.createTestingModule({
       controllers: [CompraController],
       providers: [
@@ -52,6 +58,10 @@ describe('CompraController', () => {
         {
           provide: 'GetCompraUsecase',
           useValue: getCompraUsecaseStub
+        },
+        {
+          provide: 'CancelCompraUsecase',
+          useValue: cancelCompraUsecaseStub
         }
       ]
     }).compile()
@@ -63,6 +73,9 @@ describe('CompraController', () => {
   })
   beforeEach(() => {
     compraId = faker.number.int()
+    params = {
+      motivoCancelamento: faker.word.words()
+    }
     mockCreateRequest = mockRequestCreateDto()
   })
   describe('/POST compras', () => {
@@ -176,6 +189,53 @@ describe('CompraController', () => {
       expect(response.body.data.id).toBe(mockCompra.id)
       expect(response.body.data.updatedAt).toBe(now.toISOString())
       expect(response.body.data.deletedAt).toBe(now.toISOString())
+    })
+  })
+  describe('/POST compras/:id/cancel', () => {
+    test('Should return 404 if compra does not exist', async () => {
+      jest.spyOn(cancelCompraUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Compra not found using ID ${compraId}`))
+
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/cancel`)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Compra not found using ID ${compraId}`)
+    })
+    test('Should return 400 if compra is not in a cancellable state', async () => {
+      const error = new InvalidOperationError('Somente compras em orçamento podem ser canceladas')
+
+      jest.spyOn(cancelCompraUsecaseStub, 'execute').mockRejectedValueOnce(error)
+
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/cancel`)
+        .expect(400)
+
+      expect(response.body.message).toBe('Somente compras em orçamento podem ser canceladas')
+    })
+    test('Should return 400 when id is not a number', async () => {
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/abc/cancel`)
+        .expect(400)
+
+      expect(response.body.message).toContain('Validation failed')
+    })
+    test('Should return 500 if an unexpected error occurs', async () => {
+      jest.spyOn(cancelCompraUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/cancel`)
+        .send(params)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
+    })
+    test('Should cancel compra successfully', async () => {
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/cancel`)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(compraId)
+      expect(response.body.data.situacao).toBe(SituacaoCompra.CANCELADA)
     })
   })
 })

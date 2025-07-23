@@ -9,6 +9,7 @@ import { type CancelCompra } from '@/domain/protocols/module-estoque/compra/canc
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 import { CancelCompraUsecase } from '@/application/usecases/module-estoque/compra/cancel-compra-usecase'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
+import { type InputCancelCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
 
 type SutType = {
   sut: CancelCompra
@@ -27,21 +28,24 @@ const makeSut = (): SutType => {
   }
 }
 describe('CancelCompraUsecase', () => {
-  let params: number
+  let params: InputCancelCompraDto
   beforeEach(() => {
-    params = faker.number.int()
+    params = {
+      idCompra: faker.number.int(),
+      motivoCancelamento: faker.word.words()
+    }
   })
   test('Should call GetCompraRepository with correct value', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
     const findByIdSpy = jest.spyOn(getCompraRepositoryStub, 'findById')
     await sut.execute(params)
-    expect(findByIdSpy).toHaveBeenCalledWith(params)
+    expect(findByIdSpy).toHaveBeenCalledWith(params.idCompra)
   })
   test('Should throw Notfound if Compra does not exist', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(null)
     const promise = sut.execute(params)
-    await expect(promise).rejects.toThrow(new NotFoundError(`Compra not found using ID ${params}`))
+    await expect(promise).rejects.toThrow(new NotFoundError(`Compra not found using ID ${params.idCompra}`))
   })
   test('Should throw if GetCompraRepository throws', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
@@ -56,15 +60,15 @@ describe('CancelCompraUsecase', () => {
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
     await sut.execute(params)
 
-    expect(cancelarSpy).toHaveBeenCalled()
+    expect(cancelarSpy).toHaveBeenCalledWith(params.motivoCancelamento)
   })
   test('Should call UpdateCompraRepository with correct value', async () => {
     const { sut, getCompraRepositoryStub, updateCompraRepositoryStub } = makeSut()
-    const compraMock = new CompraEntity(mockCompraProps({ id: params }))
+    const compraMock = new CompraEntity(mockCompraProps({ id: params.idCompra, motivoCancelamento: params.motivoCancelamento }))
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
     const updateSpy = jest.spyOn(updateCompraRepositoryStub, 'update')
     await sut.execute(params)
-    expect(updateSpy).toHaveBeenCalledWith(compraMock, params)
+    expect(updateSpy).toHaveBeenCalledWith(compraMock, params.idCompra)
   })
   test('Should throw if UpdateCompraRepository throws', async () => {
     const { sut, updateCompraRepositoryStub } = makeSut()
@@ -75,7 +79,7 @@ describe('CancelCompraUsecase', () => {
   test('Should return canceled compra on success', async () => {
     const { sut } = makeSut()
     const entity = await sut.execute(params)
-    expect(entity.id).toBe(params)
+    expect(entity.id).toBe(params.idCompra)
     expect(entity.situacao).toBe(SituacaoCompra.CANCELADA)
   })
 })

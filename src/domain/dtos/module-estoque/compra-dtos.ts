@@ -1,8 +1,8 @@
 import { type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
 import { type MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 import { type SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
-import { CompraItemOutputMapper, type OutputCompraItem } from './compra-item-dtos'
 import { type CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
+import { CompraItemOutputMapper, type OutputCompraItem } from '@/domain/dtos/module-estoque/compra-item-dtos'
 
 export type InputCreateCompraDto = {
   idNaturezaOperacao: number
@@ -17,6 +17,11 @@ export type InputCreateCompraDto = {
 export type InputAddItemCompraDto = {
   idCompra: number
   itens: CompraItemProps[]
+}
+
+export type InputCancelCompraDto = {
+  idCompra: number
+  motivoCancelamento?: string
 }
 
 export type InputRemoveItemCompraDto = {

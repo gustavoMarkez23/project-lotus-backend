@@ -1,9 +1,9 @@
-import { type InputCreateCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
-import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 import { ApiProperty } from '@nestjs/swagger'
-import { IsArray, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, Min, ValidateNested } from 'class-validator'
-import { CreateCompraItemRequestDto } from './compra-item-request.dto'
 import { Type } from 'class-transformer'
+import { IsArray, IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min, ValidateNested } from 'class-validator'
+import { type InputCancelCompraDto, type InputCreateCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
+import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
+import { CreateCompraItemRequestDto } from '@/presentation/dtos/compra/compra-item-request.dto'
 
 export class CreateCompraRequestDto implements InputCreateCompraDto {
   @ApiProperty({ example: 1, description: 'ID da natureza de operação' })
@@ -50,4 +50,11 @@ export class CreateCompraRequestDto implements InputCreateCompraDto {
   @Type(() => CreateCompraItemRequestDto)
   @IsOptional()
     itens?: CreateCompraItemRequestDto[]
+}
+
+export class CancelCompraRequestDto implements Omit<InputCancelCompraDto, 'idCompra'> {
+  @ApiProperty({ example: 'Fornecedor cancelou o pedido', description: 'Motivo do cancelamento (opcional)', required: false })
+  @IsString()
+  @IsOptional()
+    motivoCancelamento?: string | undefined
 }
