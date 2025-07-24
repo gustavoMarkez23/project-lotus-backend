@@ -83,12 +83,13 @@ export class CompraEntity extends Entity<CompraProps> {
     if (this.props.situacao !== SituacaoCompra.ORCAMENTO) { throw new InvalidOperationError('Somente compras em orçamento podem ser canceladas') }
     this.#changeSituacao(SituacaoCompra.CANCELADA)
     this.props.motivoCancelamento = motivoCancelamento
+    this.props.deletedAt = new Date()
+    this.props.active = false
   }
 
   #changeSituacao (situacao: SituacaoCompra): void {
     this.props.situacao = situacao
     this.setUpdateAt()
-    this.props.deletedAt = new Date()
   }
 
   #ensureIsOrcamento (): void {

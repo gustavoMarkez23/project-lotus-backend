@@ -13,6 +13,7 @@ type ModelCompra = {
   valorDesconto: Decimal
   valorFrete: Decimal
   valorOutrasDespesas: Decimal
+  motivoCancelamento: string | null
   active: boolean
   createdAt: Date
   updatedAt: Date
@@ -39,6 +40,7 @@ export const CompraModelMapper = (model: ModelCompra): CompraEntity => {
     dataCompra: model.dataCompra,
     situacao: model.situacao as SituacaoCompra,
     metodoPagamento: model.metodoPagamento as MetodoPagamento,
+    motivoCancelamento: model.motivoCancelamento,
     valorDesconto: Number(model.valorDesconto),
     valorFrete: Number(model.valorFrete),
     valorOutrasDespesas: Number(model.valorOutrasDespesas),

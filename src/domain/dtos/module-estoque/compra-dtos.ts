@@ -45,6 +45,7 @@ export type OutputCompra = {
   valorOutrasDespesas: number
   valorProdutos: number
   valorTotal: number
+  motivoCancelamento: string | null
   itens: OutputCompraItem[]
   createdAt: Date
   updatedAt: Date | null

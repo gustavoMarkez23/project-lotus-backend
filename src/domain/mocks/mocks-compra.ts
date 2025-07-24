@@ -55,6 +55,7 @@ export const mockOutputCompra = (): OutputCompra => {
     idNaturezaOperacao: faker.number.int(),
     metodoPagamento: faker.helpers.arrayElement<MetodoPagamento>([MetodoPagamento.VISTA, MetodoPagamento.PRAZO]),
     situacao: faker.helpers.arrayElement<SituacaoCompra>([SituacaoCompra.ORCAMENTO, SituacaoCompra.CANCELADA, SituacaoCompra.FINALIZADA]),
+    motivoCancelamento: faker.word.words(),
 
     valorDesconto,
     valorFrete,

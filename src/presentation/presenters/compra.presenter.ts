@@ -33,6 +33,9 @@ export class CompraPresenter {
   @ApiProperty({ description: 'Valor dos produtos' })
     valorProdutos: number
 
+  @ApiProperty({ description: 'Motivo do cancelamento da compra' })
+    motivoCancelamento: string | null
+
   @ApiProperty({ description: 'Valor total da compra' })
     valorTotal: number
 
@@ -71,6 +74,7 @@ export class CompraPresenter {
     this.updatedAt = output.updatedAt
     this.deletedAt = output.deletedAt
     this.active = output.active
+    this.motivoCancelamento = output.motivoCancelamento
   }
 }
 

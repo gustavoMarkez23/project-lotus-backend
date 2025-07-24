@@ -47,6 +47,7 @@ export class CompraPrismaRepository extends PrismaBaseRepository implements Crea
         valorDesconto: data.valorDesconto,
         valorFrete: data.valorFrete,
         valorOutrasDespesas: data.valorOutrasDespesas,
+        motivoCancelamento: data.motivoCancelamento,
         active: data.active,
         createdAt: data.createdAt,
         updatedAt: data.updatedAt,
