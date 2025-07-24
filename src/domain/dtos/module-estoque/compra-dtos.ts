@@ -14,6 +14,17 @@ export type InputCreateCompraDto = {
   itens?: CompraItemProps[]
 }
 
+export type InputUpdateCompraDto = {
+  id: number
+  idNaturezaOperacao?: number
+  dataCompra?: Date
+  metodoPagamento?: MetodoPagamento
+  valorDesconto?: number
+  valorFrete?: number
+  valorOutrasDespesas?: number
+  itens?: CompraItemProps[]
+}
+
 export type InputAddItemCompraDto = {
   idCompra: number
   itens: CompraItemProps[]
