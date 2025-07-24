@@ -30,6 +30,8 @@ export type CompraProps = {
   deletedAt?: Date | null
   active?: boolean
 }
+
+export type CompraUpdateProps = Partial<Omit<CompraProps, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'active' | 'itens' | 'motivoCancelamento' | 'situacao'>>
 export class CompraEntity extends Entity<CompraProps> {
   constructor (protected readonly props: CompraProps) {
     super(props)
@@ -43,6 +45,13 @@ export class CompraEntity extends Entity<CompraProps> {
     this.props.active = this.props.active ?? true
     this.props.motivoCancelamento = this.props.motivoCancelamento ?? null
     CompraEntity.validate(props)
+  }
+
+  update (fields: CompraUpdateProps): void {
+    const updatedProps = { ...this.props, ...this.prepareFieldsToUpdate(fields) }
+    CompraEntity.validate(updatedProps)
+    Object.assign(this.props, updatedProps)
+    this.setUpdateAt()
   }
 
   addItem (idProduto: number, quantidade: number, valorUnitario: number): this {

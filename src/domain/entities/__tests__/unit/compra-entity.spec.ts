@@ -5,6 +5,7 @@ import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 import { CompraItemEntity } from '../../module-estoque/compra-item.entity'
+import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 
 jest.mock('@/domain/validators/compra-validator')
 describe('CompraEntity', () => {
@@ -306,5 +307,13 @@ describe('CompraEntity', () => {
     expect(sut.motivoCancelamento).toBeDefined()
     expect(sut.motivoCancelamento).toEqual(props.motivoCancelamento)
     expect(typeof sut.motivoCancelamento).toEqual('string')
+  })
+
+  test('Should update the metodoPagamento and updatedAt values', () => {
+    const initialUpdatedAt = sut.updatedAt
+    sut.update({ metodoPagamento: MetodoPagamento.PRAZO })
+
+    expect(sut.metodoPagamento).toBe(MetodoPagamento.PRAZO)
+    expect(sut.updatedAt).not.toBe(initialUpdatedAt)
   })
 })

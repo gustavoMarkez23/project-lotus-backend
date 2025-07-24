@@ -22,7 +22,7 @@ export type ProdutoProps = {
   grupo?: GrupoEntity
   marca?: MarcaEntity
 }
-export type ProdutoUpdateProps = Partial<Omit<ProdutoProps, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'ativo'>>
+export type ProdutoUpdateProps = Partial<Omit<ProdutoProps, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'active'>>
 export class ProdutoEntity extends Entity<ProdutoProps> {
   constructor (protected readonly props: ProdutoProps) {
     super(props)
