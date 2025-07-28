@@ -48,6 +48,7 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   update (fields: CompraUpdateProps): void {
+    this.#ensureIsOrcamento()
     const updatedProps = { ...this.props, ...this.prepareFieldsToUpdate(fields) }
     CompraEntity.validate(updatedProps)
     Object.assign(this.props, updatedProps)
@@ -66,6 +67,7 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   removeItem (idProduto): this {
+    this.#ensureIsOrcamento()
     this.props.itens = this.itens.filter(item => item.idProduto !== idProduto)
     return this
   }

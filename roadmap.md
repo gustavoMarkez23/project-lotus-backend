@@ -49,7 +49,8 @@
 ### Funcionalidades Principais
 - [x] Implementar funcionalidade `inserir`
 - [x] Implementar funcionalidade `listar por id`
-- [ ] Implementar funcionalidade `atualizar`
+- [x] Implementar funcionalidade `atualizar`
+- [x] Implementar funcionalidade `inserir itens`
 - [x] Implementar funcionalidade `cancelar`
 
 ## Local estoque - Versão 0.1.0

@@ -1,6 +1,7 @@
 import { type InputCompraItemDto } from '@/domain/dtos/module-estoque/compra-item-dtos'
 import { ApiProperty } from '@nestjs/swagger'
-import { IsNotEmpty, IsNumber, Min } from 'class-validator'
+import { Type } from 'class-transformer'
+import { IsNotEmpty, IsNumber, Min, ValidateNested } from 'class-validator'
 
 export class CreateCompraItemRequestDto implements InputCompraItemDto {
   @ApiProperty({ example: 1, description: 'ID do produto' })
@@ -19,4 +20,11 @@ export class CreateCompraItemRequestDto implements InputCompraItemDto {
   @Min(0)
   @IsNotEmpty()
     valorUnitario!: number
+}
+
+export class CreateCompraItemsRequestDto {
+  @ApiProperty({ type: [CreateCompraItemRequestDto] })
+  @ValidateNested({ each: true })
+  @Type(() => CreateCompraItemRequestDto)
+    itens!: CreateCompraItemRequestDto[]
 }
