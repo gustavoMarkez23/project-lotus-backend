@@ -74,6 +74,7 @@ describe('CompraItemEntity', () => {
 
   test('Getter of deletedAt field should return null if not provided', () => {
     const sut = new CompraItemEntity({ ...mockCompraItemProps({}), deletedAt: null })
-    expect(sut.deletedAt).toBeNull()
+    expect(sut.deletedAt).toBeDefined()
+    expect(sut.deletedAt).toEqual(null)
   })
 })

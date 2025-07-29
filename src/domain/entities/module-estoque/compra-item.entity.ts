@@ -65,9 +65,9 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
     return this.props.updatedAt!
   }
 
-  private set deletedAt (value: Date | null) {
-    this.props.deletedAt = value
-  }
+  // private set deletedAt (value: Date | null) {
+  //   this.props.deletedAt = value
+  // }
 
   get deletedAt (): Date | null {
     return this.props.deletedAt ?? null
