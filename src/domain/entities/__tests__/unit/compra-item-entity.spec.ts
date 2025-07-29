@@ -9,7 +9,7 @@ describe('CompraItemEntity', () => {
   let sut: CompraItemEntity
   beforeEach(() => {
     CompraItemEntity.validate = jest.fn()
-    props = mockCompraItemProps({})
+    props = mockCompraItemProps({ deletedAt: faker.date.anytime() })
     sut = new CompraItemEntity(props)
   })
   test('Constructor method', () => {
@@ -65,5 +65,15 @@ describe('CompraItemEntity', () => {
     expect(sut.valorTotal).toBeDefined()
     expect(sut.valorTotal).toEqual((props.quantidade * props.valorUnitario))
     expect(typeof sut.valorTotal).toEqual('number')
+  })
+  test('Getter of deletedAt field', () => {
+    expect(sut.deletedAt).toBeDefined()
+    expect(sut.deletedAt).toEqual(props.deletedAt)
+    expect(sut.deletedAt).toBeInstanceOf(Date)
+  })
+
+  test('Getter of deletedAt field should return null if not provided', () => {
+    const sut = new CompraItemEntity({ ...mockCompraItemProps({}), deletedAt: null })
+    expect(sut.deletedAt).toBeNull()
   })
 })

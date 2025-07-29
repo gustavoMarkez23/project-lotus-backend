@@ -27,6 +27,10 @@ export class CompraItemRules {
   @IsOptional()
     updatedAt?: Date
 
+  @IsDate()
+  @IsOptional()
+    deletedAt?: Date | null
+
   constructor (props: CompraItemProps) {
     Object.assign(this, props)
   }

@@ -10,6 +10,7 @@ export interface CompraItemProps {
   valorUnitario: number
   createdAt?: Date
   updatedAt?: Date
+  deletedAt?: Date | null
 }
 
 export class CompraItemEntity extends Entity<CompraItemProps> {
@@ -62,6 +63,14 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
 
   get updatedAt (): Date {
     return this.props.updatedAt!
+  }
+
+  private set deletedAt (value: Date | null) {
+    this.props.deletedAt = value
+  }
+
+  get deletedAt (): Date | null {
+    return this.props.deletedAt ?? null
   }
 
   static validate (props: CompraItemProps): void {
