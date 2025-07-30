@@ -37,21 +37,11 @@ describe('CompraEntity', () => {
   })
 
   describe('addItem()', () => {
-    test('Should create a new item if product does not exist', () => {
+    test('Should create a new item', () => {
       const sut = new CompraEntity({ ...mockCompraProps({}), itens: [] })
       for (let i = 0; i < 2; i++) { sut.addItem(faker.number.int(), faker.number.int(), faker.number.int()) }
 
       expect(sut.itens).toHaveLength(2)
-    })
-    test('Should update quantity of product with same id', () => {
-      const sut = new CompraEntity({ ...mockCompraProps({}), itens: [] })
-      sut
-        .addItem(1, 2, 3)
-        .addItem(1, 2, 3)
-        .addItem(2, 2, 2)
-
-      expect(sut.itens).toHaveLength(2)
-      expect(sut.itens[0].quantidade).toBe(4)
     })
     test('Should throw error if SituacaoCompra is not equal ORCAMENTO', () => {
       const sut = new CompraEntity({ ...mockCompraProps({ situacao: SituacaoCompra.CANCELADA }) })
