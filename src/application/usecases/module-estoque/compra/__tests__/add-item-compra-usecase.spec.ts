@@ -3,26 +3,30 @@ import { type GetCompraRepository } from '@/application/protocols/compra/get-com
 import { type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
 import { throwError } from '@/domain/errors/mock-shared'
 import { NotFoundError } from '@/domain/errors/not-found-error'
-import { mockCompraItem, mockCompraItemProps, mockCompraProps } from '@/domain/mocks'
+import { mockCompraItem, mockCompraItemProps, mockCompraProps, mockValidateCompraItemHandler } from '@/domain/mocks'
 import { faker } from '@faker-js/faker'
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
 import { AddItemCompraUsecase } from '@/application/usecases/module-estoque/compra/add-item-compra-usecase'
+import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
 
 type SutType = {
   sut: AddItemCompraUsecase
   getCompraRepositoryStub: GetCompraRepository
   updateCompraRepositoryStub: UpdateCompraRepository
+  validateCompraItemHandlerStub: ValidateCompraItem
 }
 const makeSut = (): SutType => {
   const getCompraRepositoryStub = mockGetCompraRespository()
   const updateCompraRepositoryStub = mockUpdateCompraRepository()
-  const sut = new AddItemCompraUsecase(getCompraRepositoryStub, updateCompraRepositoryStub)
+  const validateCompraItemHandlerStub = mockValidateCompraItemHandler()
+  const sut = new AddItemCompraUsecase(getCompraRepositoryStub, validateCompraItemHandlerStub, updateCompraRepositoryStub)
 
   return {
     sut,
     getCompraRepositoryStub,
-    updateCompraRepositoryStub
+    updateCompraRepositoryStub,
+    validateCompraItemHandlerStub
   }
 }
 
@@ -55,7 +59,14 @@ describe('AddItemCompraUsecase', () => {
     const promise = sut.execute(params)
     await expect(promise).rejects.toThrow()
   })
-  test('Should call finalizar on CompraEntity', async () => {
+  test('Should call ValidateCompraItemHandler.handle with correct values', async () => {
+    const { sut, validateCompraItemHandlerStub } = makeSut()
+    const handleSpy = jest.spyOn(validateCompraItemHandlerStub, 'handle')
+
+    await sut.execute(params)
+    expect(handleSpy).toHaveBeenCalledWith(params.itens)
+  })
+  test('Should call addItem on CompraEntity', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
     const itens = [
       mockCompraItem(),
