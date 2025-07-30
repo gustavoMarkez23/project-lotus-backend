@@ -3,7 +3,7 @@ import { type GetManyProdutoRepository } from '@/application/protocols/produto'
 import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
 import { ValidadeCompraItemHandler } from '@/application/handlers/validade-compra-item.handler'
 import { type CompraItemProps } from '@/domain/entities/module-estoque/compra-item.entity'
-import { mockCompraItemProps, mockProdutoEntity } from '@/domain/mocks'
+import { mockCompraItemProps } from '@/domain/mocks'
 import { throwError } from '@/domain/errors/mock-shared'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 
@@ -40,17 +40,17 @@ describe('ValidadeCompraItemHandler', () => {
     expect(findManyByIdSpy).toHaveBeenCalledTimes(1)
     expect(findManyByIdSpy).toHaveBeenCalledWith(param.map(o => o.idProduto))
   })
+  test('Should throw NotFoundException if GetManyProdutoRepository does not find all of products', async () => {
+    const { sut, getManyProdutoRepositoryStub } = makeSut()
+    jest.spyOn(getManyProdutoRepositoryStub, 'findManyById').mockResolvedValue([])
+    const promise = sut.handle(param)
+    await expect(promise).rejects.toThrow(new NotFoundError(`Produtos not found using IDs ${param.map(o => o.idProduto).join(', ')}`))
+  })
   test('Should throw if GetManyProdutoRepository throws', async () => {
     const { sut, getManyProdutoRepositoryStub } = makeSut()
     jest.spyOn(getManyProdutoRepositoryStub, 'findManyById').mockImplementationOnce(throwError)
     const promise = sut.handle(param)
 
     await expect(promise).rejects.toThrow()
-  })
-  test('Should throw NotFoundException if GetManyProdutoRepository does not find all of products', async () => {
-    const { sut, getManyProdutoRepositoryStub } = makeSut()
-    jest.spyOn(getManyProdutoRepositoryStub, 'findManyById').mockReturnValueOnce(Promise.resolve([mockProdutoEntity()]))
-    const promise = sut.handle(param)
-    await expect(promise).rejects.toThrow(new NotFoundError(`Produtos not found using IDs ${param.map(o => o.idProduto).join(', ')}`))
   })
 })
