@@ -68,18 +68,20 @@ describe('AddItemCompraUsecase', () => {
   })
   test('Should call addItem on CompraEntity', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
-    const itens = [
+    const inputItens = [
       mockCompraItem(),
       mockCompraItem(),
       mockCompraItem()
     ]
-    params.itens = itens
-    const compraMock = new CompraEntity(mockCompraProps({ id: params.idCompra, itens }))
+    const entityItens = []
+
+    params.itens = inputItens
+    const compraMock = new CompraEntity(mockCompraProps({ id: params.idCompra, itens: entityItens }))
     const addItemSpy = jest.spyOn(compraMock, 'addItem')
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
     await sut.execute(params)
 
-    expect(addItemSpy).toHaveBeenCalledTimes(params.itens.length)
+    expect(addItemSpy).toHaveBeenCalledTimes(inputItens.length)
   })
   test('Should call UpdateCompraRepository with correct value', async () => {
     const { sut, getCompraRepositoryStub, updateCompraRepositoryStub } = makeSut()

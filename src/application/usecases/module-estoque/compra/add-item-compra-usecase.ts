@@ -17,7 +17,6 @@ export class AddItemCompraUsecase extends BaseCompraUpdateUsecase implements Add
   async execute (input: InputAddItemCompraDto): Promise<OutputCompra> {
     const { idCompra, itens } = input
     const compra = await this.getEntity(idCompra)
-
     await this.validadeCompraItemHandler.handle(itens)
     for (const item of itens) { compra.addItem(item.idProduto, item.quantidade, item.valorUnitario) }
 
