@@ -305,7 +305,7 @@ describe('CompraController', () => {
 
       const response = await request(app.getHttpServer())
         .post(`${endpoint}/${compraId}/itens`)
-        .send([])
+        .send({ itens: [] })
         .expect(404)
 
       expect(response.body.message).toBe(`Compra not found using ID ${compraId}`)
@@ -330,7 +330,7 @@ describe('CompraController', () => {
     test('Should return 400 when id is not a number', async () => {
       const response = await request(app.getHttpServer())
         .post(`${endpoint}/abc/itens`)
-        .send([])
+        .send({ itens: [] })
         .expect(400)
 
       expect(response.body.message).toContain('Validation failed')
@@ -341,7 +341,7 @@ describe('CompraController', () => {
 
       const response = await request(app.getHttpServer())
         .post(`${endpoint}/${compraId}/itens`)
-        .send([])
+        .send({ itens: [] })
         .expect(500)
 
       expect(response.body.message).toBe('Internal server error')

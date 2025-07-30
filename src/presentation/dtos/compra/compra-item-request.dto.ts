@@ -23,6 +23,7 @@ export class CreateCompraItemRequestDto implements InputCompraItemDto {
 }
 
 export class CreateCompraItemsRequestDto {
+  @IsNotEmpty()
   @ApiProperty({ type: [CreateCompraItemRequestDto] })
   @ValidateNested({ each: true })
   @Type(() => CreateCompraItemRequestDto)
