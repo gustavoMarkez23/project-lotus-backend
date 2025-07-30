@@ -7,18 +7,18 @@ import { type UpdateCompraRepository } from '@/application/protocols/compra/upda
 import { type GetByProdutoAndLocalEstoqueRepository } from '@/application/protocols/estoque/get-by-produto-and-localestoque-repository'
 import { type SaveEstoqueRepository } from '@/application/protocols/estoque/save-estoque-repository'
 import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
-import { BaseCompraUsecase } from '@/application/usecases/module-estoque/compra/base-compra-usecase'
+import { BaseCompraUpdateUsecase } from '@/application/usecases/module-estoque/compra/base-compra-usecase'
 
-export class FinishCompraUsecase extends BaseCompraUsecase implements FinishCompra {
+export class FinishCompraUsecase extends BaseCompraUpdateUsecase implements FinishCompra {
   constructor (
     private readonly unitOfWork: UnitOfWork,
     getCompraRepository: GetCompraRepository,
     private readonly getByProdutoAndLocalEstoqueRepository: GetByProdutoAndLocalEstoqueRepository,
     private readonly saveEstoqueRepository: SaveEstoqueRepository,
     private readonly createLancamentoEstoqueHandler: CreateLancamentoEstoque,
-    private readonly updateCompraRepository: UpdateCompraRepository
+    updateCompraRepository: UpdateCompraRepository
   ) {
-    super(getCompraRepository)
+    super(getCompraRepository, updateCompraRepository)
   }
 
   async execute (input: InputFinishCompraDto): Promise<OutputCompra> {
@@ -44,8 +44,7 @@ export class FinishCompraUsecase extends BaseCompraUsecase implements FinishComp
 
       for (const event of allDomainEvents) { await this.createLancamentoEstoqueHandler.handle(event) }
 
-      await this.updateCompraRepository.update(compra, input.idCompra)
-
+      await this.updateCompra(compra, input.idCompra)
       return CompraOutputMapper(compra)
     })
   }
