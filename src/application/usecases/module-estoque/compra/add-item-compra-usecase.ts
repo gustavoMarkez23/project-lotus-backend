@@ -2,8 +2,9 @@ import { type AddItemCompra } from '@/domain/protocols/module-estoque/compra'
 import { BaseCompraUpdateUsecase } from '@/application/usecases/module-estoque/compra/base-compra-usecase'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
-import { CompraOutputMapper, type InputAddItemCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
+import { CompraOutputMapper, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
 import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
+import { type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-item-dtos'
 
 export class AddItemCompraUsecase extends BaseCompraUpdateUsecase implements AddItemCompra {
   constructor (

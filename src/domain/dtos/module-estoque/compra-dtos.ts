@@ -25,19 +25,9 @@ export type InputUpdateCompraDto = {
   itens?: CompraItemProps[]
 }
 
-export type InputAddItemCompraDto = {
-  idCompra: number
-  itens: CompraItemProps[]
-}
-
 export type InputCancelCompraDto = {
   idCompra: number
   motivoCancelamento?: string
-}
-
-export type InputRemoveItemCompraDto = {
-  idCompra: number
-  idItem: number
 }
 
 export type InputFinishCompraDto = {

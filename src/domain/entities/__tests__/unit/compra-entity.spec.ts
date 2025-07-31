@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
-import { CompraItemEntity } from '../../module-estoque/compra-item.entity'
+import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 
 jest.mock('@/domain/validators/compra-validator')
@@ -64,13 +64,13 @@ describe('CompraEntity', () => {
       const mockId = faker.number.int()
 
       expect(() => sut.updateItem(mockId, 1, 1)).toThrow(NotFoundError)
-      expect(() => sut.updateItem(mockId, 1, 1)).toThrow(`Item with idProduto ${mockId} not found`)
+      expect(() => sut.updateItem(mockId, 1, 1)).toThrow(`Item with ID ${mockId} not found`)
     })
 
     test('Should update item', () => {
-      const item = mockCompraItem()
+      const item = new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() }))
       const sut = new CompraEntity({ ...mockCompraProps({}), itens: [item] })
-      sut.updateItem(item.idProduto, 5, 20)
+      sut.updateItem(Number(item.id), 5, 20)
       const updatedItens = sut.itens
       expect(updatedItens[0].quantidade).toBe(5)
       expect(updatedItens[0].valorUnitario).toBe(20)

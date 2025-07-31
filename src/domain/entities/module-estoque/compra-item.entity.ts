@@ -3,7 +3,7 @@ import { Entity } from '@/domain/entities/module-common/entity'
 import { EntityValidationError } from '@/domain/errors/validation-error'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 
-export interface CompraItemProps {
+export type CompraItemProps = {
   id?: number | null
   idProduto: number
   quantidade: number

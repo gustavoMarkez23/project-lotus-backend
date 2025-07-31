@@ -1,6 +1,5 @@
 import { mockGetCompraRespository, mockUpdateCompraRepository } from '@/application/mocks'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
-import { type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
 import { throwError } from '@/domain/errors/mock-shared'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { mockCompraItem, mockCompraItemProps, mockCompraProps, mockValidateCompraItemHandler } from '@/domain/mocks'
@@ -9,6 +8,7 @@ import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
 import { AddItemCompraUsecase } from '@/application/usecases/module-estoque/compra/add-item-compra-usecase'
 import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
+import { type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-item-dtos'
 
 type SutType = {
   sut: AddItemCompraUsecase
