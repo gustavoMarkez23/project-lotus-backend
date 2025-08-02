@@ -51,9 +51,13 @@ describe('CompraEntity', () => {
 
   describe('removeItem()', () => {
     test('Should remove item correctly', () => {
-      const itens = [mockCompraItem(), mockCompraItem(), mockCompraItem()]
+      const itens = [
+        new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() })),
+        new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() })),
+        new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() }))
+      ]
       const sut = new CompraEntity({ ...mockCompraProps({}), itens })
-      sut.removeItem(itens[0].idProduto)
+      sut.removeItem(itens[0].id)
       expect(sut.itens).toHaveLength(2)
     })
   })

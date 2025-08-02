@@ -62,9 +62,9 @@ export class CompraEntity extends Entity<CompraProps> {
     return this
   }
 
-  removeItem (idProduto): this {
+  removeItem (idItem): this {
     this.#ensureIsOrcamento()
-    this.props.itens = this.itens.filter(item => item.idProduto !== idProduto)
+    this.props.itens = this.itens.filter(item => item.id !== idItem)
     return this
   }
 
