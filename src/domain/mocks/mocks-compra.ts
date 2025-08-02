@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker'
 import { CompraEntity, type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
-import { mockCompraItem, mockCompraItemProps, mockOutputCompraItem } from '@/domain/mocks'
+import { mockCompraItemEntity, mockCompraItemProps, mockOutputCompraItem } from '@/domain/mocks'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 import { type InputUpdateCompraDto, type InputCancelCompraDto, type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
@@ -25,7 +25,7 @@ export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   deletedAt: props.deletedAt ?? null,
   active: props.active ?? true,
 
-  itens: props.itens ?? [mockCompraItem(), mockCompraItem()]
+  itens: props.itens ?? [mockCompraItemEntity(), mockCompraItemEntity()]
 })
 
 export const mockCompraEntity = (): CompraEntity => new CompraEntity(mockCompraProps({}))

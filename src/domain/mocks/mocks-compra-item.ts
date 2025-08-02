@@ -3,7 +3,7 @@ import { CompraItemEntity, type CompraItemProps } from '@/domain/entities/module
 import { type OutputCompraItem } from '@/domain/dtos/module-estoque/compra-item-dtos'
 import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
 
-export const mockCompraItem = (): CompraItemEntity => new CompraItemEntity(mockCompraItemProps({}))
+export const mockCompraItemEntity = (): CompraItemEntity => new CompraItemEntity(mockCompraItemProps({}))
 export const mockCompraItemProps = (props: Partial<CompraItemProps>): CompraItemProps => ({
   id: props.id ?? null,
   idProduto: props.idProduto ?? faker.number.int(),

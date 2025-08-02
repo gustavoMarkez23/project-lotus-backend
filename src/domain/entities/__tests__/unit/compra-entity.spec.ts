@@ -1,4 +1,4 @@
-import { mockCompraItem, mockCompraItemProps, mockCompraProps } from '@/domain/mocks'
+import { mockCompraItemEntity, mockCompraItemProps, mockCompraProps } from '@/domain/mocks'
 import { CompraEntity, type CompraProps } from '@/domain/entities/module-estoque/compra.entity'
 import { faker } from '@faker-js/faker'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
@@ -229,7 +229,7 @@ describe('CompraEntity', () => {
   })
 
   test('Getter of itens field', () => {
-    const props = { ...mockCompraProps({}), itens: [mockCompraItem(), mockCompraItem()] }
+    const props = { ...mockCompraProps({}), itens: [mockCompraItemEntity(), mockCompraItemEntity()] }
     const sut = new CompraEntity(props)
     expect(sut.itens).toBeDefined()
     expect(sut.itens).toEqual(props.itens)

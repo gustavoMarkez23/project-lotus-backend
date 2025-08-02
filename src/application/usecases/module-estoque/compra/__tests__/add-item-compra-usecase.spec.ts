@@ -2,7 +2,7 @@ import { mockGetCompraRespository, mockUpdateCompraRepository } from '@/applicat
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { throwError } from '@/domain/errors/mock-shared'
 import { NotFoundError } from '@/domain/errors/not-found-error'
-import { mockCompraItem, mockCompraItemProps, mockCompraProps, mockValidateCompraItemHandler } from '@/domain/mocks'
+import { mockCompraItemEntity, mockCompraItemProps, mockCompraProps, mockValidateCompraItemHandler } from '@/domain/mocks'
 import { faker } from '@faker-js/faker'
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
@@ -69,9 +69,9 @@ describe('AddItemCompraUsecase', () => {
   test('Should call addItem on CompraEntity', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
     const inputItens = [
-      mockCompraItem(),
-      mockCompraItem(),
-      mockCompraItem()
+      mockCompraItemEntity(),
+      mockCompraItemEntity(),
+      mockCompraItemEntity()
     ]
     const entityItens = []
 
@@ -100,9 +100,9 @@ describe('AddItemCompraUsecase', () => {
   test('Should return compra with new quantity of itens', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
     const itens = [
-      mockCompraItem(),
-      mockCompraItem(),
-      mockCompraItem()
+      mockCompraItemEntity(),
+      mockCompraItemEntity(),
+      mockCompraItemEntity()
     ]
     const expectedQuantityItems = itens.length + params.itens.length
     const compraMock = new CompraEntity(mockCompraProps({ id: params.idCompra, itens }))
