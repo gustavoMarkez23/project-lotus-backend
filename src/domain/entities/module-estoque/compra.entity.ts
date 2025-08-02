@@ -69,6 +69,7 @@ export class CompraEntity extends Entity<CompraProps> {
   }
 
   updateItem (idItem: number, quantidade: number, valorUnitario: number): this {
+    this.#ensureIsOrcamento()
     const item = this.itens.find(item => item.id === idItem)
     if (!item) throw new NotFoundError(`Item with ID ${idItem} not found`)
 
