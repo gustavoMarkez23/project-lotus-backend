@@ -29,3 +29,17 @@ export class CreateCompraItemsRequestDto {
   @Type(() => CreateCompraItemRequestDto)
     itens!: CreateCompraItemRequestDto[]
 }
+
+export class UpdateCompraItemRequestDto {
+  @ApiProperty({ example: 5, description: 'Quantidade do item comprado', minimum: 1 })
+  @IsNumber()
+  @Min(1)
+  @IsNotEmpty()
+    quantidade!: number
+
+  @ApiProperty({ example: 19.99, description: 'Valor unitário do produto', minimum: 0 })
+  @IsNumber()
+  @Min(0)
+  @IsNotEmpty()
+    valorUnitario!: number
+}

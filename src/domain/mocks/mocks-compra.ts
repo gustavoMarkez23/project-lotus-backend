@@ -4,8 +4,8 @@ import { mockCompraItemEntity, mockCompraItemProps, mockOutputCompraItem } from 
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
 import { type InputUpdateCompraDto, type InputCancelCompraDto, type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
-import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra, type UpdateCompra } from '@/domain/protocols/module-estoque/compra'
-import { type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-item-dtos'
+import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra, type UpdateCompra, type UpdateItemCompra, type RemoveItemCompra } from '@/domain/protocols/module-estoque/compra'
+import { type InputRemoveItemCompraDto, type InputUpdateItemCompraDto, type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-item-dtos'
 
 export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
   id: props.id ?? null,
@@ -123,4 +123,22 @@ export const mockAddItemCompraUsecase = (): AddItemCompra => {
     }
   }
   return new AddItemCompraUsecaseStub()
+}
+
+export const mockUpdateItemCompraUsecase = (): UpdateItemCompra => {
+  class UpdateItemCompraUsecaseStub implements UpdateItemCompra {
+    async execute (input: InputUpdateItemCompraDto): Promise<OutputCompra> {
+      return await Promise.resolve(mockOutputCompra())
+    }
+  }
+  return new UpdateItemCompraUsecaseStub()
+}
+
+export const mockRemoveItemCompraUsecase = (): RemoveItemCompra => {
+  class RemoveItemCompraUsecaseStub implements RemoveItemCompra {
+    async execute (input: InputRemoveItemCompraDto): Promise<OutputCompra> {
+      return await Promise.resolve(mockOutputCompra())
+    }
+  }
+  return new RemoveItemCompraUsecaseStub()
 }

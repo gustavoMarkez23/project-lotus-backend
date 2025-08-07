@@ -1,16 +1,17 @@
 import { faker } from '@faker-js/faker'
 import * as request from 'supertest'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra } from '@/domain/protocols/module-estoque/compra'
+import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra, type UpdateItemCompra, type RemoveItemCompra } from '@/domain/protocols/module-estoque/compra'
 import { type INestApplication } from '@nestjs/common'
 import { CompraController } from '@/presentation/controllers/compra.controller'
 import { applyGlobalConfig } from '@/global-config'
-import { mockAddItemCompraUsecase, mockCancelCompraUsecase, mockCompraProps, mockCreateCompraUsecase, mockGetCompraUsecase, mockOutputCompra, mockUpdateCompraUsecase } from '@/domain/mocks'
+import { mockAddItemCompraUsecase, mockCancelCompraUsecase, mockCompraProps, mockCreateCompraUsecase, mockGetCompraUsecase, mockOutputCompra, mockRemoveItemCompraUsecase, mockUpdateCompraUsecase, mockUpdateItemCompraUsecase } from '@/domain/mocks'
 import { type CancelCompraRequestDto, type CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { type UpdateCompra } from '@/domain/protocols/module-estoque/compra/update-compra'
+import { type UpdateCompraItemRequestDto } from '@/presentation/dtos/compra/compra-item-request.dto'
 
 const mockRequestCreateDto = (): CreateCompraRequestDto => {
   const props = mockCompraProps({})
@@ -38,6 +39,7 @@ const mockRequestCreateDto = (): CreateCompraRequestDto => {
 describe('CompraController', () => {
   const endpoint = '/compras'
   let compraId: number
+  let itemId: number
   let params: CancelCompraRequestDto
   let app: INestApplication
   let createCompraUsecaseStub: CreateCompra
@@ -45,7 +47,10 @@ describe('CompraController', () => {
   let cancelCompraUsecaseStub: CancelCompra
   let updateCompraUsecaseStub: UpdateCompra
   let addItemCompraUsecaseStub: AddItemCompra
+  let updateItemCompraUsecaseStub: UpdateItemCompra
+  let removeItemCompraUsecaseStub: RemoveItemCompra
   let mockCreateRequest: CreateCompraRequestDto
+  let mockUpdateItemParam: UpdateCompraItemRequestDto
 
   beforeAll(async () => {
     createCompraUsecaseStub = mockCreateCompraUsecase()
@@ -53,6 +58,8 @@ describe('CompraController', () => {
     cancelCompraUsecaseStub = mockCancelCompraUsecase()
     updateCompraUsecaseStub = mockUpdateCompraUsecase()
     addItemCompraUsecaseStub = mockAddItemCompraUsecase()
+    updateItemCompraUsecaseStub = mockUpdateItemCompraUsecase()
+    removeItemCompraUsecaseStub = mockRemoveItemCompraUsecase()
     const module: TestingModule = await Test.createTestingModule({
       controllers: [CompraController],
       providers: [
@@ -75,6 +82,14 @@ describe('CompraController', () => {
         {
           provide: 'AddItemCompraUsecase',
           useValue: addItemCompraUsecaseStub
+        },
+        {
+          provide: 'UpdateItemCompraUsecase',
+          useValue: updateItemCompraUsecaseStub
+        },
+        {
+          provide: 'RemoveItemCompraUsecase',
+          useValue: removeItemCompraUsecaseStub
         }
       ]
     }).compile()
@@ -86,10 +101,15 @@ describe('CompraController', () => {
   })
   beforeEach(() => {
     compraId = faker.number.int()
+    itemId = faker.number.int()
     params = {
       motivoCancelamento: faker.word.words()
     }
     mockCreateRequest = mockRequestCreateDto()
+    mockUpdateItemParam = {
+      quantidade: faker.number.float({ min: 1, max: 100, fractionDigits: 2 }),
+      valorUnitario: faker.number.float({ min: 1, max: 1000, fractionDigits: 2 })
+    }
   })
   describe('/POST compras', () => {
     test('Should return 422 when invalid data is provided', async () => {
@@ -335,7 +355,6 @@ describe('CompraController', () => {
 
       expect(response.body.message).toContain('Validation failed')
     })
-
     test('Should return 500 if an unexpected error occurs', async () => {
       jest.spyOn(addItemCompraUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
 
@@ -346,7 +365,6 @@ describe('CompraController', () => {
 
       expect(response.body.message).toBe('Internal server error')
     })
-
     test('Should add item(s) to compra successfully', async () => {
       const mockCompra = mockOutputCompra()
       const mockItens = mockCompra.itens.map(item => ({
@@ -364,6 +382,96 @@ describe('CompraController', () => {
 
       expect(response.body.data.id).toBe(mockCompra.id)
       expect(response.body.data.itens).toHaveLength(mockCompra.itens.length)
+    })
+  })
+  describe('/PUT compras/:id/itens/:iditem', () => {
+    test('Should return 404 if compra does not exist', async () => {
+      jest.spyOn(updateItemCompraUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Compra not found using ID ${compraId}`))
+
+      const response = await request(app.getHttpServer())
+        .put(`${endpoint}/${compraId}/itens/${itemId}`)
+        .send(mockUpdateItemParam)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Compra not found using ID ${compraId}`)
+    })
+    test('Should return 422 when invalid item data is provided', async () => {
+      const invalidItem = { quantidade: 0, valorUnitario: -10 }
+
+      const response = await request(app.getHttpServer())
+        .put(`${endpoint}/${compraId}/itens/${itemId}`)
+        .send(invalidItem)
+        .expect(422)
+
+      expect(response.body.message).toEqual(
+        [
+          'quantidade must not be less than 1',
+          'valorUnitario must not be less than 0'
+        ]
+      )
+    })
+    test('Should return 400 when id is not a number', async () => {
+      const response = await request(app.getHttpServer())
+        .put(`${endpoint}/abc/itens/def`)
+        .send(mockUpdateItemParam)
+        .expect(400)
+
+      expect(response.body.message).toContain('Validation failed')
+    })
+    test('Should return 500 if an unexpected error occurs', async () => {
+      jest.spyOn(updateItemCompraUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .put(`${endpoint}/${compraId}/itens/${itemId}`)
+        .send(mockUpdateItemParam)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
+    })
+    test('Should add item(s) to compra successfully', async () => {
+      const mockCompra = mockOutputCompra()
+      const mockItens = mockCompra.itens.map(item => ({
+        quantidade: item.quantidade,
+        valorUnitario: item.valorUnitario
+      }))[0]
+
+      jest.spyOn(updateItemCompraUsecaseStub, 'execute').mockResolvedValueOnce(mockCompra)
+
+      const response = await request(app.getHttpServer())
+        .put(`${endpoint}/${compraId}/itens/${itemId}`)
+        .send(mockItens)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(mockCompra.id)
+      expect(response.body.data.itens[0].quantidade).toBe(mockCompra.itens[0].quantidade)
+      expect(response.body.data.itens[0].valorUnitario).toBe(mockCompra.itens[0].valorUnitario)
+    })
+  })
+  describe('/DELETE compras/:id/itens/:iditem', () => {
+    test('Should return 404 if compra does not exist', async () => {
+      jest.spyOn(removeItemCompraUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Compra not found using ID ${compraId}`))
+
+      const response = await request(app.getHttpServer())
+        .delete(`${endpoint}/${compraId}/itens/${itemId}`)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Compra not found using ID ${compraId}`)
+    })
+    test('Should return 400 when id is not a number', async () => {
+      const response = await request(app.getHttpServer())
+        .delete(`${endpoint}/abc/itens/def`)
+        .expect(400)
+
+      expect(response.body.message).toContain('Validation failed')
+    })
+    test('Should return 500 if an unexpected error occurs', async () => {
+      jest.spyOn(removeItemCompraUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .delete(`${endpoint}/${compraId}/itens/${itemId}`)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
     })
   })
 })
