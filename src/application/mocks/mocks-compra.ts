@@ -1,9 +1,11 @@
+import { faker } from '@faker-js/faker'
 import { mockCompraProps } from '@/domain/mocks'
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
-import { faker } from '@faker-js/faker'
+import { type AddNewItemsCompraRepository } from '@/application/protocols/compra/add-new-items-compra-repository'
+import { type CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 
 export const mockCreateCompraRepository = (): CreateCompraRepository => {
   class CreateCompraRepositoryStub implements CreateCompraRepository {
@@ -26,4 +28,10 @@ export const mockUpdateCompraRepository = (): UpdateCompraRepository => {
     async update (data: CompraEntity, id: number): Promise<void> {}
   }
   return new UpdateCompraRepositoryStub()
+}
+export const mockAddNewItemsCompraRepository = (): AddNewItemsCompraRepository => {
+  class AddNewItemsCompraRepositoryStub implements AddNewItemsCompraRepository {
+    async addItems (compra: CompraEntity, items: CompraItemEntity[], id: number): Promise<void> {}
+  }
+  return new AddNewItemsCompraRepositoryStub()
 }

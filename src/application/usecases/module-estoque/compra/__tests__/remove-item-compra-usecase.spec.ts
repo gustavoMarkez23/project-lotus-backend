@@ -86,6 +86,6 @@ describe('RemoveItemCompraUsecase', () => {
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
     const entity = await sut.execute(params)
     expect(entity.id).toBe(params.idCompra)
-    expect(entity.itens.length).toBe(2)
+    expect(entity.itens.length).toBe(3)
   })
 })

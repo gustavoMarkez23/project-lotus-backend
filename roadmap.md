@@ -54,8 +54,8 @@
 - [ ] Implementar funcionalidade `finalizar`
 - [ ] Implementar funcionalidade `pesquisar`
 - [x] Implementar funcionalidade `inserir itens`
-- [ ] Implementar funcionalidade `atualizar item`
-- [ ] Implementar funcionalidade `remove item`
+- [x] Implementar funcionalidade `atualizar item`
+- [x] Implementar funcionalidade `remove item`
 
 
 ## Local estoque - Versão 0.1.0

@@ -58,7 +58,10 @@ describe('CompraEntity', () => {
       ]
       const sut = new CompraEntity({ ...mockCompraProps({}), itens })
       sut.removeItem(itens[0].id)
-      expect(sut.itens).toHaveLength(2)
+      expect(sut.itens).toHaveLength(3)
+      expect(sut.itens[0].deletedAt).not.toBeNull()
+      expect(sut.itens[1].deletedAt).toBeNull()
+      expect(sut.itens[2].deletedAt).toBeNull()
     })
   })
 

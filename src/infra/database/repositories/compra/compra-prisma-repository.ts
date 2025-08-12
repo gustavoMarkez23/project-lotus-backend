@@ -4,8 +4,10 @@ import { CompraModelMapper } from '@/infra/database/repositories/compra/compra-m
 import { PrismaBaseRepository } from '@/infra/database/repositories/common/prisma-base-repositoy'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
+import { type AddNewItemsCompraRepository } from '@/application/protocols/compra/add-new-items-compra-repository'
+import { type CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 
-export class CompraPrismaRepository extends PrismaBaseRepository implements CreateCompraRepository, UpdateCompraRepository, GetCompraRepository {
+export class CompraPrismaRepository extends PrismaBaseRepository implements CreateCompraRepository, UpdateCompraRepository, GetCompraRepository, AddNewItemsCompraRepository {
   async create (data: CompraEntity): Promise<CompraEntity> {
     const created = await this.context.compra.create({
       data: {
@@ -53,8 +55,31 @@ export class CompraPrismaRepository extends PrismaBaseRepository implements Crea
         updatedAt: data.updatedAt,
         deletedAt: data.deletedAt,
         itens: {
-          deleteMany: {},
-          create: data.itens.map(item => ({
+          updateMany: data.itens.map(item => ({
+            data: {
+              idProduto: item.idProduto,
+              quantidade: item.quantidade,
+              valorUnitario: item.valorUnitario,
+              createdAt: item.createdAt,
+              updatedAt: item.updatedAt,
+              deletedAt: item.deletedAt
+            },
+            where: {
+              id: Number(item.id)
+            }
+          }))
+        }
+      }
+    })
+  }
+
+  async addItems (compra: CompraEntity, items: CompraItemEntity[], id: number): Promise<void> {
+    await this.context.compra.update({
+      where: { id },
+      data: {
+        updatedAt: compra.updatedAt,
+        itens: {
+          create: items.map(item => ({
             idProduto: item.idProduto,
             quantidade: item.quantidade,
             valorUnitario: item.valorUnitario,
@@ -69,7 +94,13 @@ export class CompraPrismaRepository extends PrismaBaseRepository implements Crea
   async findById (id: number): Promise<CompraEntity | null> {
     const compraModel = await this.context.compra.findUnique({
       where: { id },
-      include: { itens: true }
+      include: {
+        itens: {
+          where: {
+            deletedAt: null
+          }
+        }
+      }
     })
     if (compraModel) return CompraModelMapper(compraModel)
     return null

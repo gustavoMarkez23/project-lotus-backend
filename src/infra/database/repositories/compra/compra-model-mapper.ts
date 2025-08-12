@@ -23,6 +23,9 @@ type ModelCompra = {
     idProduto: number
     quantidade: Decimal
     valorUnitario: Decimal
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
   }>
 }
 export const CompraModelMapper = (model: ModelCompra): CompraEntity => {
@@ -31,7 +34,9 @@ export const CompraModelMapper = (model: ModelCompra): CompraEntity => {
       id: item.id,
       idProduto: item.idProduto,
       quantidade: Number(item.quantidade),
-      valorUnitario: Number(item.valorUnitario)
+      valorUnitario: Number(item.valorUnitario),
+      updatedAt: item.updatedAt,
+      createdAt: item.createdAt
     })
   )
   return new CompraEntity({

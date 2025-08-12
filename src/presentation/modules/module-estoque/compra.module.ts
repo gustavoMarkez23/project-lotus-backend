@@ -1,5 +1,6 @@
 import { ValidadeCompraItemHandler } from '@/application/handlers/validade-compra-item.handler'
 import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
+import { type AddNewItemsCompraRepository } from '@/application/protocols/compra/add-new-items-compra-repository'
 import { type CreateCompraRepository } from '@/application/protocols/compra/create-compra-repository'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
@@ -9,7 +10,9 @@ import { AddItemCompraUsecase } from '@/application/usecases/module-estoque/comp
 import { CancelCompraUsecase } from '@/application/usecases/module-estoque/compra/cancel-compra-usecase'
 import { CreateCompraUsecase } from '@/application/usecases/module-estoque/compra/create-compra-usecase'
 import { GetCompraUsecase } from '@/application/usecases/module-estoque/compra/get-compra-usecase'
+import { RemoveItemCompraUsecase } from '@/application/usecases/module-estoque/compra/remove-item-compra-usecase'
 import { UpdateCompraUsecase } from '@/application/usecases/module-estoque/compra/update-compra-usecase'
+import { UpdateItemCompraUsecase } from '@/application/usecases/module-estoque/compra/update-item-compra-usecase'
 import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
 import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
@@ -48,6 +51,11 @@ import { Module } from '@nestjs/common'
     },
     {
       provide: 'UpdateCompraRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
+    },
+    {
+      provide: 'CreateCompraRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
@@ -96,9 +104,21 @@ import { Module } from '@nestjs/common'
       useFactory: (
         getCompraRepository: GetCompraRepository,
         validadeCompraItemHandler: ValidateCompraItem,
-        updateCompraRepository: UpdateCompraRepository
-      ) => new AddItemCompraUsecase(getCompraRepository, validadeCompraItemHandler, updateCompraRepository),
+        addNewItemsCompraRepository: AddNewItemsCompraRepository
+      ) => new AddItemCompraUsecase(getCompraRepository, validadeCompraItemHandler, addNewItemsCompraRepository),
       inject: ['GetCompraRepository', 'ValidateCompraItem', 'CreateCompraRepository']
+    },
+    {
+      provide: 'UpdateItemCompraUsecase',
+      useFactory: (getCompraRepository: GetCompraRepository, updateCompraRepository: UpdateCompraRepository) =>
+        new UpdateItemCompraUsecase(getCompraRepository, updateCompraRepository),
+      inject: ['GetCompraRepository', 'UpdateCompraRepository']
+    },
+    {
+      provide: 'RemoveItemCompraUsecase',
+      useFactory: (getCompraRepository: GetCompraRepository, updateCompraRepository: UpdateCompraRepository) =>
+        new RemoveItemCompraUsecase(getCompraRepository, updateCompraRepository),
+      inject: ['GetCompraRepository', 'UpdateCompraRepository']
     }
   ]
 })

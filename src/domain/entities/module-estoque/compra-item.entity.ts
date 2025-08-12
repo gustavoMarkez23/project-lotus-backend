@@ -21,10 +21,17 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
     CompraItemEntity.validate(props)
   }
 
-  update (quantidade: number, valorUnitario: number): void {
+  update (quantidade: number, valorUnitario: number): this {
     this.quantidade = quantidade
     this.valorUnitario = valorUnitario
-    this.props.updatedAt = new Date()
+    this.setUpdateAt()
+    return this
+  }
+
+  delete (): this {
+    this.setUpdateAt()
+    this.deletedAt = new Date()
+    return this
   }
 
   get id (): number | null {
@@ -65,12 +72,16 @@ export class CompraItemEntity extends Entity<CompraItemProps> {
     return this.props.updatedAt!
   }
 
-  // private set deletedAt (value: Date | null) {
-  //   this.props.deletedAt = value
-  // }
+  private set deletedAt (value: Date | null) {
+    this.props.deletedAt = value
+  }
 
   get deletedAt (): Date | null {
     return this.props.deletedAt ?? null
+  }
+
+  private setUpdateAt (): void {
+    this.props.updatedAt = new Date()
   }
 
   static validate (props: CompraItemProps): void {

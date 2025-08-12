@@ -1,31 +1,32 @@
-import { mockGetCompraRespository, mockUpdateCompraRepository } from '@/application/mocks'
-import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
+import { faker } from '@faker-js/faker'
 import { throwError } from '@/domain/errors/mock-shared'
 import { NotFoundError } from '@/domain/errors/not-found-error'
+import { mockAddNewItemsCompraRepository, mockGetCompraRespository } from '@/application/mocks'
+import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { mockCompraItemEntity, mockCompraItemProps, mockCompraProps, mockValidateCompraItemHandler } from '@/domain/mocks'
-import { faker } from '@faker-js/faker'
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
-import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
 import { AddItemCompraUsecase } from '@/application/usecases/module-estoque/compra/add-item-compra-usecase'
 import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
 import { type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-item-dtos'
+import { type AddNewItemsCompraRepository } from '@/application/protocols/compra/add-new-items-compra-repository'
+import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 
 type SutType = {
   sut: AddItemCompraUsecase
   getCompraRepositoryStub: GetCompraRepository
-  updateCompraRepositoryStub: UpdateCompraRepository
+  addNewItemsCompraRepositoryStub: AddNewItemsCompraRepository
   validateCompraItemHandlerStub: ValidateCompraItem
 }
 const makeSut = (): SutType => {
   const getCompraRepositoryStub = mockGetCompraRespository()
-  const updateCompraRepositoryStub = mockUpdateCompraRepository()
+  const addNewItemsCompraRepositoryStub = mockAddNewItemsCompraRepository()
   const validateCompraItemHandlerStub = mockValidateCompraItemHandler()
-  const sut = new AddItemCompraUsecase(getCompraRepositoryStub, validateCompraItemHandlerStub, updateCompraRepositoryStub)
+  const sut = new AddItemCompraUsecase(getCompraRepositoryStub, validateCompraItemHandlerStub, addNewItemsCompraRepositoryStub)
 
   return {
     sut,
     getCompraRepositoryStub,
-    updateCompraRepositoryStub,
+    addNewItemsCompraRepositoryStub,
     validateCompraItemHandlerStub
   }
 }
@@ -83,32 +84,44 @@ describe('AddItemCompraUsecase', () => {
 
     expect(addItemSpy).toHaveBeenCalledTimes(inputItens.length)
   })
-  test('Should call UpdateCompraRepository with correct value', async () => {
-    const { sut, getCompraRepositoryStub, updateCompraRepositoryStub } = makeSut()
+  test('Should call AddNewItemsCompraRepository with correct value', async () => {
+    const { sut, getCompraRepositoryStub, addNewItemsCompraRepositoryStub } = makeSut()
     const compraMock = new CompraEntity(mockCompraProps({ id: params.idCompra }))
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
-    const updateSpy = jest.spyOn(updateCompraRepositoryStub, 'update')
+
+    const updateSpy = jest.spyOn(addNewItemsCompraRepositoryStub, 'addItems')
     await sut.execute(params)
-    expect(updateSpy).toHaveBeenCalledWith(compraMock, params.idCompra)
+    const expectedNewItems = compraMock.itens.filter(i => !i.id)
+    expect(updateSpy).toHaveBeenCalledWith(compraMock, expectedNewItems, params.idCompra)
   })
-  test('Should throw if UpdateCompraRepository throws', async () => {
-    const { sut, updateCompraRepositoryStub } = makeSut()
-    jest.spyOn(updateCompraRepositoryStub, 'update').mockImplementationOnce(throwError)
+  test('Should throw if AddNewItemsCompraRepository throws', async () => {
+    const { sut, addNewItemsCompraRepositoryStub } = makeSut()
+    jest.spyOn(addNewItemsCompraRepositoryStub, 'addItems').mockImplementationOnce(throwError)
     const promise = sut.execute(params)
     await expect(promise).rejects.toThrow()
   })
   test('Should return compra with new quantity of itens', async () => {
     const { sut, getCompraRepositoryStub } = makeSut()
-    const itens = [
-      mockCompraItemEntity(),
-      mockCompraItemEntity(),
-      mockCompraItemEntity()
-    ]
-    const expectedQuantityItems = itens.length + params.itens.length
-    const compraMock = new CompraEntity(mockCompraProps({ id: params.idCompra, itens }))
-    jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
+    // const existingItens = [
+    //   new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() })),
+    //   new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() })),
+    //   new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() }))
+    // ]
 
-    const entity = await sut.execute(params)
-    expect(expectedQuantityItems).toBe(entity.itens.length)
+    const compraMock = new CompraEntity(mockCompraProps({
+      id: params.idCompra,
+      itens: [
+        new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() })),
+        new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() })),
+        new CompraItemEntity(mockCompraItemProps({ id: faker.number.int() }))
+      ]
+    }))
+
+    jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
+    const existingItens = compraMock.itens.map(item => ({ ...item }))
+
+    const result = await sut.execute(params)
+    const expectedQuantityItems = existingItens.length + params.itens.length
+    expect(result.itens.length).toBe(expectedQuantityItems)
   })
 })

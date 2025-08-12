@@ -59,12 +59,17 @@ export class CompraEntity extends Entity<CompraProps> {
     this.#ensureIsOrcamento()
     const item = new CompraItemEntity({ idProduto, quantidade, valorUnitario })
     this.props.itens?.push(item)
+    this.setUpdateAt()
     return this
   }
 
   removeItem (idItem): this {
     this.#ensureIsOrcamento()
-    this.props.itens = this.itens.filter(item => item.id !== idItem)
+    const item = this.itens.find(item => item.id === idItem)
+    if (item) {
+      item.delete()
+      this.setUpdateAt()
+    }
     return this
   }
 
@@ -74,6 +79,7 @@ export class CompraEntity extends Entity<CompraProps> {
     if (!item) throw new NotFoundError(`Item with ID ${idItem} not found`)
 
     item.update(quantidade, valorUnitario)
+    this.setUpdateAt()
     return this
   }
 
