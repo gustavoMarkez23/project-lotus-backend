@@ -1,5 +1,5 @@
 export enum LancamentoEstoqueOrigem {
-  COMPRA = 'ENTRADA',
-  VENDA = 'SAIDA',
+  COMPRA = 'COMPRA',
+  VENDA = 'VENDA',
   AJUSTE = 'AJUSTE'
 }

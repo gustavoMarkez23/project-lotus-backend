@@ -1,8 +1,8 @@
 import { IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator'
-import { type LancamentoEstoqueProps } from '../entities/module-estoque/lancamento-estoque.entity'
-import { LancamentoEstoqueOrigem } from '../enums/lancamento-estoque-origem.enum'
-import { LancamentoEstoqueTipo } from '../enums/lancamento-estoque-tipo.enum'
-import { ClassValidatorFields } from './class-validator-fields'
+import { type LancamentoEstoqueProps } from '@/domain/entities/module-estoque/lancamento-estoque.entity'
+import { LancamentoEstoqueOrigem } from '@/domain/enums/lancamento-estoque-origem.enum'
+import { LancamentoEstoqueTipo } from '@/domain/enums/lancamento-estoque-tipo.enum'
+import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
 
 export class LancamentoEstoqueRules {
   @IsOptional()

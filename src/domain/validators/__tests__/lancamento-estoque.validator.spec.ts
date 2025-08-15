@@ -72,14 +72,14 @@ describe('LancamentoEstoqueValidator', () => {
       expect(isValid).toBeFalsy()
       expect(sut.errors?.origem).toStrictEqual([
         'origem should not be empty',
-        'origem must be one of the following values: ENTRADA, SAIDA, AJUSTE'
+        'origem must be one of the following values: COMPRA, VENDA, AJUSTE'
       ])
     })
     test('Should return error if origem is invalid', () => {
       const isValid = sut.validate({ ...props, origem: 'INVALID' as any })
       expect(isValid).toBeFalsy()
       expect(sut.errors?.origem).toStrictEqual([
-        'origem must be one of the following values: ENTRADA, SAIDA, AJUSTE'
+        'origem must be one of the following values: COMPRA, VENDA, AJUSTE'
       ])
     })
   })
@@ -134,15 +134,3 @@ describe('LancamentoEstoqueValidator', () => {
     expect(sut.validatedData).toStrictEqual(new LancamentoEstoqueRules(props))
   })
 })
-
-//   @IsNumber()
-//   @IsOptional()
-//     idReferencia?: number
-
-//   @IsString()
-//   @IsOptional()
-//     observacao?: string
-
-//   @IsDate()
-//   @IsOptional()
-//     data?: Date
