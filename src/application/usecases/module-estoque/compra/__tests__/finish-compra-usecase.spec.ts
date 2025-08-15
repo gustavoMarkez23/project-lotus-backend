@@ -1,7 +1,7 @@
-import { mockSaveEstoqueRepository, mockGetByProdutoAndLocalEstoqueRepository, mockGetCompraRespository, mockUpdateCompraRepository, mockUnitOfWork } from '@/application/mocks'
+import { mockSaveEstoqueRepository, mockGetEstoqueByProdutoAndLocalEstoqueRepository, mockGetCompraRespository, mockUpdateCompraRepository, mockUnitOfWork } from '@/application/mocks'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { type SaveEstoqueRepository } from '@/application/protocols/estoque/save-estoque-repository'
-import { type GetByProdutoAndLocalEstoqueRepository } from '@/application/protocols/estoque/get-by-produto-and-localestoque-repository'
+import { type GetEstoqueByProdutoAndLocalEstoqueRepository } from '@/application/protocols/estoque/get-estoque-by-produto-and-localestoque-repository'
 import { type InputFinishCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
 import { CompraItemEntity } from '@/domain/entities/module-estoque/compra-item.entity'
 import { CompraEntity } from '@/domain/entities/module-estoque/compra.entity'
@@ -22,7 +22,7 @@ type SutType = {
   sut: FinishCompra
   unitOfWorkStub: UnitOfWork
   getCompraRepositoryStub: GetCompraRepository
-  getByProdutoAndLocalEstoqueRepositoryStub: GetByProdutoAndLocalEstoqueRepository
+  getEstoqueByProdutoAndLocalEstoqueRepositoryStub: GetEstoqueByProdutoAndLocalEstoqueRepository
   saveEstoqueRepositoryStub: SaveEstoqueRepository
   createLancamentoEstoqueHandlerStub: CreateLancamentoEstoque
   updateCompraRepositoryStub: UpdateCompraRepository
@@ -30,14 +30,14 @@ type SutType = {
 const makeSut = (): SutType => {
   const unitOfWorkStub = mockUnitOfWork()
   const getCompraRepositoryStub = mockGetCompraRespository()
-  const getByProdutoAndLocalEstoqueRepositoryStub = mockGetByProdutoAndLocalEstoqueRepository()
+  const getEstoqueByProdutoAndLocalEstoqueRepositoryStub = mockGetEstoqueByProdutoAndLocalEstoqueRepository()
   const saveEstoqueRepositoryStub = mockSaveEstoqueRepository()
   const createLancamentoEstoqueHandlerStub = mockCreateLancamentoHandlerEstoque()
   const updateCompraRepositoryStub = mockUpdateCompraRepository()
   const sut = new FinishCompraUsecase(
     unitOfWorkStub,
     getCompraRepositoryStub,
-    getByProdutoAndLocalEstoqueRepositoryStub,
+    getEstoqueByProdutoAndLocalEstoqueRepositoryStub,
     saveEstoqueRepositoryStub,
     createLancamentoEstoqueHandlerStub,
     updateCompraRepositoryStub
@@ -47,7 +47,7 @@ const makeSut = (): SutType => {
     sut,
     unitOfWorkStub,
     getCompraRepositoryStub,
-    getByProdutoAndLocalEstoqueRepositoryStub,
+    getEstoqueByProdutoAndLocalEstoqueRepositoryStub,
     saveEstoqueRepositoryStub,
     createLancamentoEstoqueHandlerStub,
     updateCompraRepositoryStub
@@ -89,9 +89,9 @@ describe('CreateCompraUsecase', () => {
 
     expect(finalizarSpy).toHaveBeenCalled()
   })
-  test('Should call GetByProdutoAndLocalEstoqueRepository for each item', async () => {
-    const { sut, getCompraRepositoryStub, getByProdutoAndLocalEstoqueRepositoryStub } = makeSut()
-    const findByProdutoAndLocalSpy = jest.spyOn(getByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal')
+  test('Should call GetEstoqueByProdutoAndLocalEstoqueRepository for each item', async () => {
+    const { sut, getCompraRepositoryStub, getEstoqueByProdutoAndLocalEstoqueRepositoryStub } = makeSut()
+    const findByProdutoAndLocalSpy = jest.spyOn(getEstoqueByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal')
     const compraMock = new CompraEntity(mockCompraProps({
       id: params.idCompra,
       itens: [
@@ -103,20 +103,20 @@ describe('CreateCompraUsecase', () => {
     await sut.execute(params)
     expect(findByProdutoAndLocalSpy).toHaveBeenCalledTimes(2)
   })
-  test('Should throw if GetByProdutoAndLocalEstoqueRepository throws', async () => {
-    const { sut, getByProdutoAndLocalEstoqueRepositoryStub } = makeSut()
-    jest.spyOn(getByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal').mockImplementationOnce(throwError)
+  test('Should throw if GetEstoqueByProdutoAndLocalEstoqueRepository throws', async () => {
+    const { sut, getEstoqueByProdutoAndLocalEstoqueRepositoryStub } = makeSut()
+    jest.spyOn(getEstoqueByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal').mockImplementationOnce(throwError)
     const promise = sut.execute(params)
     await expect(promise).rejects.toThrow()
   })
   test('Should create EstoqueEntity with correct initial quantity if not found', async () => {
-    const { sut, getCompraRepositoryStub, getByProdutoAndLocalEstoqueRepositoryStub, saveEstoqueRepositoryStub } = makeSut()
+    const { sut, getCompraRepositoryStub, getEstoqueByProdutoAndLocalEstoqueRepositoryStub, saveEstoqueRepositoryStub } = makeSut()
     const compraMock = new CompraEntity(mockCompraProps({
       id: params.idCompra,
       itens: [new CompraItemEntity(mockCompraItemProps({ idProduto: 1, quantidade: 10 }))]
     }))
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
-    jest.spyOn(getByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal').mockResolvedValueOnce(null)
+    jest.spyOn(getEstoqueByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal').mockResolvedValueOnce(null)
 
     const saveSpy = jest.spyOn(saveEstoqueRepositoryStub, 'save')
 
@@ -129,7 +129,7 @@ describe('CreateCompraUsecase', () => {
     }))
   })
   test('Should call entrada method on EstoqueEntity with correct quantity', async () => {
-    const { sut, getCompraRepositoryStub, getByProdutoAndLocalEstoqueRepositoryStub } = makeSut()
+    const { sut, getCompraRepositoryStub, getEstoqueByProdutoAndLocalEstoqueRepositoryStub } = makeSut()
     const mockQuantity = faker.number.int()
     const item = new CompraItemEntity(mockCompraItemProps({ idProduto: 1, quantidade: mockQuantity }))
     const compraMock = new CompraEntity(mockCompraProps({ id: params.idCompra, itens: [item] }))
@@ -137,7 +137,7 @@ describe('CreateCompraUsecase', () => {
     const entradaSpy = jest.spyOn(estoqueMock, 'entrada')
 
     jest.spyOn(getCompraRepositoryStub, 'findById').mockResolvedValue(compraMock)
-    jest.spyOn(getByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal').mockResolvedValueOnce(estoqueMock)
+    jest.spyOn(getEstoqueByProdutoAndLocalEstoqueRepositoryStub, 'findByProdutoAndLocal').mockResolvedValueOnce(estoqueMock)
 
     await sut.execute(params)
 

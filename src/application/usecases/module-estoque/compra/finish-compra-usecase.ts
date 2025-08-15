@@ -4,7 +4,7 @@ import { CompraOutputMapper, type InputFinishCompraDto, type OutputCompra } from
 import { EstoqueEntity } from '@/domain/entities/module-estoque/estoque.entity'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
 import { type UpdateCompraRepository } from '@/application/protocols/compra/update-compra-repository'
-import { type GetByProdutoAndLocalEstoqueRepository } from '@/application/protocols/estoque/get-by-produto-and-localestoque-repository'
+import { type GetEstoqueByProdutoAndLocalEstoqueRepository } from '@/application/protocols/estoque/get-estoque-by-produto-and-localestoque-repository'
 import { type SaveEstoqueRepository } from '@/application/protocols/estoque/save-estoque-repository'
 import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { BaseCompraUpdateUsecase } from '@/application/usecases/module-estoque/compra/base-compra-usecase'
@@ -13,7 +13,7 @@ export class FinishCompraUsecase extends BaseCompraUpdateUsecase implements Fini
   constructor (
     private readonly unitOfWork: UnitOfWork,
     getCompraRepository: GetCompraRepository,
-    private readonly getByProdutoAndLocalEstoqueRepository: GetByProdutoAndLocalEstoqueRepository,
+    private readonly getEstoqueByProdutoAndLocalEstoqueRepository: GetEstoqueByProdutoAndLocalEstoqueRepository,
     private readonly saveEstoqueRepository: SaveEstoqueRepository,
     private readonly createLancamentoEstoqueHandler: CreateLancamentoEstoque,
     updateCompraRepository: UpdateCompraRepository
@@ -29,7 +29,7 @@ export class FinishCompraUsecase extends BaseCompraUpdateUsecase implements Fini
       compra.finalizar()
 
       for (const item of compra.itens) {
-        let estoque = await this.getByProdutoAndLocalEstoqueRepository.findByProdutoAndLocal(item.idProduto, input.idLocalEstoque)
+        let estoque = await this.getEstoqueByProdutoAndLocalEstoqueRepository.findByProdutoAndLocal(item.idProduto, input.idLocalEstoque)
         if (!estoque) {
           estoque = new EstoqueEntity({
             idProduto: item.idProduto,
