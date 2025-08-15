@@ -166,6 +166,7 @@ model Estoque {
   produto      Produto      @relation(fields: [idProduto], references: [id])
   localEstoque LocalEstoque @relation(fields: [idLocalEstoque], references: [id])
 
+  @@unique([idProduto, idLocalEstoque], name: "UK_Estoque_Produto_Local")
   @@map("ESTOQUE")
 }
 
