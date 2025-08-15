@@ -10,7 +10,7 @@ export type LancamentoEstoqueProps = {
   idLocalEstoque: number
   quantidade: number
   data?: Date
-  observacao?: string
+  observacao?: string | null
   idReferencia?: number | null
   tipo: LancamentoEstoqueTipo
   origem: LancamentoEstoqueOrigem
@@ -45,7 +45,7 @@ export class LancamentoEstoqueEntity extends Entity<LancamentoEstoqueProps> {
     return this.props.data!
   }
 
-  get observacao (): string {
+  get observacao (): string | null {
     return this.props.observacao!
   }
 
