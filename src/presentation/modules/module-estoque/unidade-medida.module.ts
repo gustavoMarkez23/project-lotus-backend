@@ -25,25 +25,14 @@ import { Module } from '@nestjs/common'
       inject: ['PrismaService']
     },
     {
-      provide: 'CreateUnidadeMedidaRepository',
+      provide: 'UnidadeMedidaPrismaRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    {
-      provide: 'GetUnidadeMedidaRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
-    {
-      provide: 'UpdateUnidadeMedidaRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
-    {
-      provide: 'SearchUnidadeMedidaRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new UnidadeMedidaPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
+    { provide: 'CreateUnidadeMedidaRepository', useExisting: UnidadeMedidaPrismaRepository },
+    { provide: 'GetUnidadeMedidaRepository', useExisting: UnidadeMedidaPrismaRepository },
+    { provide: 'UpdateUnidadeMedidaRepository', useExisting: UnidadeMedidaPrismaRepository },
+    { provide: 'SearchUnidadeMedidaRepository', useExisting: UnidadeMedidaPrismaRepository },
     {
       provide: 'CreateUnidadeMedidaUsecase',
       useFactory: (

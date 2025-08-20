@@ -32,25 +32,14 @@ import { Module } from '@nestjs/common'
       inject: ['PrismaService']
     },
     {
-      provide: 'CreateProdutoRepository',
+      provide: 'ProdutoPrismaRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    {
-      provide: 'GetProdutoRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
-    {
-      provide: 'UpdateProdutoRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
-    {
-      provide: 'SearchProdutoRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new ProdutoPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
+    { provide: 'CreateProdutoRepository', useExisting: ProdutoPrismaRepository },
+    { provide: 'GetProdutoRepository', useExisting: ProdutoPrismaRepository },
+    { provide: 'UpdateProdutoRepository', useExisting: ProdutoPrismaRepository },
+    { provide: 'SearchProdutoRepository', useExisting: ProdutoPrismaRepository },
     {
       provide: 'GetGrupoRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new GrupoPrismaRepository(unitOfWork, prismaService),

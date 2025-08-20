@@ -28,25 +28,14 @@ import { Module } from '@nestjs/common'
       inject: ['PrismaService']
     },
     {
-      provide: 'CreateNaturezaOperacaoRepository',
+      provide: 'NaturezaOperacaoPrismaRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new NaturezaOperacaoPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    {
-      provide: 'GetNaturezaOperacaoRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new NaturezaOperacaoPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
-    {
-      provide: 'UpdateNaturezaOperacaoRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new NaturezaOperacaoPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
-    {
-      provide: 'SearchNaturezaOperacaoRepository',
-      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new NaturezaOperacaoPrismaRepository(unitOfWork, prismaService),
-      inject: ['UnitOfWork', 'PrismaService']
-    },
+    { provide: 'CreateNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
+    { provide: 'GetNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
+    { provide: 'UpdateNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
+    { provide: 'SearchNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
     {
       provide: 'CreateNaturezaOperacaoUsecase',
       useFactory: (repository: CreateNaturezaOperacaoRepository) => new CreateNaturezaOperacaoUsecase(repository),
