@@ -32,10 +32,10 @@ import { Module } from '@nestjs/common'
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new MarcaPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    { provide: 'CreateMarcaRepository', useExisting: MarcaPrismaRepository },
-    { provide: 'GetMarcaRepository', useExisting: MarcaPrismaRepository },
-    { provide: 'UpdateMarcaRepository', useExisting: MarcaPrismaRepository },
-    { provide: 'SearchMarcaRepository', useExisting: MarcaPrismaRepository },
+    { provide: 'CreateMarcaRepository', useExisting: 'MarcaPrismaRepository' },
+    { provide: 'GetMarcaRepository', useExisting: 'MarcaPrismaRepository' },
+    { provide: 'UpdateMarcaRepository', useExisting: 'MarcaPrismaRepository' },
+    { provide: 'SearchMarcaRepository', useExisting: 'MarcaPrismaRepository' },
     {
       provide: 'CreateMarcaUsecase',
       useFactory: (repository: CreateMarcaRepository) => new CreateMarcaUsecase(repository),

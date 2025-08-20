@@ -57,35 +57,17 @@ import { Module } from '@nestjs/common'
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new CompraPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    {
-      provide: 'GetCompraRepository',
-      useExisting: 'CompraPrismaRepository'
-    },
-    {
-      provide: 'UpdateCompraRepository',
-      useExisting: 'CompraPrismaRepository'
-    },
-    {
-      provide: 'CreateCompraRepository',
-      useExisting: 'CompraPrismaRepository'
-    },
-    {
-      provide: 'AddNewItemsCompraRepository',
-      useExisting: 'CompraPrismaRepository'
-    },
+    { provide: 'GetCompraRepository', useExisting: 'CompraPrismaRepository' },
+    { provide: 'UpdateCompraRepository', useExisting: 'CompraPrismaRepository' },
+    { provide: 'CreateCompraRepository', useExisting: 'CompraPrismaRepository' },
+    { provide: 'AddNewItemsCompraRepository', useExisting: 'CompraPrismaRepository' },
     {
       provide: 'EstoquePrismaRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new EstoquePrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    {
-      provide: 'GetEstoqueByProdutoAndLocalEstoqueRepository',
-      useExisting: 'EstoquePrismaRepository'
-    },
-    {
-      provide: 'SaveEstoqueRepository',
-      useExisting: 'EstoquePrismaRepository'
-    },
+    { provide: 'GetEstoqueByProdutoAndLocalEstoqueRepository', useExisting: 'EstoquePrismaRepository' },
+    { provide: 'SaveEstoqueRepository', useExisting: 'EstoquePrismaRepository' },
     {
       provide: 'CreateLancamentoEstoqueRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new LancamentoEstoquePrismaRepository(unitOfWork, prismaService),

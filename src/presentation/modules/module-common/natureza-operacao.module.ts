@@ -32,10 +32,10 @@ import { Module } from '@nestjs/common'
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new NaturezaOperacaoPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    { provide: 'CreateNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
-    { provide: 'GetNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
-    { provide: 'UpdateNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
-    { provide: 'SearchNaturezaOperacaoRepository', useExisting: NaturezaOperacaoPrismaRepository },
+    { provide: 'CreateNaturezaOperacaoRepository', useExisting: 'NaturezaOperacaoPrismaRepository' },
+    { provide: 'GetNaturezaOperacaoRepository', useExisting: 'NaturezaOperacaoPrismaRepository' },
+    { provide: 'UpdateNaturezaOperacaoRepository', useExisting: 'NaturezaOperacaoPrismaRepository' },
+    { provide: 'SearchNaturezaOperacaoRepository', useExisting: 'NaturezaOperacaoPrismaRepository' },
     {
       provide: 'CreateNaturezaOperacaoUsecase',
       useFactory: (repository: CreateNaturezaOperacaoRepository) => new CreateNaturezaOperacaoUsecase(repository),

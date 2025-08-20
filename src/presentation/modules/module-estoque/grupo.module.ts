@@ -32,10 +32,10 @@ import { Module } from '@nestjs/common'
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new GrupoPrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
-    { provide: 'CreateGrupoRepository', useExisting: GrupoPrismaRepository },
-    { provide: 'GetGrupoRepository', useExisting: GrupoPrismaRepository },
-    { provide: 'UpdateGrupoRepository', useExisting: GrupoPrismaRepository },
-    { provide: 'SearchGrupoRepository', useExisting: GrupoPrismaRepository },
+    { provide: 'CreateGrupoRepository', useExisting: 'GrupoPrismaRepository' },
+    { provide: 'GetGrupoRepository', useExisting: 'GrupoPrismaRepository' },
+    { provide: 'UpdateGrupoRepository', useExisting: 'GrupoPrismaRepository' },
+    { provide: 'SearchGrupoRepository', useExisting: 'GrupoPrismaRepository' },
     {
       provide: 'CreateGrupoUsecase',
       useFactory: (repository: CreateGrupoRepository) => new CreateGrupoUsecase(repository),
