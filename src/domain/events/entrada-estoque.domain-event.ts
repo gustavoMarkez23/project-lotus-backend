@@ -1,8 +1,8 @@
 import { LancamentoEstoqueOrigem } from '@/domain/enums/lancamento-estoque-origem.enum'
 import { LancamentoEstoqueTipo } from '@/domain/enums/lancamento-estoque-tipo.enum'
-import { AbstractLancamentoEstoqueEvent } from '@/domain/events/abstract-lancamento-estoque.event'
+import { AbstractLancamentoEstoqueDomainEvent } from '@/domain/events/abstract-lancamento-estoque.domain-event'
 
-export class EntradaEstoqueEvent extends AbstractLancamentoEstoqueEvent {
+export class EntradaEstoqueDomainEvent extends AbstractLancamentoEstoqueDomainEvent {
   readonly tipo = LancamentoEstoqueTipo.ENTRADA
   readonly origem = LancamentoEstoqueOrigem.COMPRA
   constructor (

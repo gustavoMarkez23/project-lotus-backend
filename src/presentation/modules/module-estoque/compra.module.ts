@@ -19,7 +19,7 @@ import { RemoveItemCompraUsecase } from '@/application/usecases/module-estoque/c
 import { UpdateCompraUsecase } from '@/application/usecases/module-estoque/compra/update-compra-usecase'
 import { UpdateItemCompraUsecase } from '@/application/usecases/module-estoque/compra/update-item-compra-usecase'
 import { type ValidateCompraItem } from '@/domain/protocols/module-estoque/compra/validate-compra-item'
-import { type CreateLancamentoEstoque } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque'
+import { type CreateLancamentoEstoqueEvent } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque.event'
 import { PrismaUnitOfWork } from '@/infra/database/prisma/prisma-unit-of-work'
 import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { CompraPrismaRepository } from '@/infra/database/repositories/compra/compra-prisma-repository'
@@ -141,7 +141,7 @@ import { Module } from '@nestjs/common'
         getCompraRepository: GetCompraRepository,
         getByProdutoAndLocalEstoqueRepository: GetEstoqueByProdutoAndLocalEstoqueRepository,
         saveEstoqueRepository: SaveEstoqueRepository,
-        createLancamentoEstoqueHandler: CreateLancamentoEstoque,
+        createLancamentoEstoqueHandler: CreateLancamentoEstoqueEvent,
         updateCompraRepository: UpdateCompraRepository
       ) =>
         new FinishCompraUsecase(

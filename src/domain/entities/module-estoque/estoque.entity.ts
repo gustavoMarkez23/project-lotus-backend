@@ -1,7 +1,7 @@
 import { Entity } from '@/domain/entities/module-common/entity'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 import { EntityValidationError } from '@/domain/errors/validation-error'
-import { EntradaEstoqueEvent } from '@/domain/events/entrada-estoque.event'
+import { EntradaEstoqueDomainEvent } from '@/domain/events/entrada-estoque.domain-event'
 import { EstoqueValidatorFactory } from '@/domain/validators/estoque.validator'
 
 export type EstoqueProps = {
@@ -32,7 +32,7 @@ export class EstoqueEntity extends Entity<EstoqueProps> {
     if (quantidade <= 0) { throw new InvalidOperationError('Quantidade de entrada deve ser maior que zero') }
 
     this.props.quantidade += quantidade
-    this.addDomainEvent(new EntradaEstoqueEvent(this.idProduto, this.idLocalEstoque, quantidade))
+    this.addDomainEvent(new EntradaEstoqueDomainEvent(this.idProduto, this.idLocalEstoque, quantidade))
     this.setUpdateAt()
   }
 

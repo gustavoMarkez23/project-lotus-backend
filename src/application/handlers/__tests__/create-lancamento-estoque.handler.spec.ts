@@ -1,12 +1,12 @@
 import { mockCreateLancamentoEstoqueRepository } from '@/application/mocks'
 import { type CreateLancamentoEstoqueRepository } from '@/application/protocols/lancamento-estoque/create-lancamento-estoque-repository'
-import { type CreateLancamentoEstoque } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque'
+import { type CreateLancamentoEstoqueEvent } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque.event'
 import { CreateLancamentoEstoqueHandler } from '@/application/handlers/create-lancamento-estoque.handler'
-import { mockEntradaEstoqueEvent } from '@/domain/mocks'
+import { mockEntradaEstoqueDomainEvent } from '@/domain/mocks'
 import { throwError } from '@/domain/errors/mock-shared'
 
 type SutType = {
-  sut: CreateLancamentoEstoque
+  sut: CreateLancamentoEstoqueEvent
   createLancamentoEstoqueRepositoryStub: CreateLancamentoEstoqueRepository
 }
 const makeSut = (): SutType => {
@@ -19,7 +19,7 @@ const makeSut = (): SutType => {
 describe('CreateLancamentoEstoqueHandler', () => {
   test('Should call CreateLancamentoEstoqueRepository with correct LancamentoEstoqueEntity', async () => {
     const { sut, createLancamentoEstoqueRepositoryStub } = makeSut()
-    const event = mockEntradaEstoqueEvent({})
+    const event = mockEntradaEstoqueDomainEvent({})
     const createSpy = jest.spyOn(createLancamentoEstoqueRepositoryStub, 'create')
 
     await sut.handle(event)
@@ -36,7 +36,7 @@ describe('CreateLancamentoEstoqueHandler', () => {
   test('Should throw if CreateLancamentoEstoqueRepository throws', async () => {
     const { sut, createLancamentoEstoqueRepositoryStub } = makeSut()
     jest.spyOn(createLancamentoEstoqueRepositoryStub, 'create').mockImplementationOnce(throwError)
-    const event = mockEntradaEstoqueEvent({})
+    const event = mockEntradaEstoqueDomainEvent({})
 
     const promise = sut.handle(event)
 
@@ -45,7 +45,7 @@ describe('CreateLancamentoEstoqueHandler', () => {
 
   test('Should execute without errors', async () => {
     const { sut } = makeSut()
-    const event = mockEntradaEstoqueEvent({})
+    const event = mockEntradaEstoqueDomainEvent({})
     await expect(sut.handle(event)).resolves.not.toThrow()
   })
 })

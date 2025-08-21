@@ -1,5 +1,5 @@
 import { type FinishCompra } from '@/domain/protocols/module-estoque/compra'
-import { type CreateLancamentoEstoque } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque'
+import { type CreateLancamentoEstoqueEvent } from '@/domain/protocols/module-estoque/lancamento-estoque/create-lancamento-estoque.event'
 import { CompraOutputMapper, type InputFinishCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
 import { EstoqueEntity } from '@/domain/entities/module-estoque/estoque.entity'
 import { type GetCompraRepository } from '@/application/protocols/compra/get-compra-repository'
@@ -15,7 +15,7 @@ export class FinishCompraUsecase extends BaseCompraUpdateUsecase implements Fini
     getCompraRepository: GetCompraRepository,
     private readonly getEstoqueByProdutoAndLocalEstoqueRepository: GetEstoqueByProdutoAndLocalEstoqueRepository,
     private readonly saveEstoqueRepository: SaveEstoqueRepository,
-    private readonly createLancamentoEstoqueHandler: CreateLancamentoEstoque,
+    private readonly createLancamentoEstoqueHandler: CreateLancamentoEstoqueEvent,
     updateCompraRepository: UpdateCompraRepository
   ) {
     super(getCompraRepository, updateCompraRepository)
