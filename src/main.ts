@@ -23,6 +23,7 @@ const applySwaggerConfig = (app: INestApplication): void => {
     .setTitle('Lotus')
     .setDescription('Documentação API - Lotus')
     .setVersion('1.0.0')
+    .setExternalDoc('Postman Collection', '/docs-json')
     .build()
   const document = SwaggerModule.createDocument(app, config)
   SwaggerModule.setup('docs', app, document)

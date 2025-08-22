@@ -1,5 +1,5 @@
 import { throwError } from '@/domain/errors/mock-shared'
-import { prismaMock } from '@/infra/helpers/prisma-helper-mock'
+import { prismaMock, unitOfWorkMock } from '@/infra/helpers/prisma-helper-mock'
 import prismaHelper from '@/infra/helpers/prisma-helper'
 import { Test } from '@nestjs/testing'
 import { DatabaseModule } from '@/presentation/modules/module-common/database.module'
@@ -31,7 +31,7 @@ describe('LocalEstoquePrismaRepository', () => {
   })
   beforeEach(() => {
     fakeId = faker.number.int()
-    sut = new LocalEstoquePrismaRepository(prismaService as any)
+    sut = new LocalEstoquePrismaRepository(unitOfWorkMock, prismaService as any)
   })
   describe('create()', () => {
     test('Should throws if prisma throw', async () => {

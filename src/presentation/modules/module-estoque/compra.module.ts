@@ -8,6 +8,7 @@ import { type UpdateCompraRepository } from '@/application/protocols/compra/upda
 import { type GetEstoqueByProdutoAndLocalEstoqueRepository } from '@/application/protocols/estoque/get-estoque-by-produto-and-localestoque-repository'
 import { type SaveEstoqueRepository } from '@/application/protocols/estoque/save-estoque-repository'
 import { type CreateLancamentoEstoqueRepository } from '@/application/protocols/lancamento-estoque/create-lancamento-estoque-repository'
+import { type GetLocalEstoqueRepository } from '@/application/protocols/local-estoque/get-local-estoque-repository'
 import { type GetNaturezaOperacaoRepository } from '@/application/protocols/natureza-operacao'
 import { type GetManyProdutoRepository } from '@/application/protocols/produto'
 import { AddItemCompraUsecase } from '@/application/usecases/module-estoque/compra/add-item-compra-usecase'
@@ -25,6 +26,7 @@ import { PrismaService } from '@/infra/database/prisma/prisma.service'
 import { CompraPrismaRepository } from '@/infra/database/repositories/compra/compra-prisma-repository'
 import { EstoquePrismaRepository } from '@/infra/database/repositories/estoque/estoque-prisma-repository'
 import { LancamentoEstoquePrismaRepository } from '@/infra/database/repositories/lancamento-estoque/lancamento-estoque-prisma-repository'
+import { LocalEstoquePrismaRepository } from '@/infra/database/repositories/local-estoque/local-estoque-prisma-repository'
 import { NaturezaOperacaoPrismaRepository } from '@/infra/database/repositories/natureza-operacao/natureza-operacao-prisma-repository'
 import { ProdutoPrismaRepository } from '@/infra/database/repositories/produtos/produto-prisma-repository'
 import { CompraController } from '@/presentation/controllers/compra.controller'
@@ -71,6 +73,11 @@ import { Module } from '@nestjs/common'
     {
       provide: 'CreateLancamentoEstoqueRepository',
       useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new LancamentoEstoquePrismaRepository(unitOfWork, prismaService),
+      inject: ['UnitOfWork', 'PrismaService']
+    },
+    {
+      provide: 'GetLocalEstoqueRepository',
+      useFactory: (unitOfWork: UnitOfWork, prismaService: PrismaService) => new LocalEstoquePrismaRepository(unitOfWork, prismaService),
       inject: ['UnitOfWork', 'PrismaService']
     },
     {
@@ -139,6 +146,7 @@ import { Module } from '@nestjs/common'
       useFactory: (
         unitOfWork: UnitOfWork,
         getCompraRepository: GetCompraRepository,
+        getLocalEstoqueRepository: GetLocalEstoqueRepository,
         getByProdutoAndLocalEstoqueRepository: GetEstoqueByProdutoAndLocalEstoqueRepository,
         saveEstoqueRepository: SaveEstoqueRepository,
         createLancamentoEstoqueHandler: CreateLancamentoEstoqueEvent,
@@ -147,6 +155,7 @@ import { Module } from '@nestjs/common'
         new FinishCompraUsecase(
           unitOfWork,
           getCompraRepository,
+          getLocalEstoqueRepository,
           getByProdutoAndLocalEstoqueRepository,
           saveEstoqueRepository,
           createLancamentoEstoqueHandler,
@@ -155,6 +164,7 @@ import { Module } from '@nestjs/common'
       inject: [
         'UnitOfWork',
         'GetCompraRepository',
+        'GetLocalEstoqueRepository',
         'GetEstoqueByProdutoAndLocalEstoqueRepository',
         'SaveEstoqueRepository',
         'CreateLancamentoEstoque',

@@ -8,11 +8,14 @@ import { type GetEstoqueByProdutoAndLocalEstoqueRepository } from '@/application
 import { type SaveEstoqueRepository } from '@/application/protocols/estoque/save-estoque-repository'
 import { type UnitOfWork } from '@/application/protocols/common/unit-of-work'
 import { BaseCompraUpdateUsecase } from '@/application/usecases/module-estoque/compra/base-compra-usecase'
+import { type GetLocalEstoqueRepository } from '@/application/protocols/local-estoque/get-local-estoque-repository'
+import { NotFoundError } from '@/domain/errors/not-found-error'
 
 export class FinishCompraUsecase extends BaseCompraUpdateUsecase implements FinishCompra {
   constructor (
     private readonly unitOfWork: UnitOfWork,
     getCompraRepository: GetCompraRepository,
+    private readonly getLocalEstoqueRepository: GetLocalEstoqueRepository,
     private readonly getEstoqueByProdutoAndLocalEstoqueRepository: GetEstoqueByProdutoAndLocalEstoqueRepository,
     private readonly saveEstoqueRepository: SaveEstoqueRepository,
     private readonly createLancamentoEstoqueHandler: CreateLancamentoEstoqueEvent,
@@ -25,6 +28,7 @@ export class FinishCompraUsecase extends BaseCompraUpdateUsecase implements Fini
     return await this.unitOfWork.transaction(async () => {
       const allDomainEvents: any[] = []
       const compra = await this.getEntity(input.idCompra)
+      await this.validateLocalEstoque(input.idLocalEstoque)
 
       compra.finalizar()
 
@@ -47,5 +51,10 @@ export class FinishCompraUsecase extends BaseCompraUpdateUsecase implements Fini
       await this.updateCompra(compra, input.idCompra)
       return CompraOutputMapper(compra)
     })
+  }
+
+  private async validateLocalEstoque (idLocalEstoque: number): Promise<void> {
+    const localEstoque = await this.getLocalEstoqueRepository.findById(idLocalEstoque)
+    if (!localEstoque) { throw new NotFoundError(`LocalEstoque not found using ID ${idLocalEstoque}`) }
   }
 }
