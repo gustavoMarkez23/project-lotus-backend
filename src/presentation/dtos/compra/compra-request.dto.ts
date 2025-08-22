@@ -94,3 +94,13 @@ export class UpdateCompraRequestDto implements Omit<InputUpdateCompraDto, 'id' |
   @Min(0)
     valorOutrasDespesas?: number
 }
+
+export class FinishCompraRequestDto {
+  @ApiProperty({
+    description: 'ID do Local de Estoque onde os produtos serão alocados',
+    example: 1
+  })
+  @IsNumber()
+  @IsNotEmpty()
+  readonly idLocalEstoque!: number
+}

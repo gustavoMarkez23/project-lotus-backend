@@ -3,8 +3,8 @@ import { CompraEntity, type CompraProps } from '@/domain/entities/module-estoque
 import { mockCompraItemEntity, mockCompraItemProps, mockOutputCompraItem } from '@/domain/mocks'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
 import { MetodoPagamento } from '@/domain/enums/metodo-pagamento.enum'
-import { type InputUpdateCompraDto, type InputCancelCompraDto, type InputCreateCompraDto, type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
-import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra, type UpdateCompra, type UpdateItemCompra, type RemoveItemCompra } from '@/domain/protocols/module-estoque/compra'
+import { type InputUpdateCompraDto, type InputCancelCompraDto, type InputCreateCompraDto, type OutputCompra, type InputFinishCompraDto } from '@/domain/dtos/module-estoque/compra-dtos'
+import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra, type UpdateCompra, type UpdateItemCompra, type RemoveItemCompra, type FinishCompra } from '@/domain/protocols/module-estoque/compra'
 import { type InputRemoveItemCompraDto, type InputUpdateItemCompraDto, type InputAddItemCompraDto } from '@/domain/dtos/module-estoque/compra-item-dtos'
 
 export const mockCompraProps = (props: Partial<CompraProps>): CompraProps => ({
@@ -107,6 +107,16 @@ export const mockCancelCompraUsecase = (): CancelCompra => {
     }
   }
   return new CancelCompraUsecaseStub()
+}
+export const mockFinishCompraUsecase = (): FinishCompra => {
+  class FinishCompraUsecaseStub implements FinishCompra {
+    async execute (input: InputFinishCompraDto): Promise<OutputCompra> {
+      const compra = new CompraEntity(mockCompraProps({ id: input.idCompra, situacao: SituacaoCompra.ORCAMENTO }))
+      compra.finalizar()
+      return await Promise.resolve(compra)
+    }
+  }
+  return new FinishCompraUsecaseStub()
 }
 export const mockUpdateCompraUsecase = (): UpdateCompra => {
   class UpdateCompraUsecaseStub implements UpdateCompra {

@@ -1,9 +1,9 @@
 import { Body, Controller, Delete, Get, HttpCode, Inject, Param, ParseIntPipe, Patch, Post, Put } from '@nestjs/common'
 import { ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { type OutputCompra } from '@/domain/dtos/module-estoque/compra-dtos'
-import { AddItemCompra, CancelCompra, CreateCompra, GetCompra, RemoveItemCompra, UpdateItemCompra } from '@/domain/protocols/module-estoque/compra'
+import { AddItemCompra, CancelCompra, CreateCompra, FinishCompra, GetCompra, RemoveItemCompra, UpdateItemCompra } from '@/domain/protocols/module-estoque/compra'
 import { CompraPresenter } from '@/presentation/presenters/compra.presenter'
-import { CancelCompraRequestDto, CreateCompraRequestDto, UpdateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
+import { CancelCompraRequestDto, CreateCompraRequestDto, FinishCompraRequestDto, UpdateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
 import { UpdateCompra } from '@/domain/protocols/module-estoque/compra/update-compra'
 import { CreateCompraItemsRequestDto, UpdateCompraItemRequestDto } from '@/presentation/dtos/compra/compra-item-request.dto'
 
@@ -31,6 +31,9 @@ export class CompraController {
   @Inject('RemoveItemCompraUsecase')
   private readonly removeItemCompra!: RemoveItemCompra
 
+  @Inject('FinishCompraUsecase')
+  private readonly finishCompra!: FinishCompra
+
   static CompraToResponse (output: OutputCompra): CompraPresenter {
     return new CompraPresenter(output)
   }
@@ -57,6 +60,24 @@ export class CompraController {
   @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
   async findById (@Param('id', ParseIntPipe) id: number): Promise<CompraPresenter> {
     const output = await this.getCompra.execute(id)
+    return CompraController.CompraToResponse(output)
+  }
+
+  @Post(':id/finish')
+  @HttpCode(200)
+  @ApiParam({ name: 'id', type: Number, required: true, description: 'ID da compra a ser finalizada' })
+  @ApiResponse({ status: 200, description: 'Compra finalizada', type: CompraPresenter })
+  @ApiResponse({ status: 404, description: 'Compra não encontrada' })
+  @ApiResponse({ status: 400, description: 'A compra não pode ser finalizada no estado atual' })
+  @ApiResponse({ status: 500, description: 'Erro interno do servidor' })
+  async finish (
+    @Param('id', ParseIntPipe) id: number,
+      @Body() dto: FinishCompraRequestDto
+  ): Promise<CompraPresenter> {
+    const output = await this.finishCompra.execute({
+      idCompra: id,
+      idLocalEstoque: dto.idLocalEstoque
+    })
     return CompraController.CompraToResponse(output)
   }
 
@@ -91,9 +112,9 @@ export class CompraController {
   }
 
   @Post(':id/itens')
-  @HttpCode(200)
+  @HttpCode(201)
   @ApiParam({ name: 'id', description: 'ID da compra', type: Number })
-  @ApiResponse({ status: 200, description: 'Item adicionado à compra', type: CompraPresenter })
+  @ApiResponse({ status: 201, description: 'Item adicionado à compra', type: CompraPresenter })
   @ApiResponse({ status: 404, description: 'Compra não encontrada' })
   @ApiResponse({ status: 422, description: 'Dados inválidos enviados' })
   @ApiResponse({ status: 500, description: 'Erro interno do servidor' })

@@ -1,12 +1,12 @@
 import { faker } from '@faker-js/faker'
 import * as request from 'supertest'
 import { Test, type TestingModule } from '@nestjs/testing'
-import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra, type UpdateItemCompra, type RemoveItemCompra } from '@/domain/protocols/module-estoque/compra'
+import { type GetCompra, type CreateCompra, type CancelCompra, type AddItemCompra, type UpdateItemCompra, type RemoveItemCompra, type FinishCompra } from '@/domain/protocols/module-estoque/compra'
 import { type INestApplication } from '@nestjs/common'
 import { CompraController } from '@/presentation/controllers/compra.controller'
 import { applyGlobalConfig } from '@/global-config'
-import { mockAddItemCompraUsecase, mockCancelCompraUsecase, mockCompraProps, mockCreateCompraUsecase, mockGetCompraUsecase, mockOutputCompra, mockRemoveItemCompraUsecase, mockUpdateCompraUsecase, mockUpdateItemCompraUsecase } from '@/domain/mocks'
-import { type CancelCompraRequestDto, type CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
+import { mockAddItemCompraUsecase, mockCancelCompraUsecase, mockCompraProps, mockCreateCompraUsecase, mockFinishCompraUsecase, mockGetCompraUsecase, mockOutputCompra, mockRemoveItemCompraUsecase, mockUpdateCompraUsecase, mockUpdateItemCompraUsecase } from '@/domain/mocks'
+import { type FinishCompraRequestDto, type CancelCompraRequestDto, type CreateCompraRequestDto } from '@/presentation/dtos/compra/compra-request.dto'
 import { NotFoundError } from '@/domain/errors/not-found-error'
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 import { SituacaoCompra } from '@/domain/enums/situacao-compra.enum'
@@ -46,17 +46,20 @@ describe('CompraController', () => {
   let getCompraUsecaseStub: GetCompra
   let cancelCompraUsecaseStub: CancelCompra
   let updateCompraUsecaseStub: UpdateCompra
+  let finishCompraUsecaseStub: FinishCompra
   let addItemCompraUsecaseStub: AddItemCompra
   let updateItemCompraUsecaseStub: UpdateItemCompra
   let removeItemCompraUsecaseStub: RemoveItemCompra
   let mockCreateRequest: CreateCompraRequestDto
   let mockUpdateItemParam: UpdateCompraItemRequestDto
+  let mockFinishCompraParam: FinishCompraRequestDto
 
   beforeAll(async () => {
     createCompraUsecaseStub = mockCreateCompraUsecase()
     getCompraUsecaseStub = mockGetCompraUsecase()
     cancelCompraUsecaseStub = mockCancelCompraUsecase()
     updateCompraUsecaseStub = mockUpdateCompraUsecase()
+    finishCompraUsecaseStub = mockFinishCompraUsecase()
     addItemCompraUsecaseStub = mockAddItemCompraUsecase()
     updateItemCompraUsecaseStub = mockUpdateItemCompraUsecase()
     removeItemCompraUsecaseStub = mockRemoveItemCompraUsecase()
@@ -90,6 +93,10 @@ describe('CompraController', () => {
         {
           provide: 'RemoveItemCompraUsecase',
           useValue: removeItemCompraUsecaseStub
+        },
+        {
+          provide: 'FinishCompraUsecase',
+          useValue: finishCompraUsecaseStub
         }
       ]
     }).compile()
@@ -104,6 +111,9 @@ describe('CompraController', () => {
     itemId = faker.number.int()
     params = {
       motivoCancelamento: faker.word.words()
+    }
+    mockFinishCompraParam = {
+      idLocalEstoque: faker.number.int()
     }
     mockCreateRequest = mockRequestCreateDto()
     mockUpdateItemParam = {
@@ -271,6 +281,57 @@ describe('CompraController', () => {
       expect(response.body.data.situacao).toBe(SituacaoCompra.CANCELADA)
     })
   })
+  describe('/POST compras/:id/finish', () => {
+    test('Should return 404 if compra does not exist', async () => {
+      jest.spyOn(finishCompraUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Compra not found using ID ${compraId}`))
+
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/finish`)
+        .send(mockFinishCompraParam)
+        .expect(404)
+
+      expect(response.body.message).toBe(`Compra not found using ID ${compraId}`)
+    })
+    test('Should return 400 if compra is not in a finishable state', async () => {
+      const error = new InvalidOperationError('Somente compras em orçamento podem ser finalizadas')
+
+      jest.spyOn(finishCompraUsecaseStub, 'execute').mockRejectedValueOnce(error)
+
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/finish`)
+        .send(mockFinishCompraParam)
+        .expect(400)
+
+      expect(response.body.message).toBe('Somente compras em orçamento podem ser finalizadas')
+    })
+    test('Should return 400 when id is not a number', async () => {
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/abc/finish`)
+        .send(mockFinishCompraParam)
+        .expect(400)
+
+      expect(response.body.message).toContain('Validation failed')
+    })
+    test('Should return 500 if an unexpected error occurs', async () => {
+      jest.spyOn(finishCompraUsecaseStub, 'execute').mockRejectedValueOnce(new Error('Unexpected error'))
+
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/finish`)
+        .send(mockFinishCompraParam)
+        .expect(500)
+
+      expect(response.body.message).toBe('Internal server error')
+    })
+    test('Should finish compra successfully', async () => {
+      const response = await request(app.getHttpServer())
+        .post(`${endpoint}/${compraId}/finish`)
+        .send(mockFinishCompraParam)
+        .expect(200)
+
+      expect(response.body.data.id).toBe(compraId)
+      expect(response.body.data.situacao).toBe(SituacaoCompra.FINALIZADA)
+    })
+  })
   describe('/PATCH compras/:id', () => {
     test('Should return 404 if compra does not exist', async () => {
       jest.spyOn(updateCompraUsecaseStub, 'execute').mockRejectedValueOnce(new NotFoundError(`Compra not found using ID ${compraId}`))
@@ -378,7 +439,7 @@ describe('CompraController', () => {
       const response = await request(app.getHttpServer())
         .post(`${endpoint}/${mockCompra.id}/itens`)
         .send({ itens: mockItens })
-        .expect(200)
+        .expect(201)
 
       expect(response.body.data.id).toBe(mockCompra.id)
       expect(response.body.data.itens).toHaveLength(mockCompra.itens.length)
