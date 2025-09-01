@@ -10,7 +10,7 @@ export const mockEnderecoProps = (props: Partial<EnderecoProps>): EnderecoProps 
   cep: props.cep ?? faker.location.zipCode('########'),
   uf: props.uf ?? faker.location.state({ abbreviated: true }),
   complemento: props.complemento ?? faker.location.direction(),
-  isPrincipal: props.isPrincipal ?? faker.datatype.boolean(),
+  isPrincipal: props.isPrincipal ?? false,
   active: props.active ?? true,
   createdAt: props.createdAt ?? faker.date.past(),
   updatedAt: props.updatedAt ?? faker.date.recent(),

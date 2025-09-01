@@ -17,15 +17,23 @@ export type EnderecoProps = {
   updatedAt?: Date
   deletedAt?: Date | null
 }
+export type EnderecoUpdateProps = Partial<Omit<EnderecoProps, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'active'>>
 
 export class EnderecoEntity extends Entity<EnderecoProps> {
   constructor (protected readonly props: EnderecoProps) {
     super(props)
+    this.props.isPrincipal = this.props.isPrincipal ?? false
     this.props.active = this.props.active ?? true
     this.props.createdAt = this.props.createdAt ?? new Date()
     this.props.updatedAt = this.props.updatedAt ?? new Date()
-    this.props.isPrincipal = this.props.isPrincipal ?? false
     EnderecoEntity.validate(props)
+  }
+
+  update (fields: EnderecoUpdateProps): void {
+    const updatedProps = { ...this.props, ...this.prepareFieldsToUpdate(fields) }
+    EnderecoEntity.validate(updatedProps)
+    Object.assign(this.props, updatedProps)
+    this.setUpdateAt()
   }
 
   activate (): void {
