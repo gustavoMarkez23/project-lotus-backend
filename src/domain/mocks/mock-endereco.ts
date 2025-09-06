@@ -1,5 +1,6 @@
 import { type EnderecoProps } from '@/domain/entities/module-common/pessoa/endereco.entity'
 import { faker } from '@faker-js/faker'
+import { UfEnum } from '../enums/uf.enum'
 
 export const mockEnderecoProps = (props: Partial<EnderecoProps>): EnderecoProps => ({
   id: props.id ?? null,
@@ -8,11 +9,7 @@ export const mockEnderecoProps = (props: Partial<EnderecoProps>): EnderecoProps 
   bairro: props.bairro ?? faker.location.secondaryAddress(),
   cidade: props.cidade ?? faker.location.city(),
   cep: props.cep ?? faker.location.zipCode('########'),
-  uf: props.uf ?? faker.location.state({ abbreviated: true }),
+  uf: props.uf ?? faker.helpers.arrayElement(Object.values(UfEnum)),
   complemento: props.complemento ?? faker.location.direction(),
-  isPrincipal: props.isPrincipal ?? false,
-  active: props.active ?? true,
-  createdAt: props.createdAt ?? faker.date.past(),
-  updatedAt: props.updatedAt ?? faker.date.recent(),
-  deletedAt: props.deletedAt ?? null
+  main: props.main ?? false
 })

@@ -1,6 +1,6 @@
 import { type EnderecoProps } from '@/domain/entities/module-common/pessoa/endereco.entity'
+import { mockEnderecoProps } from '@/domain/mocks'
 import { EnderecoRules, type EnderecoValidator, EnderecoValidatorFactory } from '@/domain/validators/endereco.validator'
-import { faker } from '@faker-js/faker/.'
 
 describe('EnderecoValidator', () => {
   let sut: EnderecoValidator
@@ -8,20 +8,7 @@ describe('EnderecoValidator', () => {
 
   beforeEach(() => {
     sut = EnderecoValidatorFactory()
-    props = {
-      logradouro: faker.location.street(),
-      numero: faker.location.buildingNumber(),
-      bairro: faker.location.secondaryAddress(),
-      cidade: faker.location.city(),
-      cep: faker.location.zipCode('########'),
-      uf: faker.location.state({ abbreviated: true }),
-      complemento: faker.location.direction(),
-      isPrincipal: faker.datatype.boolean(),
-      active: faker.datatype.boolean(),
-      createdAt: faker.date.past(),
-      updatedAt: faker.date.recent(),
-      deletedAt: null
-    }
+    props = mockEnderecoProps({})
   })
 
   describe('logradouro field', () => {
@@ -74,6 +61,7 @@ describe('EnderecoValidator', () => {
       const isValid = sut.validate({ ...props, cep: '' })
       expect(isValid).toBeFalsy()
       expect(sut.errors?.cep).toStrictEqual([
+        'CEP deve conter apenas números e ter 8 dígitos',
         'cep should not be empty'
       ])
     })
@@ -82,6 +70,7 @@ describe('EnderecoValidator', () => {
       const isValid = sut.validate({ ...props, cep: '123456789' })
       expect(isValid).toBeFalsy()
       expect(sut.errors?.cep).toStrictEqual([
+        'CEP deve conter apenas números e ter 8 dígitos',
         'cep must be shorter than or equal to 8 characters'
       ])
     })
@@ -89,54 +78,29 @@ describe('EnderecoValidator', () => {
 
   describe('uf field', () => {
     test('Should return error if uf is not provided', () => {
-      const isValid = sut.validate({ ...props, uf: '' })
+      const isValid = sut.validate({ ...props, uf: null as any })
       expect(isValid).toBeFalsy()
       expect(sut.errors?.uf).toStrictEqual([
-        'uf should not be empty'
+        'uf should not be empty',
+        'uf must be one of the following values: AC, AL, AP, AM, BA, CE, DF, ES, GO, MA, MT, MS, MG, PA, PB, PR, PE, PI, RJ, RN, RS, RO, RR, SC, SP, SE, TO'
       ])
     })
 
     test('Should return error if uf is longer than 2 chars', () => {
-      const isValid = sut.validate({ ...props, uf: 'ABC' })
+      const isValid = sut.validate({ ...props, uf: 'ABC' as any })
       expect(isValid).toBeFalsy()
       expect(sut.errors?.uf).toStrictEqual([
-        'uf must be shorter than or equal to 2 characters'
+        'uf must be one of the following values: AC, AL, AP, AM, BA, CE, DF, ES, GO, MA, MT, MS, MG, PA, PB, PR, PE, PI, RJ, RN, RS, RO, RR, SC, SP, SE, TO'
       ])
     })
   })
 
-  describe('isPrincipal field', () => {
-    test('Should return error if isPrincipal is not boolean', () => {
-      const isValid = sut.validate({ ...props, isPrincipal: 'true' as any })
+  describe('main field', () => {
+    test('Should return error if main is not boolean', () => {
+      const isValid = sut.validate({ ...props, main: 'true' as any })
       expect(isValid).toBeFalsy()
-      expect(sut.errors?.isPrincipal).toStrictEqual([
-        'isPrincipal must be a boolean value'
-      ])
-    })
-  })
-
-  describe('date fields', () => {
-    test('Should return error if createdAt is not a Date', () => {
-      const isValid = sut.validate({ ...props, createdAt: 'invalid' as any })
-      expect(isValid).toBeFalsy()
-      expect(sut.errors?.createdAt).toStrictEqual([
-        'createdAt must be a Date instance'
-      ])
-    })
-
-    test('Should return error if updatedAt is not a Date', () => {
-      const isValid = sut.validate({ ...props, updatedAt: 'invalid' as any })
-      expect(isValid).toBeFalsy()
-      expect(sut.errors?.updatedAt).toStrictEqual([
-        'updatedAt must be a Date instance'
-      ])
-    })
-
-    test('Should return error if deletedAt is not a Date', () => {
-      const isValid = sut.validate({ ...props, deletedAt: 'invalid' as any })
-      expect(isValid).toBeFalsy()
-      expect(sut.errors?.deletedAt).toStrictEqual([
-        'deletedAt must be a Date instance'
+      expect(sut.errors?.main).toStrictEqual([
+        'main must be a boolean value'
       ])
     })
   })

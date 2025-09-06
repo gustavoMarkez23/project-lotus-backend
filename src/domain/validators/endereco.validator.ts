@@ -1,6 +1,7 @@
-import { IsBoolean, IsDate, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength } from 'class-validator'
+import { IsBoolean, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Matches, MaxLength } from 'class-validator'
 import { ClassValidatorFields } from '@/domain/validators/class-validator-fields'
 import { type EnderecoProps } from '@/domain/entities/module-common/pessoa/endereco.entity'
+import { UfEnum } from '@/domain/enums/uf.enum'
 
 export class EnderecoRules {
   @IsOptional()
@@ -30,12 +31,12 @@ export class EnderecoRules {
   @MaxLength(8)
   @IsString()
   @IsNotEmpty()
+  @Matches(/^\d{8}$/, { message: 'CEP deve conter apenas números e ter 8 dígitos' })
     cep!: string
 
-  @MaxLength(2)
-  @IsString()
+  @IsEnum(UfEnum)
   @IsNotEmpty()
-    uf!: string
+    uf!: UfEnum
 
   @MaxLength(100)
   @IsString()
@@ -44,26 +45,10 @@ export class EnderecoRules {
 
   @IsNotEmpty()
   @IsBoolean()
-    isPrincipal!: boolean
+    main!: boolean
 
-  @IsOptional()
-  @IsBoolean()
-    active?: boolean
-
-  @IsDate()
-  @IsOptional()
-    createdAt?: Date
-
-  @IsDate()
-  @IsOptional()
-    updatedAt?: Date
-
-  @IsDate()
-  @IsOptional()
-    deletedAt?: Date
-
-  constructor ({ id, logradouro, bairro, cep, cidade, numero, uf, complemento, isPrincipal, active, createdAt, deletedAt, updatedAt }: EnderecoProps) {
-    Object.assign(this, { id, logradouro, numero, bairro, cidade, cep, uf, complemento, isPrincipal, active, createdAt, updatedAt, deletedAt })
+  constructor ({ id, logradouro, bairro, cep, cidade, numero, uf, complemento, main }: EnderecoProps) {
+    Object.assign(this, { id, logradouro, numero, bairro, cidade, cep, uf, complemento, main })
   }
 }
 export class EnderecoValidator extends ClassValidatorFields<EnderecoProps> {

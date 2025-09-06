@@ -1,82 +1,92 @@
-// model Endereco {
-//   id          Int     @id @default(autoincrement()) @map("ID_ENDERECO")
-//   idPessoa    Int     @map("ID_PESSOA")
-//   logradouro  String  @map("LOGRADOURO")
-//   numero      String  @map("NUMERO")
-//   bairro      String  @map("BAIRRO")
-//   cidade      String  @map("CIDADE")
-//   uf          String  @map("UF") @db.VarChar(2)
-//   cep         String  @map("CEP") @db.VarChar(8)
-//   complemento String? @map("COMPLEMENTO")
-//   isPrincipal Boolean @default(false) @map("IS_PRINCIPAL")
-//   active      Boolean @default(true) @map("ACTIVE")
+import { type TipoContribuinteICMS } from '@/domain/enums/tipo-contribuinte-icms.enum'
+import { type TipoPessoa } from '@/domain/enums/tipo-pessoa.enum'
+import { type EnderecoEntity } from '@/domain/entities/module-common/pessoa/endereco.entity'
+import { type Documento } from '@/domain/entities/module-common/pessoa/documento'
+import { type Email } from '@/domain/entities/module-common/pessoa/email'
+import { type Telefone } from '@/domain/entities/module-common/pessoa/telefone'
+import { Entity } from '@/domain/entities/module-common/entity'
 
-//   createdAt DateTime  @default(now()) @map("CREATED_AT")
-//   updatedAt DateTime  @updatedAt @map("UPDATED_AT")
-//   deletedAt DateTime? @map("DELETED_AT")
+export type PessoaProps = {
+  id?: number | null
+  nome: string
+  razaoSocial?: string | null
+  documento: Documento
+  email: Email | null
+  tipoContribuinteICMS: TipoContribuinteICMS
+  telefones?: Telefone[]
+  enderecos?: EnderecoEntity[]
 
-//   pessoa Pessoa @relation(fields: [idPessoa], references: [id])
+  active?: boolean
+  createdAt?: Date
+  updatedAt?: Date
+  deletedAt?: Date | null
+}
 
-//   @@map("ENDERECO")
-// }
+export class PessoaEntity extends Entity<PessoaProps> {
+  constructor (protected readonly props: PessoaProps) {
+    super(props)
+    this.props.createdAt = this.props.createdAt ?? new Date()
+    this.props.updatedAt = this.props.updatedAt ?? new Date()
+    this.props.active = this.props.active ?? true
+  }
 
-// model Telefone {
-//   id          Int     @id @default(autoincrement()) @map("ID_TELEFONE")
-//   idPessoa    Int     @map("ID_PESSOA")
-//   numero      String  @map("NUMERO")
-//   isPrincipal Boolean @default(false) @map("IS_PRINCIPAL")
-//   active      Boolean @default(true) @map("ACTIVE")
+  get id (): number | null {
+    return this.props.id ?? null
+  }
 
-//   createdAt DateTime  @default(now()) @map("CREATED_AT")
-//   deletedAt DateTime? @map("DELETED_AT")
+  get nome (): string {
+    return this.props.nome
+  }
 
-//   pessoa Pessoa @relation(fields: [idPessoa], references: [id])
+  get razaoSocial (): string | null {
+    return this.props.razaoSocial ?? null
+  }
 
-//   @@map("TELEFONE")
-// }
+  get documento (): string {
+    return this.props.documento.format()
+  }
 
-// model Pessoa {
-//   id                   Int                  @id @default(autoincrement()) @map("ID_PESSOA")
-//   nome                 String               @map("NOME")
-//   razaoSocial          String?              @map("RAZAO_SOCIAL")
-//   tipoPessoa           TipoPessoa           @map("TIPO_PESSOA")
-//   documento            String               @unique @map("DOCUMENTO")
-//   email                String?              @map("EMAIL_PRINCIPAL")
-//   tipoContribuinteICMS TipoContribuinteICMS @map("TIPO_CONTRIBUINTE_ICMS")
+  get tipoPessoa (): TipoPessoa {
+    return this.props.documento.tipo
+  }
 
-//   active    Boolean   @default(true) @map("ACTIVE")
-//   createdAt DateTime  @default(now()) @map("CREATED_AT")
-//   updatedAt DateTime  @updatedAt @map("UPDATED_AT")
-//   deletedAt DateTime? @map("DELETED_AT")
+  get email (): string | null {
+    return this.props.email ? this.props.email.toString() : null
+  }
 
-//   Endereco   Endereco[]
-//   Telefone   Telefone[]
-//   Cliente    Cliente?
-//   Fornecedor Fornecedor?
+  get tipoContribuinteICMS (): TipoContribuinteICMS {
+    return this.props.tipoContribuinteICMS
+  }
 
-//   @@map("PESSOA")
-// }
+  get telefones (): Telefone[] {
+    return this.props.telefones ?? []
+  }
 
-// import { TipoContribuinteICMS } from "@/domain/enums/tipo-contribuinte-icms.enum";
+  get enderecos (): EnderecoEntity[] {
+    return this.props.enderecos ?? []
+  }
 
-// export type PessoaInputProps = {
-//   id?: number | null;
-//   nome: string;
-//   razaoSocial?: string | null;
-//   documento: string;
-//   email: string | null;
-//   tipoContribuinteICMS: TipoContribuinteICMS;
-//   telefones?: string[];
-//   enderecos?: EnderecoEntity[];
+  get createdAt (): Date {
+    return this.props.createdAt!
+  }
 
-//   active?: boolean;
-//   createdAt?: Date;
-//   updatedAt?: Date;
-// };
+  get updatedAt (): Date {
+    return this.props.updatedAt!
+  }
 
-// export type PessoaProps = Omit<PessoaInputProps, 'documento' | 'emailPrincipal' | 'telefones'> & {
-//   tipoPessoa: TipoPessoa;
-//   documento: Documento;
-//   emailPrincipal?: Email | null;
-//   telefones?: Telefone[];
-// };
+  private set deletedAt (value: Date | null) {
+    this.props.deletedAt = value
+  }
+
+  get deletedAt (): Date | null {
+    return this.props.deletedAt ?? null
+  }
+
+  private set active (value: boolean) {
+    this.props.active = value
+  }
+
+  get active (): boolean {
+    return this.props.active!
+  }
+}
