@@ -1,7 +1,7 @@
 import { InvalidOperationError } from '@/domain/errors/invalid-operation-error'
 
 export class Telefone {
-  public readonly value: string
+  readonly value: string
   constructor (numero: string) {
     const cleaned = Telefone.clean(numero)
     if (!Telefone.validate(cleaned)) { throw new InvalidOperationError('Número de telefone inválido.') }

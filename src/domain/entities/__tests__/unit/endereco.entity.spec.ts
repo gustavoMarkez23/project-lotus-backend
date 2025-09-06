@@ -9,7 +9,7 @@ describe('EnderecoEntity', () => {
   beforeEach(() => {
     jest.resetAllMocks()
     EnderecoEntity.validate = jest.fn()
-    props = mockEnderecoProps({ deletedAt: faker.date.anytime(), updatedAt: faker.date.anytime() })
+    props = mockEnderecoProps({})
     sut = new EnderecoEntity(props)
   })
   test('Constructor method', () => {
@@ -21,23 +21,7 @@ describe('EnderecoEntity', () => {
     expect(sut.uf).toEqual(props.uf)
     expect(sut.cep).toEqual(props.cep)
     expect(sut.complemento).toEqual(props.complemento)
-    expect(sut.isPrincipal).toEqual(props.isPrincipal)
-    expect(sut.active).toEqual(props.active)
-    expect(sut.createdAt).toEqual(props.createdAt)
-    expect(sut.createdAt).toBeInstanceOf(Date)
-    expect(sut.updatedAt).toEqual(props.updatedAt)
-    expect(sut.updatedAt).toBeInstanceOf(Date)
-    expect(sut.deletedAt).toEqual(props.deletedAt)
-    expect(sut.deletedAt).toBeInstanceOf(Date)
-  })
-  test('Should set createdAt and updatedAt to current date if not provided', () => {
-    const mockPropsWithoutDates = { ...mockEnderecoProps({}), createdAt: undefined, updatedAt: undefined }
-    const sut = new EnderecoEntity(mockPropsWithoutDates)
-
-    expect(sut.createdAt).toBeDefined()
-    expect(sut.createdAt).toBeInstanceOf(Date)
-    expect(sut.updatedAt).toBeDefined()
-    expect(sut.updatedAt).toBeInstanceOf(Date)
+    expect(sut.main).toEqual(props.main)
   })
   test('Getter of id field', () => {
     const props = { ...mockEnderecoProps({}), id: faker.number.int() }
@@ -88,69 +72,19 @@ describe('EnderecoEntity', () => {
     const sut = new EnderecoEntity(props)
     expect(sut.complemento).toBeNull()
   })
-  test('Getter of isPrincipal field should return true if not provided', () => {
-    const sut = new EnderecoEntity(mockEnderecoProps({ isPrincipal: null as any }))
-    expect(sut.isPrincipal).toBeDefined()
-    expect(typeof sut.isPrincipal).toEqual('boolean')
-    expect(sut.isPrincipal).toEqual(false)
+  test('Getter of main field should return true if not provided', () => {
+    const sut = new EnderecoEntity(mockEnderecoProps({ main: null as any }))
+    expect(sut.main).toBeDefined()
+    expect(typeof sut.main).toEqual('boolean')
+    expect(sut.main).toEqual(false)
   })
-  test('Getter of isPrincipal field should default to false if undefined', () => {
-    const sut = new EnderecoEntity({ ...mockEnderecoProps({}), isPrincipal: undefined })
-    expect(sut.isPrincipal).toBe(false)
+  test('Getter of main field should default to false if undefined', () => {
+    const sut = new EnderecoEntity({ ...mockEnderecoProps({}), main: undefined })
+    expect(sut.main).toBe(false)
   })
-  test('Getter of isPrincipal field', () => {
-    expect(sut.isPrincipal).toBeDefined()
-    expect(sut.isPrincipal).toEqual(props.isPrincipal)
-    expect(typeof sut.isPrincipal).toEqual('boolean')
-  })
-  test('Getter of createdAt field', () => {
-    expect(sut.createdAt).toBeDefined()
-    expect(sut.createdAt).toEqual(props.createdAt)
-    expect(sut.createdAt).toBeInstanceOf(Date)
-  })
-  test('Getter of deletedAt field', () => {
-    expect(sut.deletedAt).toBeDefined()
-    expect(sut.deletedAt).toEqual(props.deletedAt)
-    expect(sut.deletedAt).toBeInstanceOf(Date)
-  })
-  test('Getter of deletedAt field should return null if not provided', () => {
-    const sut = new EnderecoEntity({ ...mockEnderecoProps({}), deletedAt: null as any })
-    expect(sut.deletedAt).toBeDefined()
-    expect(sut.deletedAt).toEqual(null)
-  })
-  test('Getter of updatedAt field', () => {
-    expect(sut.updatedAt).toBeDefined()
-    expect(sut.updatedAt).toEqual(props.updatedAt)
-    expect(sut.updatedAt).toBeInstanceOf(Date)
-  })
-  test('Getter of active field', () => {
-    expect(sut.active).toBeDefined()
-    expect(sut.active).toEqual(props.active)
-    expect(typeof sut.active).toEqual('boolean')
-  })
-  test('Getter of active field should return true if not provided', () => {
-    const sut = new EnderecoEntity({ ...mockEnderecoProps({}), active: null as any })
-    expect(sut.active).toBeDefined()
-    expect(typeof sut.active).toEqual('boolean')
-    expect(sut.active).toEqual(true)
-  })
-  test('Should update the logradouro and updatedAt values', () => {
-    const initialUpdatedAt = sut.updatedAt
-    sut.update({ logradouro: 'New Logradouro' })
-
-    expect(sut.logradouro).toBe('New Logradouro')
-    expect(sut.updatedAt).not.toBe(initialUpdatedAt)
-  })
-  test('Should activate the EnderecoEntity and update updatedAt', () => {
-    sut.activate()
-
-    expect(sut.active).toBe(true)
-    expect(sut.deletedAt).toBeNull()
-  })
-  test('Should inactivate the EnderecoEntity', () => {
-    sut.inactivate()
-
-    expect(sut.active).toBe(false)
-    expect(sut.deletedAt).not.toBeNull()
+  test('Getter of main field', () => {
+    expect(sut.main).toBeDefined()
+    expect(sut.main).toEqual(props.main)
+    expect(typeof sut.main).toEqual('boolean')
   })
 })
